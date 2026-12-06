@@ -550,3 +550,58 @@ gate_methods <- list(
                   })
 )
 study_methods <- c(study_methods, gate_methods)
+
+## ---------------------------------------------------------------------------
+## Sensitivity of the WAFC to the basis and to the chunk size
+## ---------------------------------------------------------------------------
+##
+## The WAFC of the production, with one choice changed at a time: the
+## wavelet family and filter, or the chunk size b_n of the penalty (the
+## default is ceiling(log n), 7 at n = 1000). Every variant is a method of
+## its own, with row labels that name it, "<method>.cv1se" and
+## "<method>.cv"; the search, the folds, the grids of J and the thresholds
+## are those of "wafc", so a variant is paired with the production rows of
+## the same replicate. The variant is declared in `method_options`:
+##
+##   basis       {family, filter_size, prec_wavelet}, the table the fit
+##               uses in place of the one of the sample size;
+##   block.size  the chunk size b_n, passed to cv.wafc().
+##
+## None of the methods above changes.
+
+sens_tables <- new.env(parent = emptyenv())
+
+## The wavelet table of a variant, built once per process.
+sens_table <- function(b) {
+  key <- basis_key(b)
+  if (is.null(sens_tables[[key]])) {
+    sens_tables[[key]] <- suppressWarnings(WaveBased::wtable(
+      family = b[["family"]], filter.size = as.integer(b[["filter_size"]]),
+      prec.wavelet = as.integer(b[["prec_wavelet"]]), check = FALSE))
+  }
+  sens_tables[[key]]
+}
+
+sens_method <- function(name) {
+  list(rows = paste0(name, c(".cv1se", ".cv")),
+       fit = function(ctx, tuning, options) {
+         restore_stream(ctx)
+         if (!is.null(options[["basis"]])) {
+           b <- options[["basis"]]
+           ctx[["table"]] <- sens_table(b)
+           options[["family"]] <- b[["family"]]
+           options[["filter.size"]] <- as.integer(b[["filter_size"]])
+           options[["prec.wavelet"]] <- as.integer(b[["prec_wavelet"]])
+           options[["basis"]] <- NULL
+         }
+         rules <- c("cv1se", "cv")
+         names(rules) <- paste0(name, c(".cv1se", ".cv"))
+         fit_wavelet(ctx, tuning, options, name, "block", rules)
+       })
+}
+
+sens_names <- c("wafc.db4", "wafc.db6", "wafc.db10", "wafc.sym8",
+                "wafc.b4", "wafc.b14")
+study_methods <- c(study_methods,
+                   stats::setNames(lapply(sens_names, sens_method),
+                                   sens_names))

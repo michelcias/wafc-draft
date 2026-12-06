@@ -1247,3 +1247,66 @@ NC=3 setsid nohup wafc/cache/e61c/run.sh > wafc/cache/e61c/run.out 2>&1 &
   `e61b-marylebone.ukair.png`, `e61c-reading.rds`, `report.log`,
   `reading.log`, `call1.log` e `mem.log`.
 - **Custo:** ~5 h 30 min de relógio em 3 processos.
+
+## 18. E9.3b: marylebone com moduladoras periódicas (G3(b))
+
+**Numeração.** O cartão pede a "seção 12", mas a 12 já é "Estrutura, base
+por base" (E6.1b); esta entra como 18 e o orquestrador renumera se quiser.
+
+**Especificação, fixada antes de qualquer ajuste** (script
+`wafc/scripts/17-app-periodic.R`; o `application.yaml` não muda).
+
+- **Linhas:** as de `data/marylebone.rds`, na ordem, **antes de 2005-01-01**
+  (57 153 linhas, 358 blocos semanais). As de 2005 ficam fora de toda
+  partição e de todo ajuste; o script recusa `--final`.
+- **Resposta e lineares:** `Y = NO2 + O3`; `X = (1, NOx/100)`.
+- **Moduladoras, ambas em `[0, 1)` e periódicas, sem reescala
+  (`rescale = FALSE`):** `wd`, a direção do vento ERA5 levada ao meio da
+  hora como o `prepare.R` leva a velocidade, mas interpolando `sin` e `cos`
+  e voltando por `atan2`, dividida por 360 (1 505 valores distintos); `hr =
+  (hora GMT + 0,5)/24` (24 valores distintos). Por isso o `J` do WAFC vai
+  de 2 a 4 (`2^J ≤ 16 < 24`).
+- **Partições:** as do `application_context()` (20, 30% dos blocos no
+  teste, 10 dobras por bloco), sobre a amostra sem 2005, com a semente da
+  chave `marylebone.periodic`, acrescentada no script. Tamanhos: treino
+  39 731 a 40 461 linhas, teste 16 692 a 17 422.
+- **Métodos:** `wafc` (linhas `cv1se` e `cv`, a grade de `λ` e as dobras da
+  aplicação, `J ∈ {2, 3, 4}`); `gam.reml`, `gam.gcv` e `gam.cv` (dobras por
+  bloco) com `bs = "cc"` e nós `(0, 1)` em `wd` e `hr`, um termo por
+  coeficiente (1 e `NOx/100`), grade de `k` da aplicação (5, 10, 20, 40, 80)
+  truncada nos valores distintos menos um (23 na hora, abaixo do limite de
+  24); `gam.ar1` como na E9.3a (`k` do `gam.reml` da partição, `rho` dos
+  resíduos do ajuste sem AR sobre horas consecutivas de um mesmo bloco).
+  Sem `linear`.
+- **O `wafc_fit_gam` cíclico** é o mesmo da `wafc/R/competitors.R`, com o
+  termo escrito `s(u, bs = 'cc', k, by = x)`; o script o reescreve por
+  substituição de texto (o código de `wafc/` não é editado) e confere que o
+  padrão aparece uma vez.
+- **Saída por partição e método:** `rmse`, tempo, `J`, `k`, `rho` e os
+  blocos `(ℓ, m)` mantidos (`wafc/cache/e93b/split-<s>.csv`).
+- **Critério do G3** (plano §G3), calculado pelo `report` e escrito no
+  handoff sem veredito: estrutura estável em 16 de 20 (estrutura mais
+  frequente); duas moduladoras mantidas em 16 de 20 (`wd` e `hr` em algum
+  bloco mantido); predição a menos de um erro-padrão do melhor spline
+  (diferença pareada ao spline de menor RMSE médio, erro-padrão ingênuo e
+  NB); "passa forte" com razão média ao melhor spline de 0,99 ou menos.
+
+**Comandos** (da raiz do repositório):
+
+```bash
+Rscript wafc/scripts/17-app-periodic.R dry
+Rscript wafc/scripts/17-app-periodic.R fit 1 1
+Rscript wafc/scripts/17-app-periodic.R fit 1 20 --workers 10
+Rscript wafc/scripts/17-app-periodic.R report
+```
+
+**`--dry` (2026-12-06):** 0 linhas de 2005 nos dados e nas 20 partições;
+`wd` de 0 a 0,9986 (mediana 0,607), `hr` de 0,0208 a 0,9792 (mediana
+0,521). Ajuste cíclico de teste (3 000 linhas, `k = 8`): classe
+`cyclic.smooth`, 4 blocos, `beta` 5 × 2.
+
+**Fumaça (partição 1, 1 trabalhador, 2026-12-06):** 47 s no total; RMSE
+`wafc.cv1se` 13,978 (`J = 3`, 2 blocos), `wafc.cv` 13,374 (4 blocos),
+`gam.reml` 13,382, `gam.gcv` 13,386, `gam.cv` 13,381, `gam.ar1` 13,536
+(`rho` = 0,816). Projeção das 20 partições: ~16 min em 1 trabalhador, 2 a 4
+min em 10. Comando da rodada e tabela em `docs/handoff-E9.3b.md`.

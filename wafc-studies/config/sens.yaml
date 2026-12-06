@@ -1,0 +1,79 @@
+# ============================================================
+# sens.yaml -- sensitivity of the WAFC to the basis and to the chunk size
+# ============================================================
+# Does the WAFC depend on the wavelet family and filter, or on the chunk
+# size b_n of its penalty? Only the WAFC rows are run, one choice changed at
+# a time, everything else as in the production (Daublets with filter size 8,
+# b_n = ceiling(log n) = 7 at n = 1000, the grids of study.yaml).
+#
+# The cells are the five of core.yaml at n = 1000 with the same
+# definitions and seed keys, so the replicate r of a cell here draws the
+# training sample, the test sample and the folds of the replicate r of that
+# cell in the production, and every row here is paired with the rows
+# "wafc.cv1se" and "wafc.cv" of the production.
+#
+#   wafc.db4, .db6, .db10   Daublets with filter size 4, 6 and 10
+#   wafc.sym8               Symmlets with filter size 8
+#   wafc.b4, wafc.b14       chunk size 4 and 14 (about half and twice 7)
+#
+# Each method gives the rows "<method>.cv1se" and "<method>.cv". See the
+# sensitivity block of R/methods.R. Filters of size 4 and 6 are evaluated
+# by interpolation table, as the others are.
+# ------------------------------------------------------------
+
+design: sens
+replicates: 30
+sample_sizes: [1000]
+
+methods: [wafc.db4, wafc.db6, wafc.db10, wafc.sym8, wafc.b4, wafc.b14]
+
+method_options:
+  wafc.db4:  {basis: {family: Daublets, filter_size: 4,  prec_wavelet: 30}}
+  wafc.db6:  {basis: {family: Daublets, filter_size: 6,  prec_wavelet: 30}}
+  wafc.db10: {basis: {family: Daublets, filter_size: 10, prec_wavelet: 30}}
+  wafc.sym8: {basis: {family: Symmlets, filter_size: 8,  prec_wavelet: 30}}
+  wafc.b4:   {block.size: 4}
+  wafc.b14:  {block.size: 14}
+
+labels:
+  wafc.db4.cv1se:  WAFC, Daublets 4
+  wafc.db4.cv:     WAFC, Daublets 4 (cv)
+  wafc.db6.cv1se:  WAFC, Daublets 6
+  wafc.db6.cv:     WAFC, Daublets 6 (cv)
+  wafc.db10.cv1se: WAFC, Daublets 10
+  wafc.db10.cv:    WAFC, Daublets 10 (cv)
+  wafc.sym8.cv1se: WAFC, Symmlets 8
+  wafc.sym8.cv:    WAFC, Symmlets 8 (cv)
+  wafc.b4.cv1se:   WAFC, chunk 4
+  wafc.b4.cv:      WAFC, chunk 4 (cv)
+  wafc.b14.cv1se:  WAFC, chunk 14
+  wafc.b14.cv:     WAFC, chunk 14 (cv)
+
+reference: wafc.cv1se
+
+cells:
+  smooth:
+    scenario: smooth
+    p: 3
+    q: 2
+    snr: 4
+  inhomogeneous:
+    scenario: inhomogeneous
+    p: 3
+    q: 2
+    snr: 3
+  mixed:
+    scenario: inhomogeneous
+    p: 4
+    q: 4
+    snr: 3
+  "null":
+    scenario: "null"
+    p: 3
+    q: 2
+    sigma: 0.62
+  uneven:
+    scenario: uneven
+    p: 3
+    q: 2
+    snr: 4

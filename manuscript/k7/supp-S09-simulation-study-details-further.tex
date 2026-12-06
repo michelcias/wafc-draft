@@ -86,10 +86,26 @@ pointwise 5\% and 95\% quantiles over the replicates; the bands of the two
 methods have about the same width, 0.82 and 0.77 on average on the bumps and
 0.73 for both on the blocks.
 
+\textcolor{colR2}{%
+Table~\ref{tab:sim-vcbart} adds VCBART, the Bayesian additive regression
+trees for varying coefficients of Deshpande et al.\ (2026) [VERIFICAR], a
+competitor with no additive restriction on the coefficient surfaces, fitted in
+every cell run. It has the smallest prediction error of the three only in the
+two arms with the signal-to-noise ratio lowered to one, by 5\% and 4\% against
+the WAFC. Everywhere else it is above the WAFC: by 3\% to 21\% in the
+inhomogeneous and mixed cells, by 25\% to 85\% in the smooth and uneven cells,
+and by a factor of 3.5 to 4.7 in the null cell, where a method that does not
+select cannot reach the zero surface. Its time grows from 2 to 4 seconds at
+$n = 250$ to 13 to 18 seconds at $n = 2000$, against 130 to 250 seconds for the
+WAFC, so it is about 10 to 14 times faster at the largest size, and
+faster than GAM (REML) in the mixed cell, where the latter reaches 3800
+seconds.}
+
 \input{tables/sim-sizes_7}
 \input{tables/sim-structure_7}
 \input{tables/sim-arms_7}
 \input{tables/sim-tuning_7}
+{\color{colR2}\input{tables/sim-vcbart_7}}
 \input{figures/sim-bands_7}
 
 

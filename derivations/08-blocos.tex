@@ -1767,10 +1767,17 @@ porque $t \to 0$ e $4s/(2s+1) < 1$. \qed
   \item \textbf{A cota inferior para $q \ge 2$} (E1.9). A
     Observação~\ref{rem:inferior} só empresta a de Klopp e Pensky para
     $q = 1$ e $\bX\perp\bU$.
-  \item \textbf{$\sigma$ desconhecido, $p$ crescente, a base do intervalo e a
-    norma populacional}, pelas mesmas razões de E1.5 e E1.6. Com $p$
-    crescente, $\log|\Gcal|$ deixa de ser $O(\bn)$ e a (A6) de Klopp e Pensky
-    volta a ser o regime natural.
+  \item \textbf{$\sigma$ desconhecido, a base do intervalo e a norma
+    populacional}, pelas mesmas razões de E1.5 e E1.6.
+  \item \textbf{$p$, $q$ crescentes} (D93). Enquanto $pq2^J < n$,
+    $\log(|\Gcal_n|/\alpha) \le \bn + \log(1/\alpha)$, e $C_\lambda$ não
+    depende de $p$, $q$ (\texttt{08b}, §2(b)); a união sobre os grupos não é,
+    portanto, o obstáculo. O custo de $p_n$, $q_n$ crescentes vem da contagem
+    $pq$ no Lema~15 e de $(pq)^2$ no viés, ambos trocáveis por
+    $s_n = |\mathcal{S}_n|$ (\texttt{08b}, §2(a)). A Conjectura do
+    \texttt{08b}, §3, afirma que, com $p_nq_n2^{J_n}\log(p_nq_n2^{J_n})/n \to 0$,
+    o Corolário~11 vale com $O_p(s_n r_n + p_n/n)$, sem $\log(p_nq_n)$ na taxa;
+    é conjectura, não resultado.
   \item \textbf{Seleção pelo estimador.} O block LASSO zera pedaços, não
     blocos $(\cv,\md)$, e zerar todos os pedaços de um bloco nulo pediria uma
     condição de irrepresentabilidade (E1.7a), que os pedaços não mudam. A

@@ -188,6 +188,7 @@ usava quatro símbolos que colidiam com outros já fixados. Ficam:
 | `𝒮`, `𝒮̂(t)` | a estrutura, `{(ℓ,m) : ν_{ℓm} > 0}`, e a estimada pelo limiar `t` | `S`, `Ŝ(t)` | `S` (suporte genérico) e `S_0` |
 | `ν_min`, `ν_{min,n}` | a separação, `min_{(ℓ,m)∈𝒮} ν_{ℓm}`, fixa ou na sequência triangular | `δ`, `δ_n` | o vetor `δ` da prova do oráculo |
 | `Δ̄`, `Δ̄_n` | a cota do erro uniforme por bloco `Δ` | `D`, `D_n` | `D = p + d` (proposição do desenho) |
+| `s_n` | `|𝒮_n|`, o número de blocos ativos `(ℓ,m)` (D93); sem colisão com o `s` de suavidade, que não leva índice | | |
 
 `Δ`, `ρ_n` e `t_n` não mudam. `ρ̃_n = (log n/n)^{s/(2s+1)}` é a raiz da taxa do
 Corolário 5 de E1.6 (Theorem 1 do manuscrito), usada na versão do Corolário 8

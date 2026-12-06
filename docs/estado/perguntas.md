@@ -81,16 +81,16 @@ Ordenadas pelo que bloqueia mais.
    grosseira `t = 0.15 max_{ℓm} ‖ĝ_{ℓm}‖` acertou 1.00 e 0.90 nos dois
    cenários em `n = 1000`. Calibrar é de E2.4/E2.5, com a curva de acerto
    contra o limiar como instrumento.
-12. **O cenário `smooth` de `dgp.R` fica como está?** `⟨sine, cubic⟩ = 0.969`
+12. **Fechada por D96 (2026-12-06).** **O cenário `smooth` de `dgp.R` fica como está?** `⟨sine, cubic⟩ = 0.969`
    (E1.7a): as duas componentes de `β_1` são quase proporcionais, o pior caso
    para medida de estrutura. Trocar o `cubic` por algo ortogonal ao `sine`
    tornaria o cenário menos adversário gratuito; manter deixa a medida
    conservadora. Decide-se junto com a componente suave de curvatura desigual
    que D30 já pediu.
-13. **(BD) vira hipótese nomeada?** Se a observação de E1.7a entrar no artigo,
+13. **Fechada por D96 (2026-12-06).** **(BD) vira hipótese nomeada?** Se a observação de E1.7a entrar no artigo,
    a independência entre moduladoras que ela exige é mais forte que D11 e
    precisa de nome e de uma frase dizendo o que exclui.
-14. **Block LASSO de K&P:** entra em `wafc()` como opção de penalidade, ao
+14. **Fechada por D96 (2026-12-06).** **Block LASSO de K&P:** entra em `wafc()` como opção de penalidade, ao
    lado do sparse group LASSO de E2.2, ou fica só como concorrente em E2/E4?
    **Com número desde E2.5a:** é o agrupamento que compra o ganho sobre o
    LASSO, e com os níveis livres ele domina o LASSO em predição nas três
