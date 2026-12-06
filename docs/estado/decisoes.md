@@ -113,6 +113,10 @@ Arquivo morto: não ler inteiro; consultar por grep pelo identificador (D56, E6.
 | D104 | 12-06 | **O `σ` amostral no `supp-S09` (pergunta 90):** a frase da E10.3b fica (o erro é "Gaussian given the design"; a Assumption 1 não vale à letra na simulação, e o texto diz) | ratificada pelo autor |
 | D105 | 12-06 | **"level(s)" nos sentidos de penalidade, limiar e centros (pergunta 91):** uniformizar por script na E12, corpo e supp, pela mesma exceção da D100(b); a lista vai à carta de resposta. O `docs/handoff-E10.3.md` fica até lá | ratificada pelo autor |
 | D106 | 12-06 | **O rótulo "Spline (BIC knots)" das tabelas (pergunta 92):** trocado nos `make-sim-*.R` ao regerar as tabelas (E12.3), com a troca de `colR1` por `colR2` | ratificada pelo autor |
+| D107 | 12-06 | **A linha que lê o G3(b) (pergunta 93):** a `+cv`, declarada como a linha da aplicação (a regra que a simulação já usa onde o `cv1se` perde sinal), com a `+cv1se` relatada ao lado. **G3(b) passa, não forte** (modal 16/20, `wd` e `hr` 20/20, 0,0025 < 1 e.p. do `gam.reml`); o G3 passa e a Rota A depende do G4 | ratificada pelo autor |
+| D108 | 12-06 | **Sem nova semente de partição no G3(b) (pergunta 94):** o critério e a semente foram fixados antes do ajuste; o 16/20 se relata como está | ratificada pelo autor |
+| D109 | 12-06 | **O `nox:wd` (pergunta 95):** a E11.2 descreve a forma do coeficiente de NOx em `wd` (ausente na `+cv1se`, 16/20 na `+cv`), sem afirmar ausência de efeito | ratificada pelo autor |
+| D110 | 12-06 | **O `WaveBased` da fase 2:** o mais recente, 2.10-1 (`26c42ab`), por ordem do autor; se a E9.2j der `JUNCTION OK`, fixado no `renv.lock` pelo GitHub em `26c42ab` | ratificada pelo autor (a fixação, condicional à E9.2j) |
 
 **Propostas de L2.** L2a a L2e foram ratificadas e cumpridas em 2026-09-19;
 L2f continua em aberto e é a única que muda o escopo do artigo.

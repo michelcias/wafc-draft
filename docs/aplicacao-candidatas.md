@@ -1310,3 +1310,56 @@ Rscript wafc/scripts/17-app-periodic.R report
 `gam.reml` 13,382, `gam.gcv` 13,386, `gam.cv` 13,381, `gam.ar1` 13,536
 (`rho` = 0,816). Projeção das 20 partições: ~16 min em 1 trabalhador, 2 a 4
 min em 10. Comando da rodada e tabela em `docs/handoff-E9.3b.md`.
+
+**Rodada de 20 partições (2026-12-06, D98; 10 trabalhadores, fim às 11:54:58,
+`exit=0`, 0 erros).** `Rscript wafc/scripts/17-app-periodic.R report`;
+tabela completa em `wafc/cache/e93b/prediction-periodic.csv`. Leituras de
+D98: "duas moduladoras mantidas" é `wd` e `hr` em algum bloco mantido;
+"estável" é o conjunto modal de blocos em 16 de 20. RMSE no teste, média das
+20 partições com erro-padrão; "razão" é a média da razão ao melhor spline da
+partição (o melhor entre `gam.reml`, `gam.gcv`, `gam.cv` e `gam.ar1`);
+"diferença" é a média pareada ao spline de menor RMSE médio (`gam.reml`),
+com o erro-padrão ingênuo e, entre parênteses, o corrigido (NB).
+
+| método | RMSE | razão | diferença a `gam.reml` | vence | tempo (s) |
+|---|---|---|---|---|---|
+| WAFC `+cv1se` | 13,8915 ± 0,0680 | 1,0185 | 0,2482 ± 0,0632 (0,1953) | 5/20 | 192,8 |
+| WAFC `+cv` | 13,6459 ± 0,0477 | 1,0004 | 0,0025 ± 0,0056 (0,0174) | 13/20 | 192,8 |
+| `gam.reml` | 13,6433 ± 0,0467 | 1,0002 | | | 4,1 |
+| `gam.gcv` | 13,6520 ± 0,0467 | 1,0009 | 0,0086 ± 0,0011 (0,0034) | 1/20 | 20,8 |
+| `gam.cv` | 13,6446 ± 0,0469 | 1,0003 | 0,0013 ± 0,0019 (0,0058) | 11/20 | 12,4 |
+| `gam.ar1` | 13,8962 ± 0,0540 | 1,0188 | 0,2528 ± 0,0298 (0,0921) | 1/20 | 1,0 |
+
+O tempo do WAFC é o da busca em `(J, λ)` e dos dois limiares, o mesmo nas
+duas linhas. "Vence" do WAFC é contra `gam.reml`.
+
+**Estrutura mantida** (blocos `(ℓ, m)` com `ℓ` ∈ {`one`, `nox`}, `m` ∈ {`wd`,
+`hr`}; frequência em 20 partições):
+
+| linha | `one:wd` | `one:hr` | `nox:wd` | `nox:hr` | conjunto modal | `wd` e `hr` |
+|---|---|---|---|---|---|---|
+| `+cv1se` | 20 | 20 | 0 | 11 | `one:wd, one:hr, nox:hr` em 11/20 | 20/20 |
+| `+cv` | 20 | 20 | 16 | 20 | os 4 blocos em 16/20 | 20/20 |
+
+`J` escolhido: 3 em 18 partições, 2 e 4 em uma cada (as duas linhas).
+`k` do `gam.reml`: (80, 23) em 15 partições e (20, 20) em 5. `rho` do
+`gam.ar1`: de 0,807 a 0,819 (média 0,814).
+
+**O critério do G3 contra estes números** (sem veredito; proposto ao autor):
+
+| item | `+cv1se` | `+cv` |
+|---|---|---|
+| estrutura estável, 16 de 20 | 11 de 20: **não** | 16 de 20: no limiar |
+| duas moduladoras mantidas, 16 de 20 | 20 de 20: sim | 20 de 20: sim |
+| predição a menos de um erro-padrão do melhor spline | 0,248 contra 0,063 (ingênuo) e 0,195 (NB): **não** | 0,0025 contra 0,0056 e 0,0174: sim |
+| "passa forte", razão ≤ 0,99 | 1,0185: não | 1,0004: não |
+
+Leitura: a linha que prediz (`+cv`) iguala o melhor spline (razão 1,0004,
+diferença menor que um erro-padrão) e mantém `wd` e `hr` em toda partição,
+mas só chega a 16 de 20 na estrutura no limite exato; a linha que estima a
+estrutura (`+cv1se`) fica 1,9% atrás e tem estrutura instável por causa do
+bloco `nox:hr` (11 de 20). O bloco `nox:wd` (o efeito da direção do vento no
+coeficiente de NOx) não é mantido pelo `+cv1se` em nenhuma partição e pelo
+`+cv` em 16. Nenhuma linha passa forte. Quais linhas leem o critério (a que
+estima a estrutura, a que prediz, ou cada uma no seu item) é decisão do
+autor: o plano não o diz.

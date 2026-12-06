@@ -42,6 +42,8 @@ teto de 150 linhas; o que deixa de ser corrente vai ao diário (§7).
 - **A fase 2:** quatro medições com critério fixado antes de rodar (G1, o
   limiar igualado; G2, componentes não periódicas; G3, a aplicação; G4, o
   concorrente adaptativo), depois a rota (plano §3), depois E11, E12 e E7.
+  **Até aqui:** G1 não passa (D97); G3 passa, não forte (D107); a Rota A
+  depende do G4, que depende da E9.2a (G2), que espera a E9.2j.
 - **O que orienta a fase:** `WaveBased::wbasis()` já tem
   `boundary = "interval"`; o cache guarda linhas, não ajustes, então método
   novo é rótulo novo nas mesmas réplicas; a estrutura só discrimina na
@@ -58,9 +60,10 @@ aberta e ainda sem cartão.
 | E8.1 a E8.4, infraestrutura | **fechadas** em 2026-11-16 | | |
 | E9.1a, preparar o G1 | **fechada** em 2026-12-06 | | |
 | E9.1b, E9.1c, rodar e ler o G1 | **fechadas** em 2026-12-06: reprodução 150/150; **G1 não passa** (D97) | | |
-| E9.2a, preparar o G2 | pronta depois da junção (§5); agora decisiva (o G4 depende dela e a Rota A depende do G4) | opus/high | a versão do `WaveBased` com a base do intervalo (autor) |
+| E9.2j, junção com o `WaveBased` 2.10-1 | cartão (o autor mandou usar a versão mais recente, `26c42ab`, que tem `boundary = "interval"`; o compêndio roda o 2.6-0 pelo `renv`); depois da E10.6, na Reserva 13 | sonnet/medium | |
+| E9.2a, preparar o G2 | pronta depois da E9.2j; decisiva (o G4 depende dela e a Rota A depende do G4) | opus/high | E9.2j |
 | E9.3a, `bam` com AR(1) | **fechada** em 2026-12-06 (AR(1) tira 0,8% e 0,7% do `gam.reml`; o quadro não muda) | sonnet/high | |
-| E9.3b, marylebone periódica | script e fumaça prontos; rodada autorizada (D98), em seguida o `report` e a leitura do G3 | sonnet/high | |
+| E9.3b, marylebone periódica | **fechada** em 2026-12-06: `+cv` iguala o melhor spline (razão 1,0004, dif. 0,0025 ± 0,0056), `wd` e `hr` em 20/20, modal 16/20; `+cv1se` 1,019 e modal 11/20. **G3(b) passa, não forte** (D107 a D109) | sonnet/high | |
 | E9.4a, preparar o G4 | | sonnet/high | E9.2a |
 | L15, citações do parecer | **fechada** em 2026-12-05 (pergunta 79) | | |
 | L16, revistas e política de IA | parcial (2026-12-05); o resto é a L17 | | |
@@ -71,27 +74,25 @@ aberta e ainda sem cartão.
 | E10.4k, Lemma S5.3 e (2.5) | **fechada** em 2026-12-06: o reparo B fica de pé (D102); o fator `2λ` confere nos 13 usos | | |
 | E10.5, constantes em `p` e `q` | **fechada** em 2026-12-05 (Conjectura; D93) | | |
 | E10.5b, o item do `08` e `s_n` | **fechada** em 2026-12-06 | | |
-| E10.6, sensibilidade | preparada; rodada autorizada (D99), depois da E9.3b, ~1,8 h em 10 trab. | sonnet/medium | |
+| E10.6, sensibilidade | rodada em curso desde 11:54 (D99), ~1,8 h em 10 trab.; depois, E10.6b na Reserva 03 | sonnet/medium | |
 | E10.7, VCBART no supp | **fechada** em 2026-12-06 (tabela gerada, 27 linhas; supp 111 → 113 páginas; o ano do Deshpande à L17) | sonnet/low | |
 | a rota | | autor | G1 a G4 |
 | E11, E12, E7 | | | a rota |
 
 ## 4. Perguntas que pedem o autor
 
-As de 89 a 92 viraram D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
+As de 93 a 95 viraram D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 93; a próxima decisão, D107.
+A próxima pergunta nova é a 96; a próxima decisão, D111.
 
 ## 5. Próximo passo
 
-1. **Em curso (desktop):** a E9.3b rodou (exit 0); o `report` e a leitura do
-   G3(b) estão na Reserva 04. A E10.6 roda (`wafc/cache/e106/run/run.log`);
+1. **Em curso (desktop):** a E10.6 roda (`wafc/cache/e106/run/run.log`);
    no fim, o cartão E10.6b (agregar pareado contra o `core`).
-2. **Autor:** a L17 (CAPTCHAs); a versão do `WaveBased` com a base do
-   intervalo; o G3(b), quando a leitura chegar.
-3. **Antes da E9.2a:** a junção exata das 58 unidades de referência
-   (`wafc/scripts/14-junction.R`) com a versão do `WaveBased` que tem a base
-   do intervalo.
+2. **Autor:** a L17 (CAPTCHAs).
+3. **Antes da E9.2a:** a E9.2j, a junção exata das 58 unidades com o
+   `WaveBased` 2.10-1 numa biblioteca temporária; fixar o 2.10-1 no
+   `renv.lock` pelo GitHub em `26c42ab` se der `JUNCTION OK` (D110).
 4. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
    `\color{colR1}` no float; trocar por `colR2` ou tirar (E12.3).
