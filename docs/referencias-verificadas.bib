@@ -7,6 +7,14 @@
 % redigitar; nelas só se acrescentou a linha `doi`, conferida no Crossref.
 % Nada daqui leva mais a nota "[L1: confirmar]".
 %
+% Décima primeira rodada (L15, 2026-12): as citações do parecer, no fim do
+% arquivo, na seção própria. Sete entradas novas, conferidas no registro do
+% Crossref (título, autores, ano, veículo, volume, número, páginas, DOI) e,
+% para o resumo, no OpenAlex; nenhum PDF foi lido. Quatro já estavam aqui
+% (Ma et al. 2015; Huang et al. 2010; Marra & Wood 2011; van de Geer et al.
+% 2011). Oh, Naveau & Lee (2001): o Crossref e o OpenAlex registram só o
+% primeiro autor; os três vêm do Semantic Scholar e da citação do autor.
+%
 % Décima rodada (L14, 2026-10-06): a citação que a página do conjunto da
 % UCI pede, Zhang et al. (2017), lida no PDF (refs/zhang2017.pdf) e no
 % material suplementar (refs/zhang2017-supp.pdf, baixado com a permissão
@@ -1807,4 +1815,105 @@
   howpublished = {UCI Machine Learning Repository, \url{https://doi.org/10.24432/C5RK5G}, accessed 20 September 2026},
   doi          = {10.24432/C5RK5G},
   url          = {https://doi.org/10.24432/C5RK5G}
+}
+
+% ---------------------------------------------------------------------
+% Citações do parecer (L15, 2026-12). Registro do Crossref conferido em
+% 2026-12-05; resumo lido no OpenAlex; nenhum PDF lido.
+% ---------------------------------------------------------------------
+
+% Crossref 10.1214/aos/1176349548: Ann. Statist. 13(2) 689--705, 1985.
+@article{Stone-1985,
+  author  = {Stone, Charles J.},
+  title   = {Additive regression and other nonparametric models},
+  journal = {The Annals of Statistics},
+  year    = {1985},
+  volume  = {13},
+  number  = {2},
+  pages   = {689--705},
+  doi     = {10.1214/aos/1176349548}
+}
+
+% Crossref 10.1214/07-aos582: Ann. Statist. 37(1) 246--270, 2009 (o
+% Crossref tem também a versão de relatório técnico, 2006, DOI
+% 10.21236/ada472998, que não é a citada).
+@article{Meinshausen-Yu-2009,
+  author  = {Meinshausen, Nicolai and Yu, Bin},
+  title   = {Lasso-type recovery of sparse representations for high-dimensional data},
+  journal = {The Annals of Statistics},
+  year    = {2009},
+  volume  = {37},
+  number  = {1},
+  pages   = {246--270},
+  doi     = {10.1214/07-aos582}
+}
+
+% Crossref 10.1214/19-aos1833: Ann. Statist. 47(6) 3032--3068, 2019.
+@article{Sadhanala-Tibshirani-2019,
+  author  = {Sadhanala, Veeranjaneyulu and Tibshirani, Ryan J.},
+  title   = {Additive models with trend filtering},
+  journal = {The Annals of Statistics},
+  year    = {2019},
+  volume  = {47},
+  number  = {6},
+  pages   = {3032--3068},
+  doi     = {10.1214/19-aos1833}
+}
+
+% Crossref 10.1080/10618600.2015.1073155: JCGS 25(4) 1005--1025, 2016.
+@article{Petersen-Witten-Simon-2016,
+  author  = {Petersen, Ashley and Witten, Daniela and Simon, Noah},
+  title   = {Fused lasso additive model},
+  journal = {Journal of Computational and Graphical Statistics},
+  year    = {2016},
+  volume  = {25},
+  number  = {4},
+  pages   = {1005--1025},
+  doi     = {10.1080/10618600.2015.1073155}
+}
+
+% Crossref 10.1093/biomet/asy056: Biometrika 106(1) 87--107; publicado
+% online em 2018-12-13, fascículo impresso de 2019-03 (ano de citação 2019).
+% O "(2018)" do parecer, com a ordem Haris, Simon, Shojaie, é a do artigo
+% da NeurIPS (Haris-Simon-Shojaie-2018, acima), que é outro trabalho; este
+% é o da escolha da complexidade de cada componente (resumo).
+@article{Haris-Shojaie-Simon-2019,
+  author  = {Haris, Asad and Shojaie, Ali and Simon, Noah},
+  title   = {Nonparametric regression with adaptive truncation via a convex hierarchical penalty},
+  journal = {Biometrika},
+  year    = {2019},
+  volume  = {106},
+  number  = {1},
+  pages   = {87--107},
+  doi     = {10.1093/biomet/asy056}
+}
+
+% Crossref 10.1093/biomet/88.1.291: Biometrika 88(1) 291--298, 2001. O
+% Crossref e o OpenAlex listam só "H.-S. Oh"; os três autores (Hee-Seok
+% Oh, P. Naveau, Geunghee Lee) vêm do Semantic Scholar, e batem com a
+% citação do autor; o prenome de Lee não foi conferido na folha de rosto.
+% FORA ATÉ CONFERIR (orquestrador, 2026-12-05): o prenome de Lee e a
+% lista de autores não foram vistos na folha de rosto; sem "@" a entrada
+% não é lida pelo BibTeX. Pergunta 79 do ESTADO.
+% article{Oh-Naveau-Lee-2001,
+  author  = {Oh, Hee-Seok and Naveau, Philippe and Lee, Geunghee},
+  title   = {Polynomial boundary treatment for wavelet regression},
+  journal = {Biometrika},
+  year    = {2001},
+  volume  = {88},
+  number  = {1},
+  pages   = {291--298},
+  doi     = {10.1093/biomet/88.1.291}
+}
+
+% Crossref 10.1214/20-aos2000: Ann. Statist. 49(3) 1300--1317, 2021.
+@article{Chetverikov-Liao-Chernozhukov-2021,
+  author  = {Chetverikov, Denis and Liao, Zhipeng and Chernozhukov, Victor},
+  title   = {On cross-validated {L}asso in high dimensions},
+  journal = {The Annals of Statistics},
+  year    = {2021},
+  volume  = {49},
+  number  = {3},
+  pages   = {1300--1317},
+  doi     = {10.1214/20-aos2000}
 }

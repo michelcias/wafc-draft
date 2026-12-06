@@ -6,7 +6,7 @@ exemplos, ou outro de alto nível "que tenha mais a cara da proposta". Este
 documento compara os candidatos, propõe um alvo e registra o que ele pede.
 A proposta é **decisão D5, a ratificar** (`ESTADO.md`).
 
-**Estado da verificação:** o autor confirmou em 2026-09-19, no próprio
+**Estado da verificação:** (L16, 2026-12-05: seis revistas, quartil e IA; ver §7, quase tudo ainda "autor") o autor confirmou em 2026-09-19, no próprio
 SCImago, que a *Statistica Sinica* é **Q1** em Statistics and Probability,
 o que fecha o que restava de E0.3; as páginas do SCImago devolviam 403 desta
 máquina. As
@@ -265,3 +265,28 @@ contra o PDF compilado no template, não contra esta tabela.
 - [ ] Referências verificadas uma a uma no `.bib`; versão oficial, não arXiv.
 - [ ] Pacote `WaveBased` com versão etiquetada e citada; compêndio com DOI.
 - [ ] Carta de apresentação com a frase-tese e editores associados sugeridos.
+
+---
+
+## 7. Revistas candidatas e política de IA (L16, 2026-12)
+
+Lido em 2026-12-05. O SCImago devolveu 403 (tentado uma vez), então todo
+quartil é "autor". Springer, T&F (páginas da revista) e a IMS bloquearam a
+leitura (403, login ou verificação anti-bot). Nada aqui muda a §2 nem a D5.
+
+| Revista | Quartil (Stat. & Prob.) e ano | Teto | IA: regra | Declaração: onde e o que |
+|---|---|---|---|---|
+| Statistica Sinica | autor: https://www.scimagojr.com/journalsearch.php?q=Statistica+Sinica (já Q1 pelo autor, 2026-09-19) | 40 páginas em espaço duplo, com referências e apêndice; suplemento só online, PDF até 10 MB (lido 2026-12-05) | a página de instruções não menciona IA generativa; sem política própria lida, nem da editora (instituto, não editora) | nada exigido na página; autor: perguntar à revista ou reler antes da submissão |
+| Electronic Journal of Statistics | autor: https://www.scimagojr.com/journalsearch.php?q=Electronic+Journal+of+Statistics (Q1 em 2024 anotado antes, sem fonte) | sem teto declarado (leitura de 2026-09-18; releitura de 2026-12 bloqueada) | autor: https://imstat.org/journals-and-publications/ims-journals-policies/ | autor: mesma URL |
+| JCGS | autor: https://www.scimagojr.com/journalsearch.php?q=Journal+of+Computational+and+Graphical+Statistics | autor: https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=ucgs20 | política da editora T&F (a da revista não foi lida): permite ideias, revisão de linguagem, código e visualização com supervisão; proíbe IA como autor e texto ou código gerado sem revisão rigorosa; "Check the journal homepage" para IA além da linguagem | no artigo, declaração com a ferramenta e a versão, como foi usada e por quê |
+| Technometrics | autor: https://www.scimagojr.com/journalsearch.php?q=Technometrics | autor: https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=utch20 | política da editora T&F, igual à do JCGS (revista não lida) | igual ao JCGS |
+| CSDA | autor: https://www.scimagojr.com/journalsearch.php?q=Computational+Statistics+%26+Data+Analysis | autor: https://www.sciencedirect.com/journal/computational-statistics-and-data-analysis/publish/guide-for-authors | política da editora Elsevier (a da revista não foi lida): permite apoio de linguagem e organização de literatura com verificação; corretores gramaticais dispensam declaração; proíbe IA como autora, uso direto da saída como texto e geração ou alteração de imagens | no fim do manuscrito, acima das referências, sob o título "Declaration of Generative AI and AI-assisted technologies in the writing process": ferramenta, motivo, e que os autores revisaram e assumem a responsabilidade |
+| Statistics and Computing | autor: https://www.scimagojr.com/journalsearch.php?q=Statistics+and+Computing | autor: https://link.springer.com/journal/11222/submission-guidelines | política da editora Springer Nature (a da revista não foi lida): IA a serviço, com supervisão humana e transparência; a responsabilidade não se transfere; a página não diz onde declarar | autor: https://link.springer.com/journal/11222/submission-guidelines |
+
+URLs lidas em 2026-12-05: https://www3.stat.sinica.edu.tw/statistica/author_instru.html;
+https://www.elsevier.com/about/policies-and-standards/the-use-of-generative-ai-and-ai-assisted-technologies-in-writing-for-elsevier;
+https://taylorandfrancis.com/our-policies/ai-policy/;
+https://www.springernature.com/gp/policies/editorial-policies.
+Recusadas: scimagojr.com (403), tandfonline.com (403), sciencedirect.com (403),
+link.springer.com (redireciona ao login), imstat.org (verificação anti-bot).
+
