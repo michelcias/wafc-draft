@@ -225,11 +225,11 @@
     },
     "WaveBased": {
       "Package": "WaveBased",
-      "Version": "2.6-0",
+      "Version": "2.10-1",
       "Source": "GitHub",
       "Type": "Package",
       "Title": "Wavelet-Based Estimation",
-      "Date": "2026-08-20",
+      "Date": "2026-11-24",
       "Authors@R": "c(person(\"Michel H. Montoril\", role = c(\"aut\", \"cre\"), email = \"michel@ufscar.br\"))",
       "Author": "Michel H. Montoril [aut, cre]",
       "Maintainer": "Michel H. Montoril <michel@ufscar.br>",
@@ -263,8 +263,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "michelcias",
       "RemoteRepo": "WaveBased",
-      "RemoteRef": "e494b0eb64a605c9ed8d0a50f2552aea650321eb",
-      "RemoteSha": "e494b0eb64a605c9ed8d0a50f2552aea650321eb"
+      "RemoteRef": "26c42aba08a72db7887793f43c42ebeaec465763",
+      "RemoteSha": "26c42aba08a72db7887793f43c42ebeaec465763"
     },
     "codetools": {
       "Package": "codetools",

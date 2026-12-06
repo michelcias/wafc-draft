@@ -95,9 +95,25 @@ wafc_window <- function(u, d = 0.08) {
 #' smooth scenario reads \eqn{s' = 3/2} (see \code{\link{wafc_sprime}}),
 #' and repeating it here would confound the two effects.
 #'
+#' The trend components of the gate G2 (step E9.2a) are smooth, monotone
+#' and take different values at the two endpoints, so their periodic
+#' extension jumps where \eqn{1} joins \eqn{0}: \code{"sigmoid"}
+#' (\eqn{1/(1 + e^{-8(u - 0.4)})}), \code{"expo"} (\eqn{e^{2u}}) and
+#' \code{"logu"} (\eqn{\log(1 + 5u)}), all analytic on \eqn{[0,1]}. The
+#' cell \code{trend.inhom} adds one of them to each component of the
+#' inhomogeneous scenario: \code{"bumps.trend"} is \code{"bumps"} plus
+#' \code{"sigmoid"}, \code{"blocks.trend"} is \code{"blocks"} plus
+#' \code{"expo"} and \code{"heavisine.trend"} is \code{"heavisine"} plus
+#' \code{"logu"}, each sum of two centred components of unit norm,
+#' centred and normalised again, so that the trend carries about half of
+#' the variance of the component.
+#'
 #' @param name One of \code{"sine"}, \code{"cosine"}, \code{"cubic"},
 #'   \code{"gaussians"}, \code{"chirp"}, \code{"bumps"},
-#'   \code{"blocks"}, \code{"heavisine"} or \code{"zero"}. The last three
+#'   \code{"blocks"}, \code{"heavisine"}, \code{"zero"}, or one of the
+#'   components of the gate G2, \code{"sigmoid"}, \code{"expo"},
+#'   \code{"logu"}, \code{"bumps.trend"}, \code{"blocks.trend"} and
+#'   \code{"heavisine.trend"}. The three before \code{"zero"}
 #'   are the test functions of Donoho and Johnstone (1994), with their usual
 #'   constants, seen as functions on the unit interval.
 #'
@@ -116,7 +132,9 @@ wafc_window <- function(u, d = 0.08) {
 #' @export
 wafc_component <- function(name = c("sine", "cosine", "cubic", "gaussians",
                                     "chirp", "bumps", "blocks", "heavisine",
-                                    "zero")) {
+                                    "zero", "sigmoid", "expo", "logu",
+                                    "bumps.trend", "blocks.trend",
+                                    "heavisine.trend")) {
   name <- match.arg(name)
   if (name == "zero") return(function(u) rep_len(0, length(u)))
   raw <- switch(
@@ -159,7 +177,15 @@ wafc_component <- function(name = c("sine", "cosine", "cubic", "gaussians",
     },
     heavisine = function(u) {
       4 * sin(4 * pi * u) - sign(u - 0.3) - sign(0.72 - u)
-    }
+    },
+    ## The trends of the gate G2 (step E9.2a): smooth, monotone, with
+    ## g(0) != g(1), and the inhomogeneous components plus one of them.
+    sigmoid = function(u) 1 / (1 + exp(-8 * (u - 0.4))),
+    expo = function(u) exp(2 * u),
+    logu = function(u) log1p(5 * u),
+    bumps.trend = wafc_trend_sum("bumps", "sigmoid"),
+    blocks.trend = wafc_trend_sum("blocks", "expo"),
+    heavisine.trend = wafc_trend_sum("heavisine", "logu")
   )
   ## Centring and normalisation constants on a fixed midpoint grid: the
   ## spikes of bumps are narrow (w = 0.005), so the grid has to be fine.
@@ -168,6 +194,14 @@ wafc_component <- function(name = c("sine", "cosine", "cubic", "gaussians",
   mu <- mean(v)
   sdv <- sqrt(mean((v - mu)^2))
   function(u) (raw(u) - mu) / sdv
+}
+
+## The sum of two centred components of unit norm (step E9.2a), which
+## wafc_component() centres and normalises again.
+wafc_trend_sum <- function(a, b) {
+  ga <- wafc_component(a)
+  gb <- wafc_component(b)
+  function(u) ga(u) + gb(u)
 }
 
 #' Active structure of a scenario
@@ -181,7 +215,10 @@ wafc_component <- function(name = c("sine", "cosine", "cubic", "gaussians",
 #' \code{"regime"}; see \code{\link{wafc_sprime}}.
 #'
 #' @param scenario One of \code{"smooth"}, \code{"uneven"},
-#'   \code{"inhomogeneous"} or \code{"null"}.
+#'   \code{"inhomogeneous"}, \code{"null"}, or the cells of the gate G2
+#'   (step E9.2a), \code{"trend"} (the trends \code{"sigmoid"},
+#'   \code{"expo"} and \code{"logu"}) and \code{"trend.inhom"} (the
+#'   inhomogeneous components plus a trend).
 #' @param p,q Numbers of linear and of modulating covariates.
 #' @param regime The regime the attribute \code{"sprime"} is read in, as
 #'   in \code{\link{wafc_sprime}}.
@@ -195,7 +232,7 @@ wafc_component <- function(name = c("sine", "cosine", "cubic", "gaussians",
 #'
 #' @export
 wafc_scenario <- function(scenario = c("smooth", "uneven", "inhomogeneous",
-                                       "null"),
+                                       "null", "trend", "trend.inhom"),
                           p, q, regime = c("periodic", "margin", "interval")) {
   scenario <- match.arg(scenario)
   regime <- match.arg(regime)
@@ -205,7 +242,10 @@ wafc_scenario <- function(scenario = c("smooth", "uneven", "inhomogeneous",
     nm <- switch(scenario,
                  smooth = c("sine", "cubic", "cosine"),
                  uneven = c("gaussians", "chirp", "cosine"),
-                 inhomogeneous = c("bumps", "blocks", "heavisine"))
+                 inhomogeneous = c("bumps", "blocks", "heavisine"),
+                 trend = c("sigmoid", "expo", "logu"),
+                 trend.inhom = c("bumps.trend", "blocks.trend",
+                                 "heavisine.trend"))
     ## beta_1 additive in two modulating covariates, beta_2 in one, the
     ## remaining coefficients constant.
     out[1L, 1L] <- nm[1L]
@@ -226,7 +266,15 @@ wafc_sprime_value <- function(scenario, regime) {
   tab <- rbind(smooth        = c(periodic = 3/2, margin = 4, interval = 4),
                uneven        = c(4,              4,          4),
                inhomogeneous = c(1/2,            1/2,        1/2),
-               null          = c(3/2,            3/2,        3/2))
+               null          = c(3/2,            3/2,        3/2),
+               ## the gate G2 (step E9.2a), declared and not measured: a
+               ## trend jumps where the periodic extension joins 1 to 0
+               ## (r = 0 of the Lemma on the order of the discontinuity of
+               ## 07-rota-intervalo.tex, s' = 1/2), and is analytic on the
+               ## interval (s' = N = 4 under the margin and the interval);
+               ## trend.inhom keeps the jumps of blocks and heavisine
+               trend         = c(1/2,            4,          4),
+               trend.inhom   = c(1/2,            1/2,        1/2))
   out <- tab[scenario, regime]
   attr(out, "regime") <- regime
   out
@@ -280,7 +328,10 @@ wafc_sprime_value <- function(scenario, regime) {
 #' recorded here so that the two are not chosen independently.
 #'
 #' @param scenario One of \code{"smooth"}, \code{"uneven"},
-#'   \code{"inhomogeneous"} or \code{"null"}.
+#'   \code{"inhomogeneous"}, \code{"null"}, or the cells of the gate G2
+#'   (step E9.2a), \code{"trend"} (the trends \code{"sigmoid"},
+#'   \code{"expo"} and \code{"logu"}) and \code{"trend.inhom"} (the
+#'   inhomogeneous components plus a trend).
 #' @param regime \code{"periodic"} (the default), \code{"margin"} or
 #'   \code{"interval"}.
 #'
@@ -295,7 +346,7 @@ wafc_sprime_value <- function(scenario, regime) {
 #'
 #' @export
 wafc_sprime <- function(scenario = c("smooth", "uneven", "inhomogeneous",
-                                     "null"),
+                                     "null", "trend", "trend.inhom"),
                         regime = c("periodic", "margin", "interval")) {
   scenario <- match.arg(scenario)
   regime <- match.arg(regime)
@@ -314,7 +365,10 @@ wafc_sprime <- function(scenario = c("smooth", "uneven", "inhomogeneous",
 #'   \eqn{c_1 + \sum_m g_{1m}(U_m)} part of the model.
 #' @param q Number of modulating covariates.
 #' @param scenario One of \code{"smooth"}, \code{"uneven"},
-#'   \code{"inhomogeneous"} or \code{"null"}; see
+#'   \code{"inhomogeneous"}, \code{"null"}, or the cells of the gate G2
+#'   (step E9.2a), \code{"trend"} (the trends \code{"sigmoid"},
+#'   \code{"expo"} and \code{"logu"}) and \code{"trend.inhom"} (the
+#'   inhomogeneous components plus a trend); see
 #'   \code{\link{wafc_scenario}}.
 #' @param regime The regime the declared \code{sprime} is read in; see
 #'   \code{\link{wafc_sprime}}. It labels a number, and changes nothing
@@ -421,7 +475,7 @@ wafc_sprime <- function(scenario = c("smooth", "uneven", "inhomogeneous",
 #' @export
 simulate_wafc <- function(n, p = 3L, q = 2L,
                           scenario = c("smooth", "uneven", "inhomogeneous",
-                                       "null"),
+                                       "null", "trend", "trend.inhom"),
                           seed = NULL, snr = 4, sigma = NULL,
                           x_dist = c("gaussian", "uniform"),
                           intercept = TRUE,

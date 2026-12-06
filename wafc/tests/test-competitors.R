@@ -1490,3 +1490,81 @@ test_that("a competitor prints its method, its levels and its blocks", {
     expect_output(print(kp), "blocks kept: [0-6] of 6")
   }
 })
+
+## ---------------------------------------------------------------------------
+## The basis of the smooths of wafc_fit_gam(): bs and m (step E9.4a)
+## ---------------------------------------------------------------------------
+
+test_that("the defaults of bs and m leave the fit of wafc_fit_gam as it was", {
+  skip_if_not(has("mgcv"))
+  by_hand <- gam_by_hand(c(10L, 10L), "REML", "gam")
+  f0 <- wafc_fit_gam(xk, uk, yk, k = 10L)
+  f1 <- wafc_fit_gam(xk, uk, yk, k = 10L, bs = "tp", m = NA)
+  expect_identical(unname(stats::coef(f0[["fit"]])),
+                   unname(stats::coef(by_hand)))
+  expect_identical(stats::coef(f1[["fit"]]), stats::coef(f0[["fit"]]))
+  expect_identical(f0[["fit"]][["sp"]], by_hand[["sp"]])
+  ## the same through the search of the grid and the engine of the study
+  g0 <- wafc_fit_gam(xk, uk, yk, k = gridk, k.select = "reml", engine = "bam")
+  g1 <- wafc_fit_gam(xk, uk, yk, k = gridk, k.select = "reml", engine = "bam",
+                     bs = "tp")
+  expect_identical(g0[["extra"]][["k"]], g1[["extra"]][["k"]])
+  expect_identical(stats::coef(g0[["fit"]]), stats::coef(g1[["fit"]]))
+})
+
+test_that("bs = 'ad' fits the adaptive smooths, with the terms of the other bases", {
+  skip_if_not(has("mgcv"))
+  ## mgcv 1.9-5 stops on an adaptive smooth with select = TRUE (subscript out
+  ## of bounds in sm$D); the 1.9-4 of the study's renv fits it.
+  skip_if(inherits(try(mgcv::gam(y ~ s(x, k = 12, bs = "ad"),
+                                 data = data.frame(x = seq(0, 1, length.out = 80),
+                                                   y = sin(seq(0, 6, length.out = 80))),
+                                 select = TRUE), silent = TRUE), "try-error"),
+          "this mgcv cannot fit bs = \"ad\" with select = TRUE")
+  ad_by_hand <- function(k) {
+    dat <- data.frame(x1 = xk[, 1L], x2 = xk[, 2L], u1 = uk[, 1L],
+                      u2 = uk[, 2L], y = yk)
+    fo <- stats::as.formula(sprintf(paste(
+      "y ~ 0 + x1 + x2 + s(u1, k = %d, bs = \"ad\", m = 5, by = x1) +",
+      "s(u2, k = %d, bs = \"ad\", m = 5, by = x1) +",
+      "s(u1, k = %d, bs = \"ad\", m = 5, by = x2) +",
+      "s(u2, k = %d, bs = \"ad\", m = 5, by = x2)"), k, k, k, k))
+    mgcv::bam(fo, data = dat, method = "fREML", discrete = TRUE, select = TRUE)
+  }
+  f <- wafc_fit_gam(xk, uk, yk, k = 20L, engine = "bam", bs = "ad", m = 5)
+  expect_equal(unname(stats::coef(f[["fit"]])),
+               unname(stats::coef(ad_by_hand(20L))), tolerance = 1e-8)
+  expect_identical(vapply(f[["fit"]][["smooth"]], function(s) s[["label"]], ""),
+                   c("s(u1):x1", "s(u2):x1", "s(u1):x2", "s(u2):x2"))
+  expect_identical(vapply(f[["fit"]][["smooth"]],
+                          function(s) s[["bs.dim"]], 0), rep(20, 4))
+  ## m penalties of the basis of the penalty, and the one of select = TRUE
+  expect_identical(lengths(lapply(f[["fit"]][["smooth"]], `[[`, "S")),
+                   rep(6L, 4))
+  ## the readings of a fit keep their shape: beta, components and blocks
+  b <- f[["beta"]](uk[1:5, , drop = FALSE])
+  expect_identical(dim(b), c(5L, 2L))
+  expect_true(all(is.finite(b)))
+  g <- f[["g"]](uk[1:5, , drop = FALSE])
+  expect_identical(dim(g), c(2L, 2L))
+  expect_identical(dim(f[["blocks"]]), c(2L, 2L))
+  ## the search of k scores every candidate that mgcv can build: a basis of
+  ## 5 is too small for the penalty basis m = 5, and that candidate leaves
+  ## the search with the reason of mgcv, as any candidate that fails does
+  s <- wafc_fit_gam(xk, uk, yk, k = gridk, k.select = "reml", engine = "bam",
+                    bs = "ad", m = 5)
+  kt <- s[["extra"]][["k.table"]]
+  expect_identical(nrow(kt), length(gridk))
+  expect_match(kt[["error"]][kt[["k"]] == 5L], "penalty basis too large")
+  ok <- kt[["k"]] > 5L
+  expect_true(all(is.na(kt[["error"]][ok])))
+  expect_true(all(is.finite(kt[["score"]][ok])))
+  expect_true(s[["extra"]][["k"]][1L] %in% kt[["k"]][ok])
+})
+
+test_that("bs and m are checked", {
+  expect_error(wafc_fit_gam(xk, uk, yk, bs = 1), "basis code")
+  expect_error(wafc_fit_gam(xk, uk, yk, bs = c("ad", "tp")), "basis code")
+  expect_error(wafc_fit_gam(xk, uk, yk, m = 0), "positive integer")
+  expect_error(wafc_fit_gam(xk, uk, yk, m = c(2, 3)), "positive integer")
+})

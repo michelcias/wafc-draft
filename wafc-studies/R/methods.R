@@ -605,3 +605,72 @@ sens_names <- c("wafc.db4", "wafc.db6", "wafc.db10", "wafc.sym8",
 study_methods <- c(study_methods,
                    stats::setNames(lapply(sens_names, sens_method),
                                    sens_names))
+
+## ---------------------------------------------------------------------------
+## The gate G2: components that are not periodic
+## ---------------------------------------------------------------------------
+##
+## The two remedies of the boundary of step E9.2a, each a variant of "wafc"
+## built as the variants of the sensitivity block above (rows
+## "<method>.cv1se" and "<method>.cv", the search, the folds, the grids of J
+## and the thresholds of "wafc", so a variant is paired with the production
+## rows of the same replicate). The variant is declared in `method_options`
+## of config/gate2.yaml and passed through cv.wafc() to wafc_design():
+##
+##   wafc.int    {boundary: interval}, the interval basis of Cohen,
+##               Daubechies and Vial; its grid of J starts above the
+##               coarsest level of that basis (4 with the Daublet of size 8);
+##   wafc.poly   {poly: 1}, the unpenalized polynomial term of degree 1 in
+##               each block, with the periodized basis;
+##   wafc.poly2  {poly: 2}, the same with degree 2.
+##
+## None of the methods above changes.
+
+g2_names <- c("wafc.int", "wafc.poly", "wafc.poly2")
+study_methods <- c(study_methods,
+                   stats::setNames(lapply(g2_names, sens_method), g2_names))
+
+## ---------------------------------------------------------------------------
+## The gate G4: a locally adaptive competitor
+## ---------------------------------------------------------------------------
+##
+## The gate asks whether the WAFC stays competitive with a competitor whose
+## smoothness varies along the covariate. The competitor is "gam.reml" with
+## the adaptive smooth of mgcv (bs = "ad"): every block (l, m) is
+## s(u_m, k, bs = "ad", m = 5, by = x_l), whose penalty is a weighted sum of
+## 5 penalties, so each smooth has 5 smoothing parameters (and the one of
+## select = TRUE), and the weights of the penalty vary along u_m. The fit,
+## the search of k by the REML score, the engine (bam, fREML, discrete) and
+## the grid of k are those of "gam.reml" of the production at each sample
+## size, so the rows are paired with it and with "wafc.cv1se" of the same
+## replicate. A value of k below the basis the penalty needs (5 with
+## m = 5) is left out of the search by mgcv, with its reason in gam_k.csv.
+## Its options, `bs` and `m`, are declared in `method_options`.
+##
+##   gam.ad   row "gam.ad"
+##
+## None of the methods above changes.
+
+## The argument `m` of wafc_fit_gam() is partially matched by `method` of
+## wafc_competitor(), which takes the engine positionally: with `m` in the
+## list, the engine would be matched to `x`. fit_competitor() is therefore run
+## with a wafc_competitor() that names `method` before the call.
+gate4_competitor <- function(...) {
+  a <- list(...)
+  nm <- names(a)
+  if (is.null(nm)) nm <- rep("", length(a))
+  i <- which(!nzchar(nm))[1L]
+  names(a)[i] <- "method"
+  do.call(wafc_competitor, a)
+}
+gate4_fit_competitor <- fit_competitor
+environment(gate4_fit_competitor) <- list2env(
+  list(wafc_competitor = gate4_competitor), parent = environment(fit_competitor))
+
+study_methods <- c(study_methods, list(
+  gam.ad = list(
+    rows = "gam.ad",
+    fit = function(ctx, tuning, options) {
+      gate4_fit_competitor(ctx, tuning, options, "gam.ad", "gam",
+                           list(k = tuning[["k"]]))
+    })))

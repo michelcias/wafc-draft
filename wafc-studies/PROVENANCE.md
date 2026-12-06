@@ -37,8 +37,17 @@ pinned in `renv.lock`:
 | | |
 |---|---|
 | repository | `michelcias/WaveBased` |
-| commit | `e494b0eb64a605c9ed8d0a50f2552aea650321eb` |
-| version | 2.6-0 |
+| commit | `26c42aba08a72db7887793f43c42ebeaec465763` |
+| version | 2.10-1 |
+
+The designs `core`, `arms`, `scale`, `gate1`, `sens` and the applications
+were run with version 2.6-0 (commit
+`e494b0eb64a605c9ed8d0a50f2552aea650321eb`); the session of each run
+names it. Version 2.10-1 adds the basis on the interval
+(`boundary = "interval"`); with the default periodic boundary it gives
+the same rows as 2.6-0 up to a relative difference of 1e-14 in the
+wavelet methods (a different order of summation), with every discrete
+choice (resolution, penalty, kept blocks) equal.
 
 ## Data
 

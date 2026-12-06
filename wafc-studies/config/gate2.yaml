@@ -1,0 +1,124 @@
+# ============================================================
+# gate2.yaml -- the gate G2: components that are not periodic
+# ============================================================
+# Does the advantage of the WAFC survive components whose periodic
+# extension jumps where 1 joins 0? Three variants of the WAFC are run
+# beside the WAFC of the production (the periodized basis):
+#
+#   wafc.int   the interval basis of Cohen, Daubechies and Vial
+#              (boundary = "interval", WaveBased 2.10-1), its rotated
+#              scaling functions unpenalized (derivations/
+#              07-rota-intervalo.tex, equation (bloco));
+#   wafc.poly  the periodized basis with an unpenalized polynomial term of
+#              degree 1 in each block (the shifted Legendre polynomials,
+#              centred);
+#   wafc.poly2 the same with degree 2.
+#
+# Each gives the rows "<method>.cv1se" and "<method>.cv", with the search,
+# the folds and the thresholds of "wafc" (the sensitivity block of
+# R/methods.R). See the gate G2 block of R/methods.R.
+#
+# Two new cells, `trend` (the smooth monotone trends sigmoid, logu and expo,
+# with different values at the two ends) and `trend.inhom` (bumps, blocks
+# and heavisine, each plus one of the trends), with the structure of the
+# core (three active blocks of six) and the signal-to-noise of the core cell
+# each one varies (smooth, 4; inhomogeneous, 3). Their seed keys are
+# appended to the keys of study.yaml, so the seeds of every other cell do
+# not move. Every method of the gate runs there.
+#
+# The five cells of core.yaml, at n = 500 and 1000, with the same
+# definitions and seed keys, run only wafc.int, wafc.poly and wafc.poly2 (item (iii) of
+# the criterion): the replicate r of a cell here draws the training sample,
+# the test sample and the folds of the replicate r of that cell in the
+# production, so these rows are paired with the rows "wafc.cv1se" and
+# "wafc.cv" of the production.
+#
+# Criterion (docs/plano-fase2.md, G2), for the best of the three variants:
+# (i) in `trend`, the ratio to gam.reml at most the ratio of `smooth` at the
+# same n plus 0.05; (ii) in `trend.inhom`, at most 1.00 at one n and 1.03 at
+# the other; (iii) in the core cells, no worse than the periodic WAFC by
+# more than 2%.
+#
+# Choices made before the run: the grid of J of wafc.int is 5, ..., 8, the
+# smallest the interval basis with the Daublet of size 8 allows and the top
+# of the production grid; the polynomial term is run at degrees 1 and 2, both
+# reported, and the criterion reads the best variant; the scaling functions
+# of the interval basis are not penalized, block by block.
+# ------------------------------------------------------------
+
+design: gate2
+replicates: 30
+sample_sizes: [500, 1000]
+
+seeds:
+  keys: [smooth, inhomogeneous, mixed, "null", uneven, scale, trend,
+         trend.inhom]
+
+methods: [wafc, wafc.int, wafc.poly, wafc.poly2, gam.reml, gam.gcv, oracle]
+
+method_options:
+  wafc.int:  {boundary: interval}
+  wafc.poly: {poly: 1}
+  wafc.poly2: {poly: 2}
+
+# The grids of study.yaml, but wafc.int, whose basis starts at level 4:
+# the part of the production grid above it, J = 5, ..., 8.
+tuning:
+  "500":
+    methods:
+      wafc.int: {J: [5, 6, 7, 8]}
+  "1000":
+    methods:
+      wafc.int: {J: [5, 6, 7, 8]}
+
+cells:
+  trend:
+    scenario: trend
+    p: 3
+    q: 2
+    snr: 4
+  trend.inhom:
+    scenario: trend.inhom
+    p: 3
+    q: 2
+    snr: 3
+  smooth:
+    scenario: smooth
+    p: 3
+    q: 2
+    snr: 4
+    exclude: [wafc, gam.reml, gam.gcv, oracle]
+  inhomogeneous:
+    scenario: inhomogeneous
+    p: 3
+    q: 2
+    snr: 3
+    exclude: [wafc, gam.reml, gam.gcv, oracle]
+  mixed:
+    scenario: inhomogeneous
+    p: 4
+    q: 4
+    snr: 3
+    exclude: [wafc, gam.reml, gam.gcv, oracle]
+  "null":
+    scenario: "null"
+    p: 3
+    q: 2
+    sigma: 0.62
+    exclude: [wafc, gam.reml, gam.gcv, oracle]
+  uneven:
+    scenario: uneven
+    p: 3
+    q: 2
+    snr: 4
+    exclude: [wafc, gam.reml, gam.gcv, oracle]
+
+labels:
+  wafc.int.cv1se:  WAFC, interval basis
+  wafc.int.cv:     WAFC, interval basis (cv)
+  wafc.poly.cv1se:  WAFC, polynomial term of degree 1
+  wafc.poly.cv:     WAFC, polynomial term of degree 1 (cv)
+  wafc.poly2.cv1se: WAFC, polynomial term of degree 2
+  wafc.poly2.cv:    WAFC, polynomial term of degree 2 (cv)
+
+reference: wafc.cv1se

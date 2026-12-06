@@ -440,3 +440,48 @@ test_that("an ill-formed 'structure' is an informative error", {
   s_bad[3L, 2L] <- "doppler"
   expect_error(sim(s_bad), "unknown component\\(s\\) in 'structure': \"doppler\"")
 })
+
+## ---------------------------------------------------------------------------
+## The cells of the gate G2 (step E9.2a)
+## ---------------------------------------------------------------------------
+
+test_that("the trend components are smooth, monotone and differ at the ends", {
+  ## the grid of the constants of wafc_component()
+  v <- (seq_len(2^16) - 0.5) / 2^16
+  for (nm in c("sigmoid", "expo", "logu")) {
+    g <- wafc_component(nm)
+    expect_lt(abs(mean(g(v))), 1e-10)
+    expect_equal(mean(g(v)^2), 1, tolerance = 1e-6)
+    expect_true(all(diff(g(v)) > 0))
+    expect_gt(abs(g(1) - g(0)), 1)
+  }
+  for (nm in c("bumps.trend", "blocks.trend", "heavisine.trend")) {
+    g <- wafc_component(nm)
+    expect_lt(abs(mean(g(v))), 1e-10)
+    expect_equal(mean(g(v)^2), 1, tolerance = 1e-6)
+  }
+  ## the sum keeps both parts: the trend of blocks.trend is half of its
+  ## variance, up to the (small) correlation of blocks and expo
+  b <- wafc_component("blocks")(v)
+  e <- wafc_component("expo")(v)
+  expect_equal(wafc_component("blocks.trend")(v),
+               (b + e) / sqrt(mean((b + e)^2)), tolerance = 1e-8)
+})
+
+test_that("the cells trend and trend.inhom have the structure of the core", {
+  st <- wafc_scenario("trend", 3L, 2L)
+  expect_equal(which(nzchar(st)), c(1L, 2L, 4L))
+  expect_equal(st[nzchar(st)], c("sigmoid", "logu", "expo"))
+  si <- wafc_scenario("trend.inhom", 3L, 2L)
+  expect_equal(si[nzchar(si)],
+               c("bumps.trend", "heavisine.trend", "blocks.trend"))
+  expect_equal(as.numeric(wafc_sprime("trend")), 1/2)
+  expect_equal(as.numeric(wafc_sprime("trend", "interval")), 4)
+  expect_equal(as.numeric(wafc_sprime("trend.inhom", "interval")), 1/2)
+  ## same draws of u, x and the errors as the other scenarios with the seed
+  a <- simulate_wafc(200L, p = 3L, q = 2L, scenario = "trend", seed = 5L)
+  b <- simulate_wafc(200L, p = 3L, q = 2L, scenario = "smooth", seed = 5L)
+  expect_identical(a[["u"]], b[["u"]])
+  expect_identical(a[["x"]], b[["x"]])
+  expect_equal(a[["scenario"]], "trend")
+})

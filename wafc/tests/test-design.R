@@ -52,6 +52,11 @@ NJ <- 2L^J - 1L
 x0 <- cbind(1, stats::rnorm(n))
 u0 <- matrix(stats::runif(n * q), n, q)
 
+## The interval basis needs WaveBased 2.10-1 (step E9.2a).
+wafc_has_interval <- function() {
+  "interval" %in% eval(formals(WaveBased::wbasis)[["boundary"]])
+}
+
 ## ---------------------------------------------------------------------------
 
 test_that("the loader declares the dependencies it uses", {
@@ -263,9 +268,9 @@ test_that("the margin asked for by the caller is the one used", {
                rep(0, q))
 })
 
-## boundary = "interval" still raises an error in wafc_design(), so the
-## branch is read where it lives: with no periodization there is nothing to
-## keep the data away from and the default margin is zero.
+## With no periodization there is nothing to keep the data away from, and
+## the default margin of the interval basis is zero (read where it lives,
+## and in the design below).
 test_that("the default margin of the interval basis is zero", {
   expect_equal(wafc_eps(NULL, q = 2L, rescale = TRUE, boundary = "interval"),
                c(0, 0))
@@ -281,14 +286,162 @@ test_that("the design validates its arguments", {
   expect_error(wafc_design(x0, u0[-1L, ], J = J), "same number of rows")
   expect_error(wafc_design(x0, u0, J = 0L), "larger than 'j0'")
   expect_error(wafc_design(x0, u0, J = J, j0 = 1L), "Only j0 = 0")
-  expect_error(wafc_design(x0, u0, J = J, boundary = "interval"),
-               "not implemented")
+  ## the interval basis starts at its own coarsest level (4 for the
+  ## Daublet of size 8, E9.2a), so J = 3 is refused with that level named
+  if (wafc_has_interval()) {
+    expect_error(wafc_design(x0, u0, J = J, boundary = "interval"),
+                 "coarsest level 4")
+  }
+  expect_error(wafc_design(x0, u0, J = J, poly = -1L), "non-negative")
+  expect_error(wafc_design(x0, u0, J = J, poly = 1.5), "non-negative")
   expect_error(wafc_design(x0, u0, J = c(3L, 3L, 3L)), "length 1 or one entry")
   expect_error(wafc_design(x0, u0, J = J, eps = 0.7), "\\[0, 0.5\\)")
   ## one J per modulating covariate is allowed
   d <- wafc_design(x0, u0, J = c(2L, 4L), rescale = FALSE)
   expect_equal(d[["nvars"]], p + p * ((2^2 - 1) + (2^4 - 1)))
   expect_equal(lengths(d[["blocks"]], use.names = FALSE), c(3L, 15L, 3L, 15L))
+})
+
+## ---------------------------------------------------------------------------
+## The remedies of the boundary (step E9.2a): the interval basis and the
+## polynomial term
+## ---------------------------------------------------------------------------
+
+test_that("the default design has no free column and is the one of before", {
+  d <- wafc_design(x0, u0, J = J)
+  e <- wafc_design(x0, u0, J = J, boundary = "periodic", poly = 0L)
+  expect_identical(d[["Z"]], e[["Z"]])
+  expect_identical(d[["free"]], integer(0L))
+  expect_identical(d[["poly"]], 0L)
+  expect_identical(d[["width"]], d[["NJ"]])
+  expect_equal(d[["penalty.factor"]], c(rep(0, p), rep(1, p * q * NJ)))
+  expect_equal(unname(as.matrix(d[["Z"]])),
+               unname(ref_design(x0, wafc_rescale(u0, eps = 0)[["u"]], J)))
+  ## a spec built before E9.2a (no poly, j0.basis, interval.Q) still works
+  old <- d
+  old[["poly"]] <- old[["j0.basis"]] <- old[["interval.Q"]] <- NULL
+  old[["free"]] <- old[["width"]] <- NULL
+  expect_identical(wafc_design(x0, u0, spec = old)[["Z"]], d[["Z"]])
+})
+
+test_that("the shifted Legendre polynomials are orthonormal and centred", {
+  g <- (seq_len(2^14) - 0.5) / 2^14
+  P <- wafc_legendre(g, 4L)
+  expect_equal(crossprod(P) / length(g), diag(4), tolerance = 1e-6)
+  expect_lt(max(abs(colMeans(P))), 1e-7)
+  expect_equal(P[, 1L], sqrt(3) * (2 * g - 1))
+  expect_equal(P[, 2L], sqrt(5) * (6 * g^2 - 6 * g + 1))
+})
+
+test_that("poly = d adds d free columns at the head of every block", {
+  d <- wafc_design(x0, u0, J = J, poly = 2L)
+  expect_equal(d[["width"]], rep(NJ + 2L, q))
+  expect_equal(d[["nvars"]], p + p * q * (NJ + 2L))
+  first <- vapply(d[["blocks"]], `[`, 1L, 1L)
+  expect_equal(d[["free"]], as.integer(sort(c(first, first + 1L))))
+  expect_equal(d[["penalty.factor"]][d[["free"]]], rep(0, p * q * 2L))
+  expect_equal(sum(d[["penalty.factor"]] == 1), p * q * NJ)
+  expect_equal(colnames(d[["Z"]])[d[["blocks"]][[1L]][1:3]],
+               c("x1:u1:poly1", "x1:u1:poly2", "x1:u1:psi0.0"))
+  ## the wavelet columns are those of the default design
+  d0 <- wafc_design(x0, u0, J = J)
+  wav <- setdiff(seq_len(d[["nvars"]]), d[["free"]])
+  expect_identical(unname(d[["Z"]][, wav]), unname(d0[["Z"]]))
+  expect_error(wafc_design(x0, u0, J = 6L, poly = 1L, boundary = "interval"),
+               "collinear")
+})
+
+test_that("a coefficient polynomial of degree <= d is recovered exactly with poly = d", {
+  set.seed(9)
+  nn <- 300L
+  x <- cbind(1, stats::rnorm(nn))
+  u <- cbind(c(0, 1, stats::runif(nn - 2L)), c(0, 1, stats::runif(nn - 2L)))
+  ## raw powers, centred: g_11 of degree 2, g_21 of degree 1, the others 0
+  g11 <- function(v) 1.5 * (v^2 - 1/3) - 0.8 * (v - 1/2)
+  g21 <- function(v) -2 * (v - 1/2)
+  y <- x[, 1] * (0.7 + g11(u[, 1])) + x[, 2] * (-1.2 + g21(u[, 1]))
+  ## the tolerance of grpreg sets how exact the unpenalized fit is (5e-5
+  ## at its default 1e-4, 1e-12 at 1e-12)
+  fit <- wafc(x, u, y, J = 4L, poly = 2L, rescale = FALSE, thresh = 1e-12)
+  ## at the first point of the path every wavelet column is zero and the
+  ## fit is least squares on the level terms and the free columns
+  expect_equal(fit[["nzero"]][1L], 0L)
+  s1 <- fit[["lambda"]][1L]
+  r <- y - suppressWarnings(predict(fit, x, u, s = s1))
+  expect_lt(max(abs(r)), 1e-10)
+  v <- (0:64) / 64
+  fn <- suppressWarnings(wafc_functions(fit, s = s1, grid = v))
+  expect_lt(max(abs(fn[["g"]][[1, 1]] - g11(v))), 1e-10)
+  expect_lt(max(abs(fn[["g"]][[2, 1]] - g21(v))), 1e-10)
+  expect_lt(max(abs(fn[["g"]][[1, 2]])), 1e-10)
+  expect_lt(max(abs(unname(fn[["cc"]]) - c(0.7, -1.2))), 1e-10)
+})
+
+test_that("the interval basis gives blocks of 2^J - 1 orthonormal, centred columns", {
+  skip_if_not(wafc_has_interval(), "WaveBased without boundary = \"interval\"")
+  g <- (seq_len(2^13) - 0.5) / 2^13
+  d <- wafc_design(matrix(1, length(g), 1L), matrix(g, ncol = 1L), J = 6L,
+                   boundary = "interval", rescale = FALSE)
+  expect_equal(d[["j0.basis"]], 4L)
+  expect_equal(d[["width"]], 2L^6 - 1L)
+  expect_equal(d[["free"]], 1L + seq_len(15L))
+  expect_equal(d[["penalty.factor"]], c(0, rep(0, 15L), rep(1, 64L - 16L)))
+  expect_equal(colnames(d[["Z"]])[c(2L, 16L, 17L)],
+               c("x1:u1:phi4.r1", "x1:u1:phi4.r15", "x1:u1:psi4.0"))
+  B <- as.matrix(d[["Z"]])[, -1L]
+  expect_equal(unname(crossprod(B) / length(g)), diag(63L), tolerance = 1e-3)
+  expect_lt(max(abs(colMeans(B))), 1e-3)
+  ## the rotation: Q orthonormal and orthogonal to the integrals mu
+  Q <- d[["interval.Q"]]
+  expect_equal(crossprod(Q), diag(15L), tolerance = 1e-12)
+  expect_equal(dim(Q), c(16L, 15L))
+  ## no wavelet table with the interval basis, even when one is offered
+  tab <- WaveBased::wtable(family = "Daublets", filter.size = 8L,
+                           prec.wavelet = 30L, check = FALSE)
+  expect_silent(di <- wafc_design(x0, u0, J = 5L, boundary = "interval",
+                                  wavelet.table = tab))
+  expect_null(di[["wavelet.table"]])
+  expect_error(wafc_design(x0, u0, J = 5L, boundary = "interval",
+                           family = "Coiflets", filter.size = 6L),
+               "Daublets")
+})
+
+test_that("a function in the interval basis of level J is reproduced", {
+  skip_if_not(wafc_has_interval(), "WaveBased without boundary = \"interval\"")
+  set.seed(11)
+  nn <- 400L
+  Jt <- 6L
+  u <- matrix(c(0, 1, stats::runif(nn - 2L)), ncol = 1L)
+  x <- matrix(1, nn, 1L)
+  ## a function of V_J of the interval basis, built from WaveBased alone
+  a <- stats::rnorm(2^Jt)
+  f <- function(v) as.numeric(WaveBased::wbasis(v, j0 = 4, J = Jt,
+                                                filter.size = 8,
+                                                boundary = "interval") %*% a)
+  d <- wafc_design(x, u, J = Jt, boundary = "interval", rescale = FALSE)
+  b <- qr.coef(qr(as.matrix(d[["Z"]])), f(u[, 1]))
+  expect_false(anyNA(b))
+  v <- (0:200) / 200
+  dg <- wafc_design(matrix(1, length(v), 1L), matrix(v, ncol = 1L), spec = d)
+  expect_lt(max(abs(as.numeric(as.matrix(dg[["Z"]]) %*% b) - f(v))), 1e-8)
+  ## and through the fit: at the first point of the path the wavelets are
+  ## zero and the free scaling columns carry the projection onto V_{j0}
+  fit <- wafc(x, u, f(u[, 1]), J = Jt, boundary = "interval", rescale = FALSE)
+  expect_equal(fit[["nzero"]][1L], 0L)
+  expect_true(all(fit[["beta"]][d[["free"]], 1L] != 0))
+  expect_identical(wafc_block_groups(fit[["design"]])[["group"]][d[["free"]]],
+                   rep(0L, 15L))
+})
+
+test_that("the interval design of a spec clips new data and keeps the columns", {
+  skip_if_not(wafc_has_interval(), "WaveBased without boundary = \"interval\"")
+  d <- wafc_design(x0, u0, J = 5L, boundary = "interval")
+  unew <- rbind(c(-5, 0.5), c(0.5, 5), u0[1:3, ])
+  dn <- wafc_design(cbind(1, rnorm(5)), unew, spec = d)
+  expect_identical(colnames(dn[["Z"]]), colnames(d[["Z"]]))
+  expect_identical(dn[["free"]], d[["free"]])
+  expect_equal(unname(as.matrix(dn[["Z"]])[3:5, d[["blocks"]][[1L]]]),
+               unname(as.matrix(d[["Z"]])[1:3, d[["blocks"]][[1L]]]))
 })
 
 ## ---------------------------------------------------------------------------

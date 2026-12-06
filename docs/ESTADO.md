@@ -43,7 +43,8 @@ teto de 150 linhas; o que deixa de ser corrente vai ao diário (§7).
   limiar igualado; G2, componentes não periódicas; G3, a aplicação; G4, o
   concorrente adaptativo), depois a rota (plano §3), depois E11, E12 e E7.
   **Até aqui:** G1 não passa (D97); G3 passa, não forte (D107); a Rota A
-  depende do G4, que depende da E9.2a (G2), que espera a E9.2j.
+  depende do G4; a viabilidade do G4 (E9.4v) dá o WAFC à frente do `gam.ad`
+  em 3 réplicas; o G2 está pronto para rodar (E9.2b).
 - **O que orienta a fase:** `WaveBased::wbasis()` já tem
   `boundary = "interval"`; o cache guarda linhas, não ajustes, então método
   novo é rótulo novo nas mesmas réplicas; a estrutura só discrimina na
@@ -60,11 +61,15 @@ aberta e ainda sem cartão.
 | E8.1 a E8.4, infraestrutura | **fechadas** em 2026-11-16 | | |
 | E9.1a, preparar o G1 | **fechada** em 2026-12-06 | | |
 | E9.1b, E9.1c, rodar e ler o G1 | **fechadas** em 2026-12-06: reprodução 150/150; **G1 não passa** (D97) | | |
-| E9.2j, junção com o `WaveBased` 2.10-1 | cartão (o autor mandou usar a versão mais recente, `26c42ab`, que tem `boundary = "interval"`; o compêndio roda o 2.6-0 pelo `renv`); depois da E10.6, na Reserva 13 | sonnet/medium | |
-| E9.2a, preparar o G2 | pronta depois da E9.2j; decisiva (o G4 depende dela e a Rota A depende do G4) | opus/high | E9.2j |
+| E9.2j, junção com o `WaveBased` 2.10-1 | **fechada** em 2026-12-06: o 2.10-1 (biblioteca temporária) reproduz o 2.6-0 nos métodos de wavelet em ≤ 1e-14 relativo, com as mesmas escolhas discretas; a identidade estrita com a ref de outubro já não vale com o código de hoje (o `gam.reml` mudou pela D82), não pelo `WaveBased` (D111, D112: o 2.10-1 fixado no `renv.lock` em 2026-12-06) | sonnet/medium | |
+| E9.2a, preparar o G2 | **fechada** em 2026-12-06: `boundary = "interval"` e `poly = d` como colunas livres por bloco; padrão idêntico (junção 58/58); testes 1932 → 2026, 0 falhas; ordem do viés −1/−3/−5/−8 como a teoria; pareamento OK; E9.2b projetada em 2,0 h em 10 trab. (D116 a D118) | opus/high | |
+| E9.2d, a linha `wafc.poly2` (D117) | **fechada** em 2026-12-06: fumaça 14 unidades sem falha, `PAIRING OK`; a E9.2b passa a 1 740 unidades, 28,1 h de CPU, 2,8 h em 10 trab. | sonnet/medium | |
+| E9.2b, rodar o G2 | pronta: commit e aviso do autor; `wafc/cache/e92a/run-e92b.sh`, 2,8 h em 10 trab. | script | |
 | E9.3a, `bam` com AR(1) | **fechada** em 2026-12-06 (AR(1) tira 0,8% e 0,7% do `gam.reml`; o quadro não muda) | sonnet/high | |
 | E9.3b, marylebone periódica | **fechada** em 2026-12-06: `+cv` iguala o melhor spline (razão 1,0004, dif. 0,0025 ± 0,0056), `wd` e `hr` em 20/20, modal 16/20; `+cv1se` 1,019 e modal 11/20. **G3(b) passa, não forte** (D107 a D109) | sonnet/high | |
-| E9.4a, preparar o G4 | | sonnet/high | E9.2a |
+| E9.4v, viabilidade do G4 | **fechada** em 2026-12-06: `bs = "ad"` com `by` roda no `mgcv` 1.9-4, também no `bam` fREML (3,4 s contra 98 s do `gam`); `inhomogeneous`, 3 réplicas, razão WAFC/`ad` 0,968 (`n = 500`) e 0,924 (`n = 1000`), uma réplica acima de 1,05; trend filtering aditivo fora (D114); `k` como o `gam.reml` da produção (D115) | sonnet/high | |
+| E9.4a, preparar o G4 | **fechada** em 2026-12-06: `bs`/`m` no `wafc_fit_gam` (padrão idêntico; junção do `gam.reml` 6/6); `gam.ad` e `gate4.yaml`; testes 193 → 196, 0 falhas; `PAIRING OK`; fumaça, réplica 1: razão WAFC/`gam.ad` 1,088 (`n = 500`) e 0,917 (`n = 1000`) (perguntas 104 e 105) | sonnet/high | |
+| E9.4b, rodar o G4 | pronta: commit e aviso do autor; `wafc/cache/e94a/run-e94b.sh`, ~3 min em 10 trab.; depois `pair-g4.R` | script | |
 | L15, citações do parecer | **fechada** em 2026-12-05 (pergunta 79) | | |
 | L16, revistas e política de IA | parcial (2026-12-05); o resto é a L17 | | |
 | L17, conferências no navegador | cartão (Claude in Chrome no A65-LIV; CAPTCHA é do autor) | sonnet/medium | |
@@ -74,29 +79,38 @@ aberta e ainda sem cartão.
 | E10.4k, Lemma S5.3 e (2.5) | **fechada** em 2026-12-06: o reparo B fica de pé (D102); o fator `2λ` confere nos 13 usos | | |
 | E10.5, constantes em `p` e `q` | **fechada** em 2026-12-05 (Conjectura; D93) | | |
 | E10.5b, o item do `08` e `s_n` | **fechada** em 2026-12-06 | | |
-| E10.6, sensibilidade | rodada em curso desde 11:54 (D99), ~1,8 h em 10 trab.; depois, E10.6b na Reserva 03 | sonnet/medium | |
+| E10.6, sensibilidade | **fechada** em 2026-12-06 (E10.6b): pareamento 0/900; a estrutura exata da `cv1se` não muda em nenhuma das 30 comparações; o `rmse_f` varia de −3,5% a +25%, e só o `db4` passa de 10% fora da `null` (+25% `smooth`, +19% `uneven`); frase do supp para a E12 (D113) | sonnet/medium | |
 | E10.7, VCBART no supp | **fechada** em 2026-12-06 (tabela gerada, 27 linhas; supp 111 → 113 páginas; o ano do Deshpande à L17) | sonnet/low | |
 | a rota | | autor | G1 a G4 |
 | E11, E12, E7 | | | a rota |
 
 ## 4. Perguntas que pedem o autor
 
-As de 93 a 95 viraram D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
+As de 101 a 103 viraram D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 96; a próxima decisão, D111.
+A próxima pergunta nova é a 106; a próxima decisão, D119.
+
+- **104 (E9.4a):** o argumento `m` do `wafc_fit_gam` casa por
+  correspondência parcial com o `method` do `wafc_competitor` (contornado
+  no bloco do G4). Recomendação: corrigir no `competitors.R` (o `method`
+  nomeado ou depois do `...`) num cartão curto de código antes da E11.2,
+  que vai usar o `bs = "cc"`; não bloqueia o G4.
+- **105 (E9.4a):** na busca de `k` do `gam.ad`, o `k = 5` sai sempre (a
+  base da penalidade com `m = 5` não cabe) e, na réplica 1 de `n = 500`, o
+  `k = 40` saiu por posto; os dois ficam no `gam_k.csv`. Recomendação:
+  manter a regra da produção (candidato que não ajusta sai e fica
+  registrado), como a D115 pede.
 
 ## 5. Próximo passo
 
-1. **Em curso (desktop):** a E10.6 roda (`wafc/cache/e106/run/run.log`);
-   no fim, o cartão E10.6b (agregar pareado contra o `core`).
-2. **Autor:** a L17 (CAPTCHAs).
-3. **Antes da E9.2a:** a E9.2j, a junção exata das 58 unidades com o
-   `WaveBased` 2.10-1 numa biblioteca temporária; fixar o 2.10-1 no
-   `renv.lock` pelo GitHub em `26c42ab` se der `JUNCTION OK` (D110).
-4. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
+1. **Em curso:** nada; as rodadas E9.2b (G2, 2,8 h) e E9.4b (G4, ~3 min)
+   esperam o commit e o aviso do autor.
+2. **Autor:** o commit, o aviso das duas rodadas, as perguntas 104 e
+   105; a L17 (CAPTCHAs). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
+3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
    `\color{colR1}` no float; trocar por `colR2` ou tirar (E12.3).
-5. **Sem bloquear, herdadas da fase 1:** as perguntas 12, 13, 14, 21, 27,
+4. **Sem bloquear, herdadas da fase 1:** as perguntas 12, 13, 14, 21, 27,
    32, 35, 36 e 39, em `estado/perguntas.md`.
 
 ## 6. O que não reabrir

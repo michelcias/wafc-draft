@@ -140,10 +140,36 @@ wafc_rescale <- function(u, eps = 0, location = NULL, scale = NULL,
 #'   as in \code{\link[WaveBased]{wbasis}}. The default is the Daublet with
 #'   filter size 8 (four vanishing moments), which is the basis used in the
 #'   numerical checks of \file{derivations/check/}.
-#' @param boundary Boundary treatment of the basis. Only \code{"periodic"}
-#'   is implemented; \code{"interval"} is left for a later step (open
-#'   question 6 of \file{docs/ESTADO.md}), and asking for it raises an
-#'   informative error.
+#' @param boundary Boundary treatment of the basis: \code{"periodic"} (the
+#'   default, the periodized basis) or \code{"interval"}, the
+#'   boundary-corrected basis of Cohen, Daubechies and Vial (1993) of
+#'   \code{WaveBased} 2.10-1 (step E9.2a). The interval basis is built at
+#'   the coarsest level \eqn{j_0^{\rm int}} that \code{WaveBased::wbasis}
+#'   accepts for the filter (found by calling it: 4 for the Daublet of
+#'   size 8), so \code{J} must exceed it. Its \eqn{2^{j_0^{\rm int}}}
+#'   scaling functions span the constant without having it as a column, and
+#'   they are rotated as in equation (bloco) of
+#'   \file{derivations/07-rota-intervalo.tex} (section 5 of
+#'   \file{01-identificabilidade.md}): with \eqn{\mu} their integrals and
+#'   \eqn{Q} an orthonormal basis of \eqn{\mu^\perp}, the block has the
+#'   \eqn{2^{j_0^{\rm int}} - 1} columns \eqn{X_\ell \Phi(U_m)^\top Q},
+#'   orthonormal in \eqn{L_2[0,1]} and of integral zero, unpenalized, and
+#'   the \eqn{2^J - 2^{j_0^{\rm int}}} wavelets, penalized: \eqn{2^J - 1}
+#'   columns, as in the periodic case. Only the Daublets and the Symmlets
+#'   are supported, and the evaluation is always exact (a wavelet table is
+#'   ignored).
+#' @param poly Degree \eqn{d \ge 0} of the polynomial term of each block
+#'   (step E9.2a). With \eqn{d > 0}, the block \eqn{(\ell, m)} gains the
+#'   columns \eqn{X_\ell P_k(U_m)}, \eqn{k = 1, \dots, d}, where \eqn{P_k}
+#'   is the shifted Legendre polynomial of degree \eqn{k}, orthonormal in
+#'   \eqn{L_2[0,1]} and of integral zero, so that the block spans
+#'   \eqn{u, \dots, u^d} modulo the constant and the identifiability
+#'   constraint \eqn{\int_0^1 g_{\ell m} = 0} still holds. They are not
+#'   penalized; they belong to the block, so the threshold that sets a block
+#'   to zero sets them too, and the component \eqn{\hat g_{\ell m}} sums
+#'   them. The default \code{0} is the design without them. Only with
+#'   \code{boundary = "periodic"}: the interval basis already reproduces the
+#'   polynomials of degree below \eqn{L/2}.
 #' @param rescale Logical. If \code{TRUE} (default), each modulating
 #'   covariate is mapped to \eqn{[\epsilon, 1-\epsilon]} by
 #'   \code{\link{wafc_rescale}} before the basis is evaluated, and the
@@ -235,7 +261,7 @@ wafc_rescale <- function(u, eps = 0, location = NULL, scale = NULL,
 wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
                         filter.size = 8L, prec.wavelet = 30L,
                         wavelet.filter = NULL,
-                        boundary = c("periodic", "interval"),
+                        boundary = c("periodic", "interval"), poly = 0L,
                         rescale = TRUE, eps = NULL,
                         use.table = c("auto", "always", "never"),
                         wavelet.table = NULL,
@@ -258,18 +284,25 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
     boundary <- match.arg(tolower(boundary[1L]), c("periodic", "interval"))
     use.table <- match.arg(use.table)
     sparse <- match.arg(sparse)
-    if (boundary == "interval") {
-      stop("boundary = \"interval\" is not implemented in wafc_design() yet. ",
-           "The reparametrisation of the scaling block that keeps the ",
-           "identifiability constraint is described in section 5 of ",
-           "derivations/01-identificabilidade.md and is open question 6 of ",
-           "docs/ESTADO.md.", call. = FALSE)
-    }
+    poly <- wafc_check_poly(poly, boundary)
     if (missing(J)) {
       stop("The resolution level 'J' must be provided.", call. = FALSE)
     }
     j0 <- wafc_check_j0(j0)
     J <- wafc_check_J(J, j0, q)
+    j0.basis <- j0
+    interval.Q <- NULL
+    if (boundary == "interval") {
+      if (!is.null(wavelet.filter) ||
+          !(family %in% c("Daublets", "Symmlets"))) {
+        stop("boundary = \"interval\" supports only family = \"Daublets\" ",
+             "or \"Symmlets\" (WaveBased::wbasis).", call. = FALSE)
+      }
+      j0.basis <- wafc_interval_j0(family, filter.size, prec.wavelet)
+      wafc_check_J_interval(J, j0.basis, filter.size, "asked for")
+      interval.Q <- wafc_interval_Q(family, filter.size, prec.wavelet,
+                                    j0.basis)
+    }
     eps <- wafc_eps(eps, q, rescale, boundary)
     if (rescale) {
       rs <- wafc_rescale(u, eps = eps, clip = FALSE)
@@ -288,10 +321,17 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
     ndist <- wafc_ndistinct(rs[["u"]], boundary)
     J.requested <- J
     if (cap.J) J <- wafc_cap_J(J, j0, ndist, wafc_names(u, q, "u"))
-    wtab <- wafc_table(use.table, wavelet.table, workload = n * q,
-                       family = family, filter.size = filter.size,
-                       prec.wavelet = prec.wavelet,
-                       wavelet.filter = wavelet.filter)
+    if (boundary == "interval") {
+      wafc_check_J_interval(J, j0.basis, filter.size,
+                            "left by the cap of the distinct values")
+    }
+    ## the interval basis is always evaluated exactly (WaveBased::wbasis
+    ## ignores a table there, with a warning per call)
+    wtab <- if (boundary == "interval") NULL else
+      wafc_table(use.table, wavelet.table, workload = n * q,
+                 family = family, filter.size = filter.size,
+                 prec.wavelet = prec.wavelet,
+                 wavelet.filter = wavelet.filter)
     obj <- list(J = J, J.requested = J.requested, ndistinct = ndist,
                 cap.J = cap.J, j0 = j0, boundary = boundary, family = family,
                 filter.size = filter.size, prec.wavelet = prec.wavelet,
@@ -299,9 +339,14 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
                 rescale = rescale, location = rs[["location"]],
                 scale = rs[["scale"]], eps = rs[["eps"]],
                 xnames = wafc_names(x, p, "x"), unames = wafc_names(u, q, "u"))
+    ## the free columns of each block (E9.2a): none in the default design
+    obj[["poly"]] <- poly
+    obj[["j0.basis"]] <- j0.basis
+    obj[["interval.Q"]] <- interval.Q
     obj[["sparse"]] <- wafc_sparse(sparse, obj[["J"]], j0,
                                    wafc_filter_length(family, filter.size,
-                                                      wavelet.filter), p)
+                                                      wavelet.filter), p,
+                                   nfree = wafc_nfree(obj), j0w = j0.basis)
     u_eval <- rs[["u"]]
   } else {
     if (!inherits(spec, "wafc_design")) {
@@ -319,6 +364,12 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
                   "prec.wavelet", "wavelet.filter", "wavelet.table",
                   "rescale", "location", "scale", "eps", "xnames", "unames",
                   "sparse")]
+    ## the free columns of the training design; a spec built before step
+    ## E9.2a has none
+    obj[["poly"]] <- if (is.null(spec[["poly"]])) 0L else spec[["poly"]]
+    obj[["j0.basis"]] <- if (is.null(spec[["j0.basis"]])) spec[["j0"]] else
+      spec[["j0.basis"]]
+    obj[["interval.Q"]] <- spec[["interval.Q"]]
     ## the levels of the training sample, capped or not, and the counts
     ## that capped them; a spec built before step E3.4 has no cap
     obj[["J.requested"]] <- wafc_J_requested(spec)
@@ -334,6 +385,10 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
   }
 
   NJ <- as.integer(2^obj[["J"]] - 2^obj[["j0"]])
+  ## columns of a block: the 2^J - 1 of the basis, plus the d of the
+  ## polynomial term (E9.2a); the free (unpenalized) ones come first
+  nfree <- wafc_nfree(obj)
+  width <- as.integer(NJ + obj[["poly"]])
 
   ## One basis evaluation per modulating covariate, shared by the p blocks
   ## that use it. The constant column phi_{00} is dropped by wafc_wbasis().
@@ -349,6 +404,7 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
   colnames(cols[[1L]]) <- obj[["xnames"]]
   blocks <- vector("list", p * q)
   block_names <- character(p * q)
+  free <- integer(0L)
   pos <- p
   b <- 0L
   for (l in seq_len(p)) {
@@ -356,19 +412,26 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
       b <- b + 1L
       B <- wafc_scale_rows(basis[[m]], x[, l], obj[["sparse"]])
       colnames(B) <- wafc_colnames(obj[["xnames"]][l], obj[["unames"]][m],
-                                   obj[["j0"]], obj[["J"]][m])
+                                   obj[["j0"]], obj[["J"]][m], obj)
       cols[[1L + b]] <- B
-      blocks[[b]] <- pos + seq_len(NJ[m])
+      blocks[[b]] <- pos + seq_len(width[m])
+      free <- c(free, pos + seq_len(nfree[m]))
       block_names[b] <- paste0(obj[["xnames"]][l], ":", obj[["unames"]][m])
-      pos <- pos + NJ[m]
+      pos <- pos + width[m]
     }
   }
   names(blocks) <- block_names
   Z <- if (obj[["sparse"]]) Reduce(Matrix::cbind2, cols) else do.call(cbind, cols)
 
   obj[["Z"]] <- Z
-  obj[["penalty.factor"]] <- c(rep.int(0, p), rep.int(1, sum(NJ) * p))
+  pf <- c(rep.int(0, p), rep.int(1, sum(width) * p))
+  pf[free] <- 0
+  obj[["penalty.factor"]] <- pf
   obj[["unpenalized"]] <- seq_len(p)
+  ## the free columns of the blocks (the rotated scaling functions of the
+  ## interval basis, the polynomial term): unpenalized, but part of their
+  ## block, unlike the level terms of 'unpenalized'
+  obj[["free"]] <- as.integer(free)
   ## Constant linear covariates, typically X_1 = 1. glmnet drops columns
   ## with zero variance from the fit and lets its own intercept carry them,
   ## so the level c_l of a constant covariate is read from the intercept
@@ -382,6 +445,7 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
   obj[["p"]] <- p
   obj[["q"]] <- q
   obj[["NJ"]] <- NJ
+  obj[["width"]] <- width
   obj[["nvars"]] <- ncol(Z)
   obj[["call"]] <- this_call
   class(obj) <- "wafc_design"
@@ -606,14 +670,20 @@ wafc_table <- function(use.table, wavelet.table, workload, family,
 ## translates are non-zero at a given point, which bounds the density of the
 ## wavelet part; the p unpenalized columns are dense and are counted as
 ## such.
-wafc_sparse <- function(sparse, J, j0, L, p) {
+## The free columns of a block (E9.2a), dense by nature, are counted as
+## such: 'nfree' per modulating covariate, with the wavelet levels starting
+## at 'j0w' (the coarsest level of the interval basis); the default counts
+## what was counted before them.
+wafc_sparse <- function(sparse, J, j0, L, p, nfree = 0L, j0w = j0) {
   if (sparse == "always") return(TRUE)
   if (sparse == "never") return(FALSE)
+  nfree <- rep_len(nfree, length(J))
   ncol_w <- 0
   nnz_w <- 0
-  for (Jm in J) {
-    ncol_w <- ncol_w + 2^Jm - 2^j0
-    nnz_w <- nnz_w + sum(pmin(2^(j0:(Jm - 1L)), L - 1))
+  for (m in seq_along(J)) {
+    Jm <- J[m]
+    ncol_w <- ncol_w + 2^Jm - 2^j0 + (nfree[m] - (2^j0w - 2^j0))
+    nnz_w <- nnz_w + sum(pmin(2^(j0w:(Jm - 1L)), L - 1)) + nfree[m]
   }
   ncols <- p + p * ncol_w
   nnz <- p + p * nnz_w
@@ -621,24 +691,155 @@ wafc_sparse <- function(sparse, J, j0, L, p) {
 }
 
 ## Evaluates the wavelet basis of one (already rescaled) modulating
-## covariate and drops the constant scaling function phi_{00}.
+## covariate and drops the constant: the scaling function phi_{00} of the
+## periodized basis, or, in the interval basis, the direction mu of the
+## 2^j0 scaling functions, which are rotated by Q (wafc_interval_Q()). The
+## polynomial term, when there is one, comes first, then the rotated
+## scaling functions, then the wavelets.
 wafc_wbasis <- function(u, obj, J) {
+  interval <- identical(obj[["boundary"]], "interval")
+  j0b <- if (interval) obj[["j0.basis"]] else obj[["j0"]]
   B <- if (is.null(obj[["wavelet.filter"]])) {
-    WaveBased::wbasis(u, j0 = obj[["j0"]], J = J, family = obj[["family"]],
+    WaveBased::wbasis(u, j0 = j0b, J = J, family = obj[["family"]],
                       filter.size = obj[["filter.size"]],
                       prec.wavelet = obj[["prec.wavelet"]],
                       boundary = obj[["boundary"]],
                       wavelet.table = obj[["wavelet.table"]])
   } else {
-    WaveBased::wbasis(u, j0 = obj[["j0"]], J = J, family = "Own",
+    WaveBased::wbasis(u, j0 = j0b, J = J, family = "Own",
                       filter.size = obj[["filter.size"]],
                       prec.wavelet = obj[["prec.wavelet"]],
                       wavelet.filter = obj[["wavelet.filter"]],
                       boundary = obj[["boundary"]],
                       wavelet.table = obj[["wavelet.table"]])
   }
-  B <- B[, -1L, drop = FALSE]
+  if (interval) {
+    ns <- 2L^j0b
+    B <- cbind(B[, seq_len(ns), drop = FALSE] %*% obj[["interval.Q"]],
+               B[, -seq_len(ns), drop = FALSE])
+  } else {
+    B <- B[, -1L, drop = FALSE]
+  }
+  d <- if (is.null(obj[["poly"]])) 0L else obj[["poly"]]
+  if (d > 0L) B <- cbind(wafc_legendre(u, d), B)
   if (obj[["sparse"]]) Matrix::Matrix(B, sparse = TRUE) else B
+}
+
+## ---------------------------------------------------------------------------
+## The free columns of a block (step E9.2a)
+## ---------------------------------------------------------------------------
+
+## The degree of the polynomial term: a single non-negative integer, and 0
+## with the interval basis, whose V_{j0} already holds the polynomials of
+## degree below L/2 (the columns would be collinear with the block).
+wafc_check_poly <- function(poly, boundary) {
+  if (length(poly) != 1L || !is.numeric(poly) || !is.finite(poly) ||
+      poly < 0 || poly != round(poly)) {
+    stop("'poly' must be a single non-negative integer.", call. = FALSE)
+  }
+  if (poly > 0 && boundary == "interval") {
+    stop("'poly' > 0 needs boundary = \"periodic\": the interval basis ",
+         "reproduces the polynomials of degree below L/2, so the ",
+         "polynomial columns would be collinear with its block.",
+         call. = FALSE)
+  }
+  as.integer(poly)
+}
+
+## Free (unpenalized) columns of the block of each modulating covariate:
+## the d columns of the polynomial term, or the 2^j0 - 1 rotated scaling
+## functions of the interval basis.
+wafc_nfree <- function(obj) {
+  q <- length(obj[["J"]])
+  d <- if (is.null(obj[["poly"]])) 0L else obj[["poly"]]
+  ns <- if (identical(obj[["boundary"]], "interval"))
+    2L^obj[["j0.basis"]] - 1L else 0L
+  rep_len(as.integer(d + ns), q)
+}
+
+## The shifted Legendre polynomials P_1, ..., P_d on [0, 1], orthonormal in
+## L_2[0, 1] and of integral zero: P_k(u) = sqrt(2k + 1) L_k(2u - 1), with
+## the recurrence (k + 1) L_{k+1} = (2k + 1) t L_k - k L_{k-1}.
+wafc_legendre <- function(u, d) {
+  t <- 2 * u - 1
+  out <- matrix(0, length(u), d)
+  Lm1 <- rep(1, length(u))
+  L0 <- t
+  for (k in seq_len(d)) {
+    out[, k] <- sqrt(2 * k + 1) * L0
+    Lp1 <- ((2 * k + 1) * t * L0 - k * Lm1) / (k + 1)
+    Lm1 <- L0
+    L0 <- Lp1
+  }
+  out
+}
+
+## The coarsest level the interval basis of WaveBased::wbasis accepts for a
+## filter, found by calling it (the function reports the minimum when the
+## level is too small: 3 for the Daublet of size 4, 4 for sizes 6 and 8, 5
+## for size 10, with WaveBased 2.10-1). Kept per process.
+wafc_interval_env <- new.env(parent = emptyenv())
+
+wafc_interval_j0 <- function(family, filter.size, prec.wavelet) {
+  if (!("interval" %in% eval(formals(WaveBased::wbasis)[["boundary"]]))) {
+    stop("boundary = \"interval\" needs WaveBased 2.10-1 or later; the ",
+         "loaded version is ", as.character(utils::packageVersion("WaveBased")),
+         ".", call. = FALSE)
+  }
+  key <- paste("j0", family, filter.size, prec.wavelet, sep = ":")
+  if (!is.null(wafc_interval_env[[key]])) return(wafc_interval_env[[key]])
+  for (j in 0:12) {
+    ok <- tryCatch({
+      WaveBased::wbasis(0.5, j0 = j, J = j + 1L, family = family,
+                        filter.size = filter.size,
+                        prec.wavelet = prec.wavelet, boundary = "interval")
+      TRUE
+    }, error = function(e) FALSE)
+    if (ok) {
+      wafc_interval_env[[key]] <- as.integer(j)
+      return(as.integer(j))
+    }
+  }
+  stop("WaveBased::wbasis accepts no coarsest level up to 12 for the ",
+       "interval basis of ", family, " ", filter.size, ".", call. = FALSE)
+}
+
+wafc_check_J_interval <- function(J, j0b, filter.size, what) {
+  if (any(J <= j0b)) {
+    stop("boundary = \"interval\" with filter size ", filter.size,
+         " builds the basis from the coarsest level ", j0b,
+         ", so the level J must be at least ", j0b + 1L, "; the level ",
+         what, " is ", paste(J, collapse = ", "), ".", call. = FALSE)
+  }
+  invisible(TRUE)
+}
+
+## The rotation of the 2^j0 scaling functions of the interval basis
+## (equation (bloco) of derivations/07-rota-intervalo.tex): mu, the vector of
+## their integrals, is the coefficient vector of the constant, which V_{j0}
+## reproduces, and is computed as the least squares solution of
+## Phi mu = 1 on a midpoint grid (exact up to the precision of the basis;
+## |mu| = 1 by orthonormality); Q is the orthonormal complement of mu given
+## by the QR decomposition of mu. The columns Phi Q are orthonormal in
+## L_2[0, 1] and have integral zero. Kept per process.
+wafc_interval_Q <- function(family, filter.size, prec.wavelet, j0b) {
+  key <- paste("Q", family, filter.size, prec.wavelet, j0b, sep = ":")
+  if (!is.null(wafc_interval_env[[key]])) return(wafc_interval_env[[key]])
+  ns <- 2L^j0b
+  g <- (seq_len(2^12) - 0.5) / 2^12
+  Phi <- WaveBased::wbasis(g, j0 = j0b, J = j0b + 1L, family = family,
+                           filter.size = filter.size,
+                           prec.wavelet = prec.wavelet,
+                           boundary = "interval")[, seq_len(ns), drop = FALSE]
+  mu <- qr.coef(qr(Phi), rep(1, length(g)))
+  res <- max(abs(Phi %*% mu - 1))
+  if (!is.finite(res) || res > 1e-6 || abs(sqrt(sum(mu^2)) - 1) > 1e-6) {
+    stop("the scaling functions of the interval basis do not reproduce the ",
+         "constant (residual ", format(res, digits = 3), ").", call. = FALSE)
+  }
+  Q <- qr.Q(qr(matrix(mu, ncol = 1L)), complete = TRUE)[, -1L, drop = FALSE]
+  wafc_interval_env[[key]] <- Q
+  Q
 }
 
 ## Multiplies every row of the basis block by the corresponding entry of the
@@ -649,8 +850,17 @@ wafc_scale_rows <- function(B, v, sparse) {
 
 ## Labels of the columns of one block, e.g. "x2:u1:psi3.5" for
 ## X_2 psi_{3,5}(U_1).
-wafc_colnames <- function(xname, uname, j0, J) {
+## The free columns come first: "x2:u1:poly1", ..., and the rotated scaling
+## functions of the interval basis, "x2:u1:phi4.r1", ...
+wafc_colnames <- function(xname, uname, j0, J, obj = NULL) {
   nm <- character(0L)
+  d <- if (is.null(obj[["poly"]])) 0L else obj[["poly"]]
+  if (d > 0L) nm <- paste0(xname, ":", uname, ":poly", seq_len(d))
+  if (identical(obj[["boundary"]], "interval")) {
+    j0 <- obj[["j0.basis"]]
+    nm <- c(nm, paste0(xname, ":", uname, ":phi", j0, ".r",
+                       seq_len(2^j0 - 1L)))
+  }
   for (j in j0:(J - 1L)) {
     nm <- c(nm, paste0(xname, ":", uname, ":psi", j, ".", seq_len(2^j) - 1L))
   }

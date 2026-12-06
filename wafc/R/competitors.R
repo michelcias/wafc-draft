@@ -456,6 +456,19 @@ wafc_k_matched <- function(u, J, kmin = 3L) {
 #'   decision D30 asks for; \code{"bam"} fits with
 #'   \code{\link[mgcv]{bam}}, \code{method = "fREML"} and
 #'   \code{discrete = TRUE}.
+#' @param bs The basis of every smooth, the \code{bs} of
+#'   \code{\link[mgcv]{s}}: \code{"tp"} (the default, mgcv's own),
+#'   \code{"cc"} for a cyclic basis, or \code{"ad"} for the adaptive
+#'   smooth of \code{\link[mgcv]{smooth.construct.ad.smooth.spec}}, whose
+#'   penalty varies along the covariate and so can follow a component whose
+#'   roughness changes. The terms keep their names and their order for any
+#'   value, so the blocks, the components and the search of \code{k} read
+#'   as before.
+#' @param m The \code{m} of \code{\link[mgcv]{s}} for every smooth:
+#'   \code{NA} (the default) leaves mgcv's own choice, and with
+#'   \code{bs = "ad"} it is the dimension of the basis of the penalty, 5 by
+#'   default in mgcv, which gives each smooth that many smoothing
+#'   parameters.
 #' @param ... Further arguments to \code{\link[mgcv]{gam}} or to
 #'   \code{\link[mgcv]{bam}}.
 #'
@@ -500,10 +513,22 @@ wafc_fit_gam <- function(x, u, y, k = NULL,
                          k.select = c("none", "reml", "gcv", "cv"),
                          select = TRUE, edf.tol = 0.1,
                          engine = c("gam", "bam"), nfolds = 10L,
-                         foldid = NULL, k.maxit = wafc_k_maxit, ...) {
+                         foldid = NULL, k.maxit = wafc_k_maxit,
+                         bs = "tp", m = NA, ...) {
   if (!requireNamespace("mgcv", quietly = TRUE)) {
     stop("method = \"gam\" needs the package 'mgcv'.", call. = FALSE)
   }
+  if (!is.character(bs) || length(bs) != 1L || is.na(bs)) {
+    stop("'bs' must be one basis code of mgcv, such as \"tp\".", call. = FALSE)
+  }
+  if (length(m) != 1L || (!is.na(m) && (!is.finite(m) || m != round(m) ||
+                                         m < 1))) {
+    stop("'m' must be NA or one positive integer.", call. = FALSE)
+  }
+  ## The arguments of s() that differ from mgcv's own, so that the defaults
+  ## leave the formula as it always was.
+  s_extra <- paste0("", if (bs != "tp") sprintf(", bs = \"%s\"", bs),
+                    if (!is.na(m)) sprintf(", m = %d", as.integer(m)))
   engine <- match.arg(engine)
   k.select <- match.arg(k.select)
   p <- ncol(x)
@@ -565,8 +590,8 @@ wafc_fit_gam <- function(x, u, y, k = NULL,
     terms <- character(0)
     for (l in seq_len(p)) {
       for (m in seq_len(q)) {
-        terms <- c(terms, sprintf("s(%s, k = %d, by = %s)", un[m], kk[m],
-                                  xn[l]))
+        terms <- c(terms, sprintf("s(%s, k = %d%s, by = %s)", un[m], kk[m],
+                                  s_extra, xn[l]))
       }
     }
     fo <- stats::as.formula(paste("y ~ 0 +",

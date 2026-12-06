@@ -458,3 +458,53 @@ test_that("the sparse group LASSO records the same three numbers", {
   expect_identical(fit[["conv"]][["nreturned"]], length(fit[["lambda"]]))
   expect_true(is.integer(fit[["conv"]][["jerr"]]))
 })
+
+## ---------------------------------------------------------------------------
+## Free columns in the blocks (step E9.2a)
+## ---------------------------------------------------------------------------
+
+test_that("with no free column the chunks of wafc_free_groups() are those of wafc_kp_groups()", {
+  for (nn in c(250L, 1000L)) {
+    for (Jt in c(2L, 5L, 8L)) {
+      d <- simulate_wafc(nn, p = 3L, q = 2L, seed = 3L)
+      des <- wafc_design(d[["x"]], d[["u"]], J = Jt)
+      b <- max(1L, as.integer(ceiling(log(nn))))
+      expect_identical(wafc_free_groups(des, b),
+                       wafc_kp_groups(des, b, penalize.levels = FALSE,
+                                      merge.coarse = TRUE, balanced = TRUE,
+                                      free.coarse = FALSE))
+    }
+  }
+})
+
+test_that("the free columns are unpenalized and outside npen and nzero", {
+  des <- wafc_design(x0, u0, J = J, poly = 1L)
+  grp <- wafc_block_groups(des)[["group"]]
+  expect_identical(grp[des[["free"]]], rep(0L, p * q))
+  ## the wavelet chunks are those of the default design
+  expect_identical(grp[-des[["free"]]], wafc_block_groups(d0)[["group"]])
+  fit <- wafc(design = des, y = y0)
+  expect_equal(fit[["npen"]], p * q * NJ)
+  expect_equal(fit[["nzero"]][1L], 0L)
+  expect_true(all(fit[["beta"]][des[["free"]], 1L] != 0))
+  fl <- wafc(design = des, y = y0, penalty = "lasso")
+  expect_equal(fl[["npen"]], p * q * NJ)
+  expect_equal(fl[["lambda.factor"]], des[["nvars"]] / (p * q * NJ))
+  expect_true(all(fl[["beta"]][des[["free"]], 1L] != 0))
+  expect_error(wafc(design = des, y = y0, penalty = "sglasso"),
+               "free columns")
+  ## the KKT conditions treat them as unpenalized
+  kk <- wafc_kkt(fit)
+  expect_true(all(kk[["unpenalized"]] <= 1e-3))
+})
+
+test_that("cv.wafc() passes boundary and poly to the design", {
+  cv <- cv.wafc(x0, u0, y0, J = 2:3, poly = 1L, nfolds = 3L)
+  expect_identical(cv[["wafc.fit"]][["design"]][["poly"]], 1L)
+  skip_if_not("interval" %in% eval(formals(WaveBased::wbasis)[["boundary"]]),
+              "WaveBased without boundary = \"interval\"")
+  ci <- cv.wafc(x0, u0, y0, J = 5:6, boundary = "interval", nfolds = 3L)
+  expect_identical(ci[["wafc.fit"]][["design"]][["boundary"]], "interval")
+  expect_error(cv.wafc(x0, u0, y0, J = 3:5, boundary = "interval",
+                       nfolds = 3L), "coarsest level 4")
+})

@@ -159,7 +159,16 @@
 #'   several fits share one design.
 #' @param ... Further arguments passed to \code{\link{wafc_design}}
 #'   (\code{j0}, \code{family}, \code{filter.size}, \code{boundary},
-#'   \code{rescale}, \code{eps}, \code{use.table}, \code{sparse}, ...).
+#'   \code{poly}, \code{rescale}, \code{eps}, \code{use.table},
+#'   \code{sparse}, ...). The two remedies of the boundary of step E9.2a,
+#'   \code{boundary = "interval"} and \code{poly = d}, add free columns to
+#'   each block (the rotated scaling functions of the interval basis, the
+#'   polynomial term), which are not penalized: the block LASSO puts them
+#'   in the unpenalized group 0 of \pkg{grpreg} and the LASSO gives them a
+#'   zero penalty factor; the sparse group LASSO, which penalizes each block
+#'   as a group, does not take them. They are not counted in \code{npen} nor
+#'   in \code{nzero}, and the defaults (\code{"periodic"}, \code{0}) are the
+#'   design without them.
 #'
 #' @return An object of class \code{"wafc"}: a list with the fitted
 #'   \code{design}, the response \code{y}, the \code{penalty}, the path
@@ -222,10 +231,15 @@ wafc <- function(x, u, y, J = 4L, penalty = c("block", "lasso", "sglasso"),
   n <- design[["n"]]
   y <- wafc_check_y(y, n)
   nvars <- design[["nvars"]]
-  npen <- nvars - length(design[["unpenalized"]])
+  npen <- length(wafc_pen_idx(design))
   if (npen == 0L) {
     stop("The design has no penalized column; there is nothing to fit.",
          call. = FALSE)
+  }
+  if (penalty == "sglasso" && length(wafc_free(design)) > 0L) {
+    stop("penalty = \"sglasso\" penalizes each block as a group and cannot ",
+         "leave its free columns (boundary = \"interval\", poly > 0) ",
+         "unpenalized. Use penalty = \"block\" or \"lasso\".", call. = FALSE)
   }
 
   ## The carrier of the intercept: at most one constant linear covariate,
@@ -312,7 +326,7 @@ wafc <- function(x, u, y, J = 4L, penalty = c("block", "lasso", "sglasso"),
   }
 
   dimnames(beta) <- list(colnames(design[["Z"]]), NULL)
-  pen_idx <- seq_len(nvars)[-design[["unpenalized"]]]
+  pen_idx <- wafc_pen_idx(design)
   ## At a penalty level that kills every penalized coefficient the solution
   ## is the least squares fit on the level terms alone. sparsegl leaves the
   ## whole vector at zero at the first point of its own path, a warm start
@@ -420,7 +434,7 @@ predict.wafc <- function(object, newx, newu, s = NULL,
   if (type == "coefficients") return(coef.wafc(object, s = s))
   if (type == "nonzero") {
     cf <- wafc_raw_coef(object, s)[-1L, , drop = FALSE]
-    pen <- seq_len(object[["nvars"]])[-object[["design"]][["unpenalized"]]]
+    pen <- wafc_pen_idx(object[["design"]])
     return(lapply(seq_len(ncol(cf)), function(k) pen[cf[pen, k] != 0]))
   }
   if (type == "beta") {
@@ -553,7 +567,8 @@ wafc_kkt <- function(object, s = NULL, tol = 1e-2, tol.abs = 1e-4) {
   Z <- design[["Z"]]
   y <- object[["y"]]
   n <- object[["n"]]
-  unp <- design[["unpenalized"]]
+  ## the free columns of the blocks (E9.2a) are unpenalized too
+  unp <- c(design[["unpenalized"]], wafc_free(design))
   carrier <- object[["carrier"]]
   ## the constant covariate is out: its gradient is the one of the
   ## intercept, which is the equation sum(r) = 0
@@ -690,11 +705,78 @@ wafc_block_groups <- function(design, block.size = NULL) {
     stop("'block.size' must be a single positive integer.", call. = FALSE)
   }
   block.size <- as.integer(block.size)
-  grp <- wafc_kp_groups(design, block.size, penalize.levels = FALSE,
-                        merge.coarse = TRUE, balanced = TRUE,
-                        free.coarse = FALSE)
+  grp <- if (length(wafc_free(design)) == 0L) {
+    wafc_kp_groups(design, block.size, penalize.levels = FALSE,
+                   merge.coarse = TRUE, balanced = TRUE,
+                   free.coarse = FALSE)
+  } else {
+    wafc_free_groups(design, block.size)
+  }
   list(group = grp, block.size = block.size,
        sizes = as.integer(tabulate(grp[grp > 0L], nbins = max(grp))))
+}
+
+## The chunks of a design with free columns in its blocks (step E9.2a), by
+## the rule of wafc_kp_groups(merge.coarse = TRUE, balanced = TRUE): in
+## each block, the wavelet levels with fewer than b_n coefficients form one
+## chunk, and every finer level is cut in chunks of b_n to 2 b_n - 1
+## columns; the free columns, which come first in the block, are in the
+## unpenalized group 0, with the level terms. The wavelet levels of a block
+## of U_m go from j0.basis (the coarsest level of the interval basis, or
+## j0 = 0 of the periodized one) to J_m - 1. With no free column this is
+## wafc_kp_groups() itself, which a test checks; the default design keeps
+## calling that function.
+wafc_free_groups <- function(design, block.size) {
+  grp <- integer(design[["nvars"]])
+  g <- 0L
+  q <- design[["q"]]
+  nfree <- wafc_nfree(design)
+  j0w <- if (is.null(design[["j0.basis"]])) design[["j0"]] else
+    design[["j0.basis"]]
+  if (!identical(design[["boundary"]], "interval")) j0w <- design[["j0"]]
+  b <- 0L
+  for (nm in names(design[["blocks"]])) {
+    b <- b + 1L
+    m <- (b - 1L) %% q + 1L
+    idx <- design[["blocks"]][[nm]]
+    if (nfree[m] > 0L) idx <- idx[-seq_len(nfree[m])]
+    levs <- j0w:(design[["J"]][m] - 1L)
+    pos <- 0L
+    coarse <- levs[2^levs < block.size]
+    if (length(coarse) > 0L) {
+      pos <- as.integer(sum(2^coarse))
+      g <- g + 1L
+      grp[idx[seq_len(pos)]] <- g
+      levs <- setdiff(levs, coarse)
+    }
+    for (j in levs) {
+      nj <- 2^j
+      lev <- idx[pos + seq_len(nj)]
+      pos <- pos + nj
+      starts <- seq(1L, nj, by = block.size)
+      if (length(starts) > 1L && nj %% block.size != 0) {
+        starts <- starts[-length(starts)]
+      }
+      ends <- c(starts[-1L] - 1L, nj)
+      for (i in seq_along(starts)) {
+        g <- g + 1L
+        grp[lev[starts[i]:ends[i]]] <- g
+      }
+    }
+  }
+  grp
+}
+
+## The free columns of the blocks (E9.2a), and the penalized columns: every
+## column but the level terms and the free ones.
+wafc_free <- function(design) {
+  f <- design[["free"]]
+  if (is.null(f)) integer(0L) else f
+}
+
+wafc_pen_idx <- function(design) {
+  setdiff(seq_len(design[["nvars"]]),
+          c(design[["unpenalized"]], wafc_free(design)))
 }
 
 ## The two arguments of wafc() that the block LASSO cannot honour.
@@ -766,7 +848,7 @@ wafc_block_new <- function(design, y, fit, blk, carrier, call, nlambda,
   beta <- methods::as(beta, "CsparseMatrix")
   dimnames(beta) <- list(colnames(design[["Z"]]), NULL)
   nvars <- design[["nvars"]]
-  pen_idx <- seq_len(nvars)[-design[["unpenalized"]]]
+  pen_idx <- wafc_pen_idx(design)
   it <- fit[["iter"]]
   conv <- list(nlambda = as.integer(nlambda),
                nreturned = length(fit[["lambda"]]), jerr = NA_integer_,
@@ -895,7 +977,8 @@ wafc_fix_null_point <- function(beta, a0, design, carrier, y, intercept,
                                 pen_idx) {
   null_pt <- which(Matrix::colSums(beta[pen_idx, , drop = FALSE] != 0) == 0)
   if (length(null_pt) == 0L) return(list(beta = beta, a0 = a0))
-  unp <- design[["unpenalized"]]
+  ## the free columns of the blocks (E9.2a) are unpenalized too
+  unp <- c(design[["unpenalized"]], wafc_free(design))
   free <- setdiff(unp, carrier[["index"]])
   W <- as.matrix(design[["Z"]][, free, drop = FALSE])
   if (intercept) W <- cbind(`(Intercept)` = 1, W)
