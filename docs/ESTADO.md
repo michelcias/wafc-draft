@@ -3,8 +3,8 @@
 **Última atualização:** 2026-12-05.
 **Fase:** 2, a resposta ao parecer interno ([`parecer-wafc.html`](parecer-wafc.html)).
 O plano é o [`plano-fase2.md`](plano-fase2.md), ratificado (D83 a D90).
-**Etapa corrente:** lote de 2026-12-05: L15 e E10.5 fechadas, L16 parcial
-(o resto é do autor); E9.1a e E9.3a com cartão, à espera de chat.
+**Etapa corrente:** lote de 2026-12-05: L15 e E10.5 fechadas, L16 parcial;
+E9.1a em curso, E9.3a à espera dos dados; cartões de E10.3, E10.4 e E10.7.
 **Versão viva do manuscrito:** `k = 7` (`manuscript/ms_7.tex`, `supp_7.tex`,
 `references_7.bib`; o texto em `manuscript/k7/`, uma seção por arquivo). É o
 texto limpo da `k = 6`, com a rodada `colR1` aceita (D86): **71 e 111
@@ -55,19 +55,19 @@ aberta e ainda sem cartão.
 | Tarefa | Estado | Execução | Espera |
 |---|---|---|---|
 | E8.1 a E8.4, infraestrutura | **fechadas** em 2026-11-16 | | |
-| E9.1a, preparar o G1 | cartão; chat próprio, desktop | opus/high | |
+| E9.1a, preparar o G1 | em curso (sessão, desktop) | opus/high | |
 | E9.1b, E9.1c, rodar e ler o G1 | | script (desktop); sonnet/medium | E9.1a e o aviso |
 | E9.2a, preparar o G2 | | opus/high | E9.1a (arquivos comuns) |
-| E9.3a, `bam` com AR(1) | cartão; chat próprio, notebook (dados) | sonnet/high | |
+| E9.3a, `bam` com AR(1) | sessão aberta, parada à espera dos `data/*.rds` | sonnet/high | |
 | E9.3b, marylebone periódica | | sonnet/high | E9.3a |
 | E9.4a, preparar o G4 | | sonnet/high | E9.2a |
 | L15, citações do parecer | **fechada** em 2026-12-05 (pergunta 79) | | |
 | L16, revistas e política de IA | parcial (2026-12-05); o resto é do autor | autor | pergunta 78 |
-| E10.3, frases sem número novo | pronta | opus/high | |
-| E10.4, auditoria das provas | pronta | opus/xhigh | |
+| E10.3, frases sem número novo | cartão (proposta; aplicar é outro cartão) | opus/high | |
+| E10.4, auditoria das provas | cartão, partes a a e, um chat cada | opus/xhigh | |
 | E10.5, constantes em `p` e `q` | **fechada** em 2026-12-05 (Conjectura; pergunta 80) | | |
 | E10.6, sensibilidade | | sonnet/medium | E9.1a |
-| E10.7, VCBART no supp | pronta | sonnet/low | |
+| E10.7, VCBART no supp | cartão | sonnet/low | |
 | a rota | | autor | G1 a G4 |
 | E11, E12, E7 | | | a rota |
 
@@ -97,14 +97,16 @@ decisão, D91.
 
 ## 5. Próximo passo
 
-1. **Autor:** abrir a E9.1a na desktop (opus/high) e a E9.3a no notebook
-   (sonnet/high), onde estão os `data/*.rds` (ignorados pelo git; ausentes
-   na desktop). Linha: `Leia docs/TAREFA.md e execute o cartão
-   docs/tarefas/<ID>.md`.
-2. **Orquestrador:** no lote
-   seguinte, cartões de E10.3, E10.4 e E10.7 (prontas). A E9.1a fixou o
-   funcional do limiar comum (norma `L_2` na escala reescalada, `K = 4096`)
-   e lê `gam.select` só pelo limiar: confirmar ao integrar.
+1. **Autor:** versionar os `data/*.rds` da aplicação no notebook (exceção
+   `!wafc-studies/data/*.rds` no `.gitignore`; 0,7 MB), `git pull` aqui e
+   avisar a sessão da E9.3a. Abrir E10.3 (opus/high), E10.4 partes a a e
+   (opus/xhigh, um chat cada) e E10.7 (sonnet/low): `Leia docs/TAREFA.md e
+   execute o cartão docs/tarefas/<ID>.md` (na E10.4, acrescentar ", parte
+   <x>").
+2. **Orquestrador:** integrar os handoffs; juntar as partes da E10.4 em
+   `docs/auditoria-provas.md`. A E9.1a fixou o funcional do limiar comum
+   (norma `L_2` na escala reescalada, `K = 4096`) e lê `gam.select` só pelo
+   limiar: confirmar ao integrar.
 3. **Antes da E9.2a:** a junção exata das 58 unidades de referência
    (`wafc/scripts/14-junction.R`) com a versão do `WaveBased` que tem a base
    do intervalo.
