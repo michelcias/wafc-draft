@@ -293,3 +293,260 @@ row_labels <- function(methods = names(study_methods)) {
   unlist(lapply(methods, function(m) study_methods[[m]][["rows"]]),
          use.names = FALSE)
 }
+
+## ---------------------------------------------------------------------------
+## The gate G1: the structure with the threshold matched
+## ---------------------------------------------------------------------------
+##
+## The gate asks whether the advantage of structure of the WAFC survives
+## when the competitors receive the same threshold by block. Every method
+## below is new and has row labels of its own; none of the methods above
+## changes. The threshold is the generic one of
+## wafc/R/threshold-competitors.R: the statistic of a block is the root
+## mean square of its centred component on a fine grid of the modulator in
+## the scale of the WAFC design, the folds of the replicate are refitted at
+## the tuning the whole sample chose, and the rules "cv1se" and "cv" choose
+## t as for the WAFC. The time of a thresholded row is the time of the fit,
+## its search included, plus the fold refits, the scoring and the rule.
+##
+##   wafc.g1       cv.wafc() with the block lasso, as for "wafc": row
+##                 "wafc.raw" (lambda.min of the selected J, no threshold),
+##                 and the generic rules on it, "wafc.g1.cv1se" and
+##                 "wafc.g1.cv", which reproduce "wafc.cv1se" and "wafc.cv"
+##                 (the statistic is the norm of the coefficients there).
+##   gam.reml.thr  the fit of "gam.reml" and the generic rules on it,
+##                 "gam.reml.cv1se" and "gam.reml.cv"; the fit already has
+##                 select = TRUE (the default of wafc_fit_gam()), and the
+##                 effective degrees of freedom of every smooth go to the
+##                 side table "gam_edf".
+##   bsgl.thr      the fit of "bsgl" and the generic rules on it,
+##                 "bsgl.cv1se" and "bsgl.cv".
+##   klopp.thr     the fit of "klopp" and the generic rules on it,
+##                 "klopp.cv1se" and "klopp.cv".
+##   bsgl.mcp      the group MCP on the B-spline sieve at the df "bsgl"
+##                 chooses, lambda by BIC, structure without threshold; its
+##                 time includes the search of "bsgl" that chose the df.
+##
+## The tuning of a sample size may carry a `cells` entry, the tuning of one
+## cell merged over it, so that cells taken from different designs keep the
+## grids they were run with (the cell "scale" stops the grid of J at 7).
+
+## The tuning of the cell of a replicate.
+gate_tuning <- function(ctx, tuning) {
+  own <- tuning[["cells"]][[ctx[["cell"]][["name"]]]]
+  tuning[["cells"]] <- NULL
+  if (!is.null(own)) {
+    tuning <- utils::modifyList(tuning, own)
+    tuning[["J"]] <- as.integer(unlist(tuning[["J"]]))
+    tuning[["k"]] <- as.integer(unlist(tuning[["k"]]))
+  }
+  tuning
+}
+
+## A competitor fitted as fit_competitor() fits it, returned as the object.
+gate_competitor <- function(ctx, options, engine, own) {
+  restore_stream(ctx)
+  try(do.call(wafc_competitor,
+              c(list(engine, ctx[["train"]][["x"]], ctx[["train"]][["u"]],
+                     ctx[["train"]][["y"]], active = ctx[["active"]],
+                     foldid = ctx[["foldid"]],
+                     wavelet.table = ctx[["table"]]),
+                own, options)),
+      silent = TRUE)
+}
+
+## The rows of the generic rules on one prepared fit. `rules` maps a row
+## label to a rule; `t_fit` is the time of the fit; `extra` the columns of
+## the fit the rows share.
+gate_rows <- function(out, ctx, fit, prep, rules, t_fit, extra) {
+  for (lab in names(rules)) {
+    th <- if (inherits(prep, "try-error")) prep else
+      try(wafc_threshold_generic(prep, rules[[lab]]), silent = TRUE)
+    if (inherits(th, "try-error")) {
+      out <- add_fail(out, ctx, lab, fit, th)
+      next
+    }
+    rd <- try(read_competitor(ctx, th), silent = TRUE)
+    if (inherits(rd, "try-error")) {
+      out <- add_fail(out, ctx, lab, fit, rd)
+      next
+    }
+    ex <- th[["extra"]]
+    out <- add_row(out, ctx, lab, fit, rd,
+                   t_fit + prep[["time"]] + th[["time"]], extra)
+    out <- add_side(out, "threshold",
+                    cbind(side_id(ctx, lab),
+                          data.frame(t = ex[["t"]], c = NA_real_,
+                                     blocks_kept = sum(ex[["kept"]]))))
+    nr <- ex[["norm"]]
+    out <- add_side(out, "gate_norm",
+                    cbind(side_id(ctx, lab),
+                          data.frame(l = as.vector(row(nr)),
+                                     m = as.vector(col(nr)),
+                                     N = as.vector(nr),
+                                     gbar = as.vector(ex[["gbar"]]),
+                                     kept = as.vector(ex[["kept"]]))))
+  }
+  out
+}
+
+## The data of a replicate, as wafc_gthr_prepare() takes it.
+gate_prepare <- function(ctx, object, fold.fits = NULL) {
+  tr <- ctx[["train"]]
+  try(wafc_gthr_prepare(object, tr[["x"]], tr[["u"]], tr[["y"]],
+                        ctx[["foldid"]], fold.fits = fold.fits),
+      silent = TRUE)
+}
+
+## The columns J and top of a bsgl fit, as fit_competitor() reads them.
+gate_bsgl_extra <- function(ctx, tuning, ex) {
+  d <- min(apply(ctx[["train"]][["u"]], 2L, function(v) length(unique(v))))
+  df <- 2L^tuning[["J"]]
+  adm <- df[df <= d - 1L]
+  list(J = ex[["J"]], lambda = ex[["lambda"]],
+       top = ex[["df"]] == if (length(adm)) max(adm) else min(df))
+}
+
+gate_wafc <- function(ctx, tuning, options) {
+  out <- list(rows = list(), side = list(), ghat = list())
+  restore_stream(ctx)
+  labs <- c("wafc.raw", "wafc.g1.cv1se", "wafc.g1.cv")
+  t0 <- elapsed()
+  cv <- try(do.call(cv.wafc, c(list(ctx[["train"]][["x"]],
+                                     ctx[["train"]][["u"]],
+                                     ctx[["train"]][["y"]],
+                                     J = tuning[["J"]], penalty = "block",
+                                     foldid = ctx[["foldid"]],
+                                     wavelet.table = ctx[["table"]],
+                                     threshold = "none"), options)),
+            silent = TRUE)
+  if (inherits(cv, "try-error")) {
+    for (lab in labs) out <- add_fail(out, ctx, lab, "wafc.g1", cv)
+    return(out)
+  }
+  t_search <- elapsed() - t0
+  top <- at_top(ctx, cv[["J.min"]], tuning[["J"]])
+  rd <- try(read_cv(ctx, cv), silent = TRUE)
+  out <- if (inherits(rd, "try-error")) {
+    add_fail(out, ctx, "wafc.raw", "wafc.g1", rd)
+  } else {
+    add_row(out, ctx, "wafc.raw", "wafc.g1", rd, t_search,
+            list(J = cv[["J.min"]], top = top, lambda = cv[["lambda.min"]],
+                 nzero = sum(wafc_blocks(cv)[["nonzero"]])))
+  }
+  t0 <- elapsed()
+  ff <- try(wafc_threshold_folds(cv), silent = TRUE)
+  t_folds <- elapsed() - t0
+  prep <- if (inherits(ff, "try-error")) ff else gate_prepare(ctx, cv, ff)
+  gate_rows(out, ctx, "wafc.g1", prep,
+            c(wafc.g1.cv1se = "cv1se", wafc.g1.cv = "cv"),
+            t_search + t_folds,
+            list(J = cv[["J.min"]], top = top, lambda = cv[["lambda.min"]]))
+}
+
+gate_gam <- function(ctx, tuning, options) {
+  out <- list(rows = list(), side = list(), ghat = list())
+  rules <- c(gam.reml.cv1se = "cv1se", gam.reml.cv = "cv")
+  f <- gate_competitor(ctx, options, "gam", list(k = tuning[["k"]]))
+  if (inherits(f, "try-error")) {
+    for (lab in names(rules)) out <- add_fail(out, ctx, lab, "gam.reml.thr", f)
+    return(out)
+  }
+  ex <- f[["extra"]]
+  extra <- list()
+  kt <- ex[["k.table"]]
+  if (!is.null(kt)) {
+    kt[["chosen"]] <- kt[["k.used"]] == paste(ex[["k"]], collapse = ",")
+    kt[["top"]] <- kt[["chosen"]] & ex[["k.top"]]
+    extra[["k"]] <- kt[["k"]][kt[["chosen"]]][1L]
+    extra[["top"]] <- ex[["k.top"]]
+    out <- add_side(out, "gam_k", cbind(side_id(ctx, "gam.reml.thr"), kt))
+  }
+  edf <- ex[["edf"]]
+  out <- add_side(out, "gam_edf",
+                  cbind(side_id(ctx, "gam.reml.thr"),
+                        data.frame(l = as.vector(row(edf)),
+                                   m = as.vector(col(edf)),
+                                   edf = as.vector(edf))))
+  gate_rows(out, ctx, "gam.reml.thr", gate_prepare(ctx, f), rules,
+            f[["time"]], extra)
+}
+
+gate_bsgl <- function(ctx, tuning, options) {
+  out <- list(rows = list(), side = list(), ghat = list())
+  rules <- c(bsgl.cv1se = "cv1se", bsgl.cv = "cv")
+  f <- gate_competitor(ctx, options, "bsgl", list(df = 2L^tuning[["J"]]))
+  if (inherits(f, "try-error")) {
+    for (lab in names(rules)) out <- add_fail(out, ctx, lab, "bsgl.thr", f)
+    return(out)
+  }
+  gate_rows(out, ctx, "bsgl.thr", gate_prepare(ctx, f), rules, f[["time"]],
+            gate_bsgl_extra(ctx, tuning, f[["extra"]]))
+}
+
+gate_klopp <- function(ctx, tuning, options) {
+  out <- list(rows = list(), side = list(), ghat = list())
+  rules <- c(klopp.cv1se = "cv1se", klopp.cv = "cv")
+  f <- gate_competitor(ctx, options, "klopp", list(J = tuning[["J"]]))
+  if (inherits(f, "try-error")) {
+    for (lab in names(rules)) out <- add_fail(out, ctx, lab, "klopp.thr", f)
+    return(out)
+  }
+  ex <- f[["extra"]]
+  if (is.data.frame(ex[["conv"]])) {
+    out <- add_side(out, "convergence",
+                    cbind(side_id(ctx, "klopp.thr"), ex[["conv"]]))
+  }
+  gate_rows(out, ctx, "klopp.thr", gate_prepare(ctx, f), rules, f[["time"]],
+            list(J = ex[["J"]], lambda = ex[["lambda"]],
+                 top = at_top(ctx, ex[["J"]], tuning[["J"]])))
+}
+
+gate_mcp <- function(ctx, tuning, options) {
+  out <- list(rows = list(), side = list(), ghat = list())
+  f <- gate_competitor(ctx, list(), "bsgl", list(df = 2L^tuning[["J"]]))
+  if (inherits(f, "try-error")) {
+    return(add_fail(out, ctx, "bsgl.mcp", "bsgl.mcp", f))
+  }
+  tr <- ctx[["train"]]
+  g <- try(do.call(wafc_fit_bsgl_mcp,
+                   c(list(tr[["x"]], tr[["u"]], tr[["y"]],
+                          df = f[["extra"]][["df"]]), options)),
+           silent = TRUE)
+  if (inherits(g, "try-error")) {
+    return(add_fail(out, ctx, "bsgl.mcp", "bsgl.mcp", g))
+  }
+  rd <- try(read_competitor(ctx, g), silent = TRUE)
+  if (inherits(rd, "try-error")) {
+    return(add_fail(out, ctx, "bsgl.mcp", "bsgl.mcp", rd))
+  }
+  extra <- gate_bsgl_extra(ctx, tuning, f[["extra"]])
+  extra[["lambda"]] <- g[["extra"]][["lambda"]]
+  extra[["nzero"]] <- g[["extra"]][["nzero"]]
+  add_row(out, ctx, "bsgl.mcp", "bsgl.mcp", rd, f[["time"]] + g[["time"]],
+          extra)
+}
+
+gate_methods <- list(
+  wafc.g1 = list(rows = c("wafc.raw", "wafc.g1.cv1se", "wafc.g1.cv"),
+                 fit = function(ctx, tuning, options) {
+                   gate_wafc(ctx, gate_tuning(ctx, tuning), options)
+                 }),
+  gam.reml.thr = list(rows = c("gam.reml.cv1se", "gam.reml.cv"),
+                      fit = function(ctx, tuning, options) {
+                        gate_gam(ctx, gate_tuning(ctx, tuning), options)
+                      }),
+  bsgl.thr = list(rows = c("bsgl.cv1se", "bsgl.cv"),
+                  fit = function(ctx, tuning, options) {
+                    gate_bsgl(ctx, gate_tuning(ctx, tuning), options)
+                  }),
+  klopp.thr = list(rows = c("klopp.cv1se", "klopp.cv"),
+                   fit = function(ctx, tuning, options) {
+                     gate_klopp(ctx, gate_tuning(ctx, tuning), options)
+                   }),
+  bsgl.mcp = list(rows = "bsgl.mcp",
+                  fit = function(ctx, tuning, options) {
+                    gate_mcp(ctx, gate_tuning(ctx, tuning), options)
+                  })
+)
+study_methods <- c(study_methods, gate_methods)

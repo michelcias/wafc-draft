@@ -1,0 +1,98 @@
+# ============================================================
+# gate1.yaml -- the gate G1: the structure with the threshold matched
+# ============================================================
+# Does the advantage of structure of the WAFC survive when the competitors
+# receive the same threshold by block? Every competitor that can be read
+# by block is thresholded by the generic rule of
+# wafc/R/threshold-competitors.R (the root mean square of the centred
+# component on a grid of the modulator, the folds of the replicate refitted
+# at the tuning of the whole sample, the rules "cv1se" and "cv"); the
+# group MCP on the B-spline sieve stands beside them, without threshold.
+# See the gate block of R/methods.R for the methods and their rows.
+#
+# The cells are the five of the production (core.yaml, arms.yaml,
+# scale.yaml) in which structure is read, at n = 1000, with the same seed
+# keys and the same definitions: the replicate r of a cell here draws the
+# training sample, the test sample and the folds of the replicate r of that
+# cell in the production, so every row here is paired with the rows of the
+# production. The `exclude` of the production cells names gam.gcv, which
+# is not run here, and is left out.
+#
+# The rule read in each cell (fixed before the run):
+#   scale               cv1se
+#   inhomogeneous.snr1  cv
+#   mixed.snr1          cv
+#   inhomogeneous       both, as reference
+#   mixed               both, as reference
+# ------------------------------------------------------------
+
+design: gate1
+replicates: 30
+sample_sizes: [1000]
+
+methods: [wafc.g1, gam.reml.thr, bsgl.thr, klopp.thr, bsgl.mcp]
+
+# gam.reml.thr is the fit of gam.reml, with its options.
+method_options:
+  gam.reml.thr: {k.select: reml, engine: bam}
+
+# The grids of the production at n = 1000 (study.yaml): J from 2 to 8, and
+# the grid of k of gam.reml, for gam.reml.thr. The cell "scale" keeps the
+# grid of J of scale.yaml, which stops at 7.
+tuning:
+  "1000":
+    methods:
+      gam.reml.thr: {k: [5, 10, 20, 40, 80, 120, 160]}
+    cells:
+      scale: {J: [2, 3, 4, 5, 6, 7]}
+
+cells:
+  scale:
+    seed_key: scale
+    scenario: inhomogeneous
+    p: 6
+    q: 4
+    snr: 3
+    structure:
+      - [bumps, blocks, "", ""]
+      - [heavisine, "", "", ""]
+      - ["", "", bumps, blocks]
+      - ["", "", heavisine, ""]
+      - ["", "", "", ""]
+      - ["", "", "", ""]
+  inhomogeneous.snr1:
+    seed_key: inhomogeneous
+    scenario: inhomogeneous
+    p: 3
+    q: 2
+    snr: 1
+  mixed.snr1:
+    seed_key: mixed
+    scenario: inhomogeneous
+    p: 4
+    q: 4
+    snr: 1
+  inhomogeneous:
+    scenario: inhomogeneous
+    p: 3
+    q: 2
+    snr: 3
+  mixed:
+    scenario: inhomogeneous
+    p: 4
+    q: 4
+    snr: 3
+
+labels:
+  wafc.raw:       WAFC (no threshold)
+  wafc.g1.cv1se:  WAFC + generic threshold
+  wafc.g1.cv:     WAFC + generic threshold (cv)
+  gam.reml.cv1se: GAM (REML) + threshold
+  gam.reml.cv:    GAM (REML) + threshold (cv)
+  bsgl.cv1se:     B-spline group lasso + threshold
+  bsgl.cv:        B-spline group lasso + threshold (cv)
+  klopp.cv1se:    Block lasso (KP) + threshold
+  klopp.cv:       Block lasso (KP) + threshold (cv)
+  bsgl.mcp:       B-spline group MCP
+
+reference: wafc.g1.cv1se

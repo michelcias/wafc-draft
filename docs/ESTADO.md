@@ -55,18 +55,18 @@ aberta e ainda sem cartão.
 | Tarefa | Estado | Execução | Espera |
 |---|---|---|---|
 | E8.1 a E8.4, infraestrutura | **fechadas** em 2026-11-16 | | |
-| E9.1a, preparar o G1 | em curso (sessão, desktop) | opus/high | |
-| E9.1b, E9.1c, rodar e ler o G1 | | script (desktop); sonnet/medium | E9.1a e o aviso |
-| E9.2a, preparar o G2 | | opus/high | E9.1a (arquivos comuns) |
+| E9.1a, preparar o G1 | **fechada** em 2026-12-06 | | |
+| E9.1b, E9.1c, rodar e ler o G1 | E9.1b pronta: ~32 h CPU, ~3,2 h em 10 trab. | script (desktop, sozinha); sonnet/medium | o aviso do autor |
+| E9.2a, preparar o G2 | pronta depois da junção (§5) | opus/high | |
 | E9.3a, `bam` com AR(1) | sessão aberta, parada à espera dos `data/*.rds` | sonnet/high | |
 | E9.3b, marylebone periódica | | sonnet/high | E9.3a |
 | E9.4a, preparar o G4 | | sonnet/high | E9.2a |
 | L15, citações do parecer | **fechada** em 2026-12-05 (pergunta 79) | | |
 | L16, revistas e política de IA | parcial (2026-12-05); o resto é do autor | autor | pergunta 78 |
 | E10.3, frases sem número novo | cartão (proposta; aplicar é outro cartão) | opus/high | |
-| E10.4, auditoria das provas | cartão, partes a a e, um chat cada | opus/xhigh | |
+| E10.4, auditoria das provas | parte a **fechada** (1 erro de constante); b a e com cartão | opus/xhigh | |
 | E10.5, constantes em `p` e `q` | **fechada** em 2026-12-05 (Conjectura; pergunta 80) | | |
-| E10.6, sensibilidade | | sonnet/medium | E9.1a |
+| E10.6, sensibilidade | pronta | sonnet/medium | |
 | E10.7, VCBART no supp | cartão | sonnet/low | |
 | a rota | | autor | G1 a G4 |
 | E11, E12, E7 | | | a rota |
@@ -92,21 +92,24 @@ aberta e ainda sem cartão.
   `08-blocos.tex:1771-1773`? Se (a) for estender: conferência numérica,
   leitura do `02` (o `(pq)²` em norma do sup) e auditoria em contexto novo.
 
-As de 70 a 77 viraram D83 a D90. A próxima pergunta nova é a 81; a próxima
+- **81** (E9.1a): ratificar D91, bloco removido pelo limiar genérico sai
+  como componente centrada e a média vai ao nível `c_l`.
+
+As de 70 a 77 viraram D83 a D90. A próxima pergunta nova é a 82; a próxima
 decisão, D91.
 
 ## 5. Próximo passo
 
-1. **Autor:** versionar os `data/*.rds` da aplicação no notebook (exceção
-   `!wafc-studies/data/*.rds` no `.gitignore`; 0,7 MB), `git pull` aqui e
-   avisar a sessão da E9.3a. Abrir E10.3 (opus/high), E10.4 partes a a e
-   (opus/xhigh, um chat cada) e E10.7 (sonnet/low): `Leia docs/TAREFA.md e
-   execute o cartão docs/tarefas/<ID>.md` (na E10.4, acrescentar ", parte
-   <x>").
-2. **Orquestrador:** integrar os handoffs; juntar as partes da E10.4 em
-   `docs/auditoria-provas.md`. A E9.1a fixou o funcional do limiar comum
-   (norma `L_2` na escala reescalada, `K = 4096`) e lê `gam.select` só pelo
-   limiar: confirmar ao integrar.
+1. **Autor:** o aviso da E9.1b (desktop sozinha, ~3,2 h):
+   `cd ~/Documents/repo/wafc-draft && mkdir -p wafc/cache/e91b && setsid
+   nohup bash wafc/cache/e91a/run-e91b.sh 10 > wafc/cache/e91b/run.out 2>&1
+   < /dev/null &` (PID em `wafc/cache/e91b/run.pid`, fim em `run.log`).
+   A E9.3a não roda na desktop junto. Versionar os `data/*.rds` e avisar a
+   E9.3a; abrir E10.3, E10.4 b a e e E10.7.
+2. **Orquestrador:** depois da E9.1b, o cartão da E9.1c (ler o G1 contra o
+   critério do plano §2, mais a conferência
+   `Rscript wafc/cache/e91a/check-reproduction.R wafc/cache/e91b`, 150
+   conjuntos); cartões da junção e da E10.6.
 3. **Antes da E9.2a:** a junção exata das 58 unidades de referência
    (`wafc/scripts/14-junction.R`) com a versão do `WaveBased` que tem a base
    do intervalo.
