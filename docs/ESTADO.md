@@ -1,10 +1,11 @@
 # Estado do trabalho
 
-**Última atualização:** 2026-12-05.
+**Última atualização:** 2026-12-06.
 **Fase:** 2, a resposta ao parecer interno ([`parecer-wafc.html`](parecer-wafc.html)).
 O plano é o [`plano-fase2.md`](plano-fase2.md), ratificado (D83 a D90).
 **Etapa corrente:** lote de 2026-12-05: L15 e E10.5 fechadas, L16 parcial;
-E9.1a em curso, E9.3a à espera dos dados; cartões de E10.3, E10.4 e E10.7.
+E9.1a, E10.4a e E9.3a fechadas; E9.1b pronta à espera do aviso; cartões de
+E10.3, E10.4 b a e e E10.7.
 **Versão viva do manuscrito:** `k = 7` (`manuscript/ms_7.tex`, `supp_7.tex`,
 `references_7.bib`; o texto em `manuscript/k7/`, uma seção por arquivo). É o
 texto limpo da `k = 6`, com a rodada `colR1` aceita (D86): **71 e 111
@@ -58,8 +59,8 @@ aberta e ainda sem cartão.
 | E9.1a, preparar o G1 | **fechada** em 2026-12-06 | | |
 | E9.1b, E9.1c, rodar e ler o G1 | E9.1b pronta: ~32 h CPU, ~3,2 h em 10 trab. | script (desktop, sozinha); sonnet/medium | o aviso do autor |
 | E9.2a, preparar o G2 | pronta depois da junção (§5) | opus/high | |
-| E9.3a, `bam` com AR(1) | sessão aberta, parada à espera dos `data/*.rds` | sonnet/high | |
-| E9.3b, marylebone periódica | | sonnet/high | E9.3a |
+| E9.3a, `bam` com AR(1) | **fechada** em 2026-12-06 (AR(1) tira 0,8% e 0,7% do `gam.reml`; o quadro não muda) | sonnet/high | |
+| E9.3b, marylebone periódica | pronta (cartão a escrever) | sonnet/high | |
 | E9.4a, preparar o G4 | | sonnet/high | E9.2a |
 | L15, citações do parecer | **fechada** em 2026-12-05 (pergunta 79) | | |
 | L16, revistas e política de IA | parcial (2026-12-05); o resto é do autor | autor | pergunta 78 |
@@ -95,7 +96,11 @@ aberta e ainda sem cartão.
 - **81** (E9.1a): ratificar D91, bloco removido pelo limiar genérico sai
   como componente centrada e a média vai ao nível `c_l`.
 
-As de 70 a 77 viraram D83 a D90. A próxima pergunta nova é a 82; a próxima
+- **82** (E9.3a; para o texto do G3(a)): no Marylebone o `gam.ar1` fica
+  0,094 abaixo do `gam.reml` (2,5 erros-padrão NB, 0,037; 95% das
+  partições); na Beijing, 0,006 (0,3 NB). Como o texto lê isso?
+
+As de 70 a 77 viraram D83 a D90. A próxima pergunta nova é a 83; a próxima
 decisão, D91.
 
 ## 5. Próximo passo
@@ -104,12 +109,12 @@ decisão, D91.
    `cd ~/Documents/repo/wafc-draft && mkdir -p wafc/cache/e91b && setsid
    nohup bash wafc/cache/e91a/run-e91b.sh 10 > wafc/cache/e91b/run.out 2>&1
    < /dev/null &` (PID em `wafc/cache/e91b/run.pid`, fim em `run.log`).
-   A E9.3a não roda na desktop junto. Versionar os `data/*.rds` e avisar a
-   E9.3a; abrir E10.3, E10.4 b a e e E10.7.
+   A E9.3a já rodou (a desktop está livre). Abrir E10.3, E10.4 b a e e
+   E10.7. Os `data/*.rds` estão na desktop, fora do git.
 2. **Orquestrador:** depois da E9.1b, o cartão da E9.1c (ler o G1 contra o
    critério do plano §2, mais a conferência
    `Rscript wafc/cache/e91a/check-reproduction.R wafc/cache/e91b`, 150
-   conjuntos); cartões da junção e da E10.6.
+   conjuntos); cartões da junção, da E10.6 e da E9.3b.
 3. **Antes da E9.2a:** a junção exata das 58 unidades de referência
    (`wafc/scripts/14-junction.R`) com a versão do `WaveBased` que tem a base
    do intervalo.
