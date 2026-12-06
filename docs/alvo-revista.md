@@ -268,25 +268,40 @@ contra o PDF compilado no template, não contra esta tabela.
 
 ---
 
-## 7. Revistas candidatas e política de IA (L16, 2026-12)
+## 7. Revistas candidatas e política de IA (L16, 2026-12; L17, 2026-12-06)
 
-Lido em 2026-12-05. O SCImago devolveu 403 (tentado uma vez), então todo
-quartil é "autor". Springer, T&F (páginas da revista) e a IMS bloquearam a
-leitura (403, login ou verificação anti-bot). Nada aqui muda a §2 nem a D5.
+L16 leu em 2026-12-05 sem navegador; L17 fechou em 2026-12-06 as células
+"autor" com a página aberta no Claude in Chrome (A65-LIV). Quartil: SCImago,
+categoria Statistics and Probability, ano mais recente (2025). Nada aqui muda
+a §2 nem a D5.
 
 | Revista | Quartil (Stat. & Prob.) e ano | Teto | IA: regra | Declaração: onde e o que |
 |---|---|---|---|---|
-| Statistica Sinica | autor: https://www.scimagojr.com/journalsearch.php?q=Statistica+Sinica (já Q1 pelo autor, 2026-09-19) | 40 páginas em espaço duplo, com referências e apêndice; suplemento só online, PDF até 10 MB (lido 2026-12-05) | a página de instruções não menciona IA generativa; sem política própria lida, nem da editora (instituto, não editora) | nada exigido na página; autor: perguntar à revista ou reler antes da submissão |
-| Electronic Journal of Statistics | autor: https://www.scimagojr.com/journalsearch.php?q=Electronic+Journal+of+Statistics (Q1 em 2024 anotado antes, sem fonte) | sem teto declarado (leitura de 2026-09-18; releitura de 2026-12 bloqueada) | autor: https://imstat.org/journals-and-publications/ims-journals-policies/ | autor: mesma URL |
-| JCGS | autor: https://www.scimagojr.com/journalsearch.php?q=Journal+of+Computational+and+Graphical+Statistics | autor: https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=ucgs20 | política da editora T&F (a da revista não foi lida): permite ideias, revisão de linguagem, código e visualização com supervisão; proíbe IA como autor e texto ou código gerado sem revisão rigorosa; "Check the journal homepage" para IA além da linguagem | no artigo, declaração com a ferramenta e a versão, como foi usada e por quê |
-| Technometrics | autor: https://www.scimagojr.com/journalsearch.php?q=Technometrics | autor: https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=utch20 | política da editora T&F, igual à do JCGS (revista não lida) | igual ao JCGS |
-| CSDA | autor: https://www.scimagojr.com/journalsearch.php?q=Computational+Statistics+%26+Data+Analysis | autor: https://www.sciencedirect.com/journal/computational-statistics-and-data-analysis/publish/guide-for-authors | política da editora Elsevier (a da revista não foi lida): permite apoio de linguagem e organização de literatura com verificação; corretores gramaticais dispensam declaração; proíbe IA como autora, uso direto da saída como texto e geração ou alteração de imagens | no fim do manuscrito, acima das referências, sob o título "Declaration of Generative AI and AI-assisted technologies in the writing process": ferramenta, motivo, e que os autores revisaram e assumem a responsabilidade |
-| Statistics and Computing | autor: https://www.scimagojr.com/journalsearch.php?q=Statistics+and+Computing | autor: https://link.springer.com/journal/11222/submission-guidelines | política da editora Springer Nature (a da revista não foi lida): IA a serviço, com supervisão humana e transparência; a responsabilidade não se transfere; a página não diz onde declarar | autor: https://link.springer.com/journal/11222/submission-guidelines |
+| Statistica Sinica | Q1 em 2025 (Q1 também em 2022-2024), lido 2026-12-06 | 40 páginas em espaço duplo, com referências e apêndice; suplemento só online, PDF até 10 MB (lido 2026-12-05) | a página de instruções não menciona IA generativa; sem política própria lida, nem da editora (instituto, não editora) | nada exigido na página; autor: perguntar à revista ou reler antes da submissão |
+| Electronic Journal of Statistics | Q1 em 2025 (Q1 também em 2023 e 2024), lido 2026-12-06 | sem teto declarado (leitura de 2026-09-18); autor: a página de instruções da EJS não foi relida em L17 | política da IMS, em vigor desde 2026-11-08, para todas as revistas da IMS: IA pode ajudar na redação do texto, mas não escrever o artigo nem seções inteiras; uso na pesquisa permitido e declarado; só humanos como autores (lido 2026-12-06) | seção "Statement on AI use" imediatamente antes da bibliografia, com descrição completa dos fins; obrigatória mesmo sem uso de IA; confirmação adicional na submissão |
+| JCGS | Q1 em 2025, lido 2026-12-06 | cerca de 8.000 palavras, ou uns 35 páginas em espaço duplo, com apêndices, referências, tabelas e figuras (lido 2026-12-06) | política da editora T&F: permite ideias, revisão de linguagem, código e visualização com supervisão; proíbe IA como autor e texto ou código gerado sem revisão rigorosa | "Declaration of generative AI use" no manuscrito, mesmo sem uso (fórmula sugerida na página), dizendo se e como a IA foi usada; a página não fixa o lugar, e a ordem de compilação põe a declaração de interesses entre os agradecimentos e as referências |
+| Technometrics | Q1 em 2025, lido 2026-12-06 | em geral até 25 páginas, com resumo, tabelas, referências, legendas e notas (lido 2026-12-06) | política da editora T&F, igual à do JCGS | igual ao JCGS |
+| CSDA | Q1 em 2025, lido 2026-12-06 | a página não declara teto de páginas nem de palavras (lido 2026-12-06) | política da editora Elsevier: permite apoio de linguagem e organização de literatura com verificação; corretores gramaticais dispensam declaração; proíbe IA como autora, uso direto da saída como texto e geração ou alteração de imagens | seção nova antes da lista de referências, "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process": ferramenta, motivo, e que os autores revisaram e assumem a responsabilidade (lido 2026-12-06) |
+| Statistics and Computing | Q2 em 2025 (Q2 em 2024; Q1 em 2023), lido 2026-12-06 | a página não declara teto (lido 2026-12-06) | política da editora Springer Nature: LLM não satisfaz os critérios de autoria; edição de texto assistida por IA dispensa declaração | uso de LLM documentado na seção de Métodos (ou na parte equivalente) (lido 2026-12-06) |
 
-URLs lidas em 2026-12-05: https://www3.stat.sinica.edu.tw/statistica/author_instru.html;
+D95: o uso de IA vai declarado nos agradecimentos. Exceções por revista: a
+EJS (IMS) exige uma seção própria "Statement on AI use" imediatamente antes da
+bibliografia, mesmo sem uso; a CSDA exige uma seção própria antes das
+referências; Statistics and Computing pede o registro na seção de Métodos; JCGS
+e Technometrics pedem uma declaração no manuscrito, sem lugar fixo na página.
+A Statistica Sinica não diz nada. A D95 precisa, portanto, ser dobrada à revista
+na submissão (alvo primário: Sinica, sem regra lida; reserva EJS: seção antes
+da bibliografia).
+
+URLs lidas em 2026-12-06: https://www.scimagojr.com/journalsearch.php?q=14189&tip=sid&clean=0
+(Statistica Sinica) e as páginas de mesmo formato do SCImago das outras cinco
+revistas; https://imstat.org/journals-and-publications/policy-on-use-of-ai/
+(a URL da L16, /ims-journals-policies/, devolve "Not Found");
+https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=ucgs20
+e `...journalCode=utch20`;
+https://www.sciencedirect.com/journal/computational-statistics-and-data-analysis/publish/guide-for-authors;
+https://link.springer.com/journal/11222/submission-guidelines.
+URLs lidas em 2026-12-05 (L16): https://www3.stat.sinica.edu.tw/statistica/author_instru.html;
 https://www.elsevier.com/about/policies-and-standards/the-use-of-generative-ai-and-ai-assisted-technologies-in-writing-for-elsevier;
 https://taylorandfrancis.com/our-policies/ai-policy/;
 https://www.springernature.com/gp/policies/editorial-policies.
-Recusadas: scimagojr.com (403), tandfonline.com (403), sciencedirect.com (403),
-link.springer.com (redireciona ao login), imstat.org (verificação anti-bot).
-

@@ -125,6 +125,11 @@ Arquivo morto: não ler inteiro; consultar por grep pelo identificador (D56, E6.
 | D116 | 12-06 | **A grade de `J` do `wafc.int` (pergunta 101):** {5, ..., 8}, o mínimo que a base do intervalo com o Daublet 8 permite e o topo da produção | ratificada pelo autor |
 | D117 | 12-06 | **O grau do termo polinomial (pergunta 102):** duas linhas, `wafc.poly` (grau 1) e `wafc.poly2` (grau 2), declaradas antes da rodada; o critério do G2 lê o melhor dos remédios, como o plano diz, e todas vão à tabela | ratificada pelo autor |
 | D118 | 12-06 | **As funções de escala do intervalo (pergunta 103):** não penalizadas por bloco, como no `07-rota-intervalo` (eq. do bloco) | ratificada pelo autor |
+| D119 | 12-06 | **A declaração de IA por revista (pergunta 106):** os agradecimentos ficam como padrão (D95); na submissão, a declaração vai também ao lugar que a revista exigir (EJS: seção "Statement on AI use" antes da bibliografia; CSDA: seção antes das referências; Springer: Métodos); a política da *Statistica Sinica* se lê antes da E7 | ratificada pelo autor |
+| D120 | 12-06 | **A *Statistics and Computing* (pergunta 107):** fica entre as revistas candidatas, mesmo em Q2 (2024 e 2025), por ser boa opção para o artigo; a reserva Q1 continua a EJS | ratificada pelo autor |
+| D121 | 12-06 | **O ano do VCBART (pergunta 108):** Deshpande et al. (2026), *Bayesian Analysis* 21(1) 281-308; o `[VERIFICAR]` do `supp-S09` sai e o ano entra na E12 | ratificada pelo autor |
+| D122 | 12-06 | **O `m` do `wafc_fit_gam` (pergunta 104):** corrigir a correspondência parcial com o `method` do `wafc_competitor` no `competitors.R` (o `method` nomeado ou depois do `...`), num cartão curto de código antes da E11.2 | ratificada pelo autor |
+| D123 | 12-06 | **Os candidatos de `k` que falham no `gam.ad` (pergunta 105):** vale a regra da produção (o candidato que não ajusta sai e fica no `gam_k.csv`), por ora. Ressalva do autor: assim como não se ajusta o GAM do jeito que convém, também não se flexibiliza a ponto de ele apresentar problemas e ainda sair vencedor. Lembrar o autor desta escolha na leitura do G4 (E9.4c), com as falhas por réplica ao lado do resultado | ratificada pelo autor, a rever no G4 |
 
 **Propostas de L2.** L2a a L2e foram ratificadas e cumpridas em 2026-09-19;
 L2f continua em aberto e é a única que muda o escopo do artigo.
