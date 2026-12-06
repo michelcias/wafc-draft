@@ -8,8 +8,8 @@ E9.1a, E10.4a e E9.3a fechadas; E9.1b pronta à espera do aviso; cartões de
 E10.3, E10.4 b a e e E10.7.
 **Versão viva do manuscrito:** `k = 7` (`manuscript/ms_7.tex`, `supp_7.tex`,
 `references_7.bib`; o texto em `manuscript/k7/`, uma seção por arquivo). É o
-texto limpo da `k = 6`, com a rodada `colR1` aceita (D86): **71 e 111
-páginas**, contra o teto de 40. As versões 1 a 6 ficam intactas.
+texto limpo da `k = 6`, com a rodada `colR1` aceita (D86), mais a `colR2`
+em curso (E10.7, E10.3b): **73 e 114 páginas**, contra o teto de 40. As versões 1 a 6 ficam intactas.
 **Cor da rodada corrente:** `colR2`.
 
 Este arquivo é a cabeça: diz onde o trabalho está, não como chegou lá. Tem
@@ -65,8 +65,8 @@ aberta e ainda sem cartão.
 | L15, citações do parecer | **fechada** em 2026-12-05 (pergunta 79) | | |
 | L16, revistas e política de IA | parcial (2026-12-05); o resto é a L17 | | |
 | L17, conferências no navegador | cartão (Claude in Chrome no A65-LIV; CAPTCHA é do autor) | sonnet/medium | |
-| E10.3, frases sem número novo | proposta **fechada** em 2026-12-06 (8 pontos; blocos em `docs/handoff-E10.3.md`, que fica até a aplicação) | opus/high | |
-| E10.3b, aplicar a E10.3 na `k = 7` | cartão (D100) | sonnet/medium | |
+| E10.3, frases sem número novo | proposta **fechada** em 2026-12-06 (8 pontos; blocos em `docs/handoff-E10.3.md`, que fica até a E12, D105) | opus/high | |
+| E10.3b, aplicar a E10.3 na `k = 7` | **fechada** em 2026-12-06 (8 pontos e 5 escolhas em `colR2`; 27 trocas "constant term"; ms 71→73 p., supp 113→114 p.; perguntas 89 a 92, hoje D103 a D106) | sonnet/medium | |
 | E10.4, auditoria das provas | **fechada** em 2026-12-06: `docs/auditoria-provas.md`, 3 erros (o `α` fixo, a constante do Lemma S5.3, o passo do Lemma S8.1), 11 lacunas, 44 imprecisões, com a ordem de leitura da E12.5 | | |
 | E10.4k, Lemma S5.3 e (2.5) | **fechada** em 2026-12-06: o reparo B fica de pé (D102); o fator `2λ` confere nos 13 usos | | |
 | E10.5, constantes em `p` e `q` | **fechada** em 2026-12-05 (Conjectura; D93) | | |
@@ -78,22 +78,17 @@ aberta e ainda sem cartão.
 
 ## 4. Perguntas que pedem o autor
 
-As de 83 a 88 viraram D97 a D102 (2026-12-06).
+As de 89 a 92 viraram D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 89; a próxima decisão, D103.
+A próxima pergunta nova é a 93; a próxima decisão, D107.
 
 ## 5. Próximo passo
 
-1. **Autor:** o aviso da E9.1b (desktop sozinha, ~3,2 h):
-   `cd ~/Documents/repo/wafc-draft && mkdir -p wafc/cache/e91b && setsid
-   nohup bash wafc/cache/e91a/run-e91b.sh 10 > wafc/cache/e91b/run.out 2>&1
-   < /dev/null &` (PID em `wafc/cache/e91b/run.pid`, fim em `run.log`).
-   A E9.3a já rodou (a desktop está livre). Abrir E10.3, E10.4 b a e e
-   E10.7. Os `data/*.rds` estão na desktop, fora do git.
-2. **Orquestrador:** depois da E9.1b, o cartão da E9.1c (ler o G1 contra o
-   critério do plano §2, mais a conferência
-   `Rscript wafc/cache/e91a/check-reproduction.R wafc/cache/e91b`, 150
-   conjuntos); cartões da junção, da E10.6 e da E9.3b.
+1. **Em curso (desktop):** a E9.3b rodou (exit 0); o `report` e a leitura do
+   G3(b) estão na Reserva 04. A E10.6 roda (`wafc/cache/e106/run/run.log`);
+   no fim, o cartão E10.6b (agregar pareado contra o `core`).
+2. **Autor:** a L17 (CAPTCHAs); a versão do `WaveBased` com a base do
+   intervalo; o G3(b), quando a leitura chegar.
 3. **Antes da E9.2a:** a junção exata das 58 unidades de referência
    (`wafc/scripts/14-junction.R`) com a versão do `WaveBased` que tem a base
    do intervalo.

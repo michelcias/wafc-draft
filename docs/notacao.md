@@ -55,7 +55,7 @@ Y_i = Σ_{ℓ=1}^{p} β_ℓ(U_i) X_{iℓ} + ε_i,            i = 1, …, n
 | `X = (X_1, …, X_p)'` | covariáveis lineares | `X ∈ ℝ^p`, limitadas (hipótese) |
 | `U = (U_1, …, U_q)'` | covariáveis moduladoras | `U ∈ [0,1]^q` por hipótese; ver §6.4 |
 | `β_ℓ` | coeficiente funcional de `X_ℓ` | `β_ℓ : [0,1]^q → ℝ` |
-| `c_ℓ` | nível do coeficiente `ℓ` | não penalizado |
+| `c_ℓ` | termo constante do coeficiente `ℓ` (constant term) | não penalizado |
 | `g_{ℓm}` | componente aditiva de `β_ℓ` em `U_m` | integral zero em Lebesgue (D22) |
 | `ε` | erro | `E[ε | X, U] = 0`, sub-gaussiano de parâmetro `σ` |
 | `f(x, u)` | função de regressão `Σ_ℓ β_ℓ(u) x_ℓ` | |

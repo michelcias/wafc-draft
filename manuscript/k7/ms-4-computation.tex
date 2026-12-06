@@ -34,15 +34,15 @@ $(2n)^{-1}\norm{\bY - \Amat\bc - \Bmat\btheta}_{2}^{2} +
 \pen\sum_{G}w_{G}\norm{Q_{G}^{1/2}\btheta_{G}}_{2}$, is half that of
 \eqref{eq:estimator}, so that the penalty level it reports is the $\pen$ of
 \eqref{eq:estimator}, with no conversion. Second, the solver always fits an
-intercept of its own, which carries the level of the constant covariate when
+intercept of its own, which carries the constant term of the coefficient of the constant covariate when
 there is one. For the lasso option, solved by coordinate descent with the
 \texttt{glmnet} package \citep{friedman2010regularization}, the penalty level reported for a
 fit is the $\pen$ of the lasso problem and not the one of the solver, which
 rescales its own by the ratio between the total number of columns and the
 number of penalized ones when some coordinates carry zero penalty, and when one linear
 covariate is the constant, its column has zero variance, and the solver may
-either drop it or share the level with its own intercept; the fit is the same
-either way, but the level $\lvl{\cv}$ of the constant covariate is only
+either drop it or share the constant term with its own intercept; the fit is the same
+either way, but the constant term $\lvl{\cv}$ of the constant covariate is only
 recovered after the intercept is added back to it. For both
 penalties the scale is checked by verifying the Karush-Kuhn-Tucker conditions
 of the problem at every point of the path.
@@ -98,7 +98,7 @@ software the whole procedure, from the cross-validation over $(J,\pen)$ to the
 threshold, is the single call \texttt{cv.wafc(x, u, y)}. Two cheaper rules are also
 available for the lasso option, the Bayesian information criterion and its extended version, with
 degrees of freedom equal to the number of nonzero coefficients plus the $p$
-levels, which is the usual unbiased count for the lasso.
+constant terms, which is the usual unbiased count for the lasso.
 
 The theory supplies a fourth rule, since \eqref{eq:Jn} and \eqref{eq:lambda}
 are explicit. It is not a practical competitor as it stands, because it needs
@@ -156,7 +156,7 @@ largest $t$ whose cross-validated error is within one standard error, between
 folds, of the smallest, the one standard error rule of the penalty carried to
 the threshold; the minimizer of the cross-validated error is available as an
 option aimed at prediction. The fit is not refitted after the threshold: the
-levels and the blocks kept are those of the fit, which is the estimator of
+constant terms and the blocks kept are those of the fit, which is the estimator of
 Corollaries~\ref{cor:threshold} and~\ref{cor:thrisk}. Neither rule has a
 theorem here: Corollary~\ref{cor:threshold} gives the window of thresholds
 that recovers the structure, and Corollary~\ref{cor:thrisk} what any threshold

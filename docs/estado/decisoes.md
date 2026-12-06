@@ -109,6 +109,10 @@ Arquivo morto: não ler inteiro; consultar por grep pelo identificador (D56, E6.
 | D100 | 12-06 | **A E10.3 aplicada (pergunta 83):** (a) o remark "More columns than observations" ancorado no Theorem 2(i) e (iii); (b) "constant term" para o `c_ℓ`, as 27 trocas por script pela exceção de uniformização, ditas na carta de resposta; (c) a ressalva do `gam.cv` no corpo (`ms-6:136-138`); (d) o título do Remark S5 acompanha a atribuição nova; (e) uma oração no corpo sobre a independência, o detalhe no supp. Aplicação na `k = 7`, rodada `colR2` (E10.3b) | ratificada pelo autor |
 | D101 | 12-06 | **D60(d) revista (pergunta 84):** o VCBART entra no supp (tabela e parágrafo, resposta à M7) e fica fora do corpo | ratificada pelo autor |
 | D102 | 12-06 | **O reparo do `α` (pergunta 85):** o B (o `α` fixo, a folga do traço), se a E10.4k confirmar que o Lemma S5.3 dá a cota com `t = δB_X²C_U`; senão o A (`α = α_n → 0`, `log(1/α_n) = O(log n)`) | ratificada pelo autor, condicional à E10.4k; a E10.4k confirmou (2026-12-06): vale o **B**, com o `eq:smax-ceiling` da S6 a reescrever acima do teto |
+| D103 | 12-06 | **O número do `gam.cv` em `ms-6` (pergunta 89):** fica como está (origem: `aplicacao-candidatas.md` §13); a linha do `gam.cv` entra na tabela da aplicação na E12.3, para a origem ser reprodutível | ratificada pelo autor |
+| D104 | 12-06 | **O `σ` amostral no `supp-S09` (pergunta 90):** a frase da E10.3b fica (o erro é "Gaussian given the design"; a Assumption 1 não vale à letra na simulação, e o texto diz) | ratificada pelo autor |
+| D105 | 12-06 | **"level(s)" nos sentidos de penalidade, limiar e centros (pergunta 91):** uniformizar por script na E12, corpo e supp, pela mesma exceção da D100(b); a lista vai à carta de resposta. O `docs/handoff-E10.3.md` fica até lá | ratificada pelo autor |
+| D106 | 12-06 | **O rótulo "Spline (BIC knots)" das tabelas (pergunta 92):** trocado nos `make-sim-*.R` ao regerar as tabelas (E12.3), com a troca de `colR1` por `colR2` | ratificada pelo autor |
 
 **Propostas de L2.** L2a a L2e foram ratificadas e cumpridas em 2026-09-19;
 L2f continua em aberto e é a única que muda o escopo do artigo.

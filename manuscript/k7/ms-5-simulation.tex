@@ -7,11 +7,11 @@
 The samples are drawn from model \eqref{eq:model} with $X_1 \equiv 1$, the
 other linear covariates independent and standard normal, the modulators
 independent of $\bX$, independent of each other and uniform on $[0,1]$, and
-Gaussian errors. The levels are $(\lvl{1},\lvl{2},\lvl{3},\lvl{4}) =
+Gaussian errors. The constant terms are $(\lvl{1},\lvl{2},\lvl{3},\lvl{4}) =
 (1, 2, -1.5, 0.5)$, repeated cyclically when $p > 4$, and each nonzero
 component is a test function centered and scaled to have unit norm in
 $L_2[0,1]$. Unless it is fixed, the standard deviation of the error is that of
-the regression function over the sample divided by a signal to noise ratio.
+the regression function over the sample divided by a signal to noise ratio. \textcolor{colR2}{Because this standard deviation is computed from the sampled values of the regression function, the errors are not independent of one another and of the design, which departs from Assumption~\ref{ass:sample}; the Supplementary Material gives the detail.}
 
 The core design has five cells. In the smooth cell, with $(p,q) = (3,2)$, the
 first coefficient is additive in the two modulators, with $\gcomp{1}{1}$ and
@@ -68,13 +68,15 @@ $U_1$, the modulating covariate of its own coefficient. Each $X_\cv$ keeps
 unit variance and has correlation $\rho$ with its pair, and given $\bU$ the
 non-constant covariates have covariance $(1-\rho^2)I$, so that the eigenvalue
 condition of Assumption~\ref{ass:X} holds while the Gram matrix of the
-products no longer factorizes as a Kronecker product. Gaussian covariates are
+products no longer factorizes as a Kronecker product. \textcolor{gray}{\sout{Gaussian covariates are
 not bounded, in this arm as in every cell, so that the design lies outside the
-bound $B_X$ of Assumption~\ref{ass:X}; what the third arm exercises is the
+bound $B_X$ of Assumption~\ref{ass:X}; what}} \textcolor{colR2}{What} the third arm exercises is the
 eigenvalue condition, the part of that assumption that allows the covariates
 to depend on the modulators. A replicate of an arm is drawn from the seeds of
 the same replicate of its core cell, and the first and the third arms share
 with it the modulators, the draws $\zeta_\cv$ and the standardized errors.
+
+\textcolor{colR2}{Not every assumption of Section~\ref{sec:theory} holds in the study, and the study is meant to show what happens outside them. The Gaussian covariates are unbounded in every cell, so that the bound $B_X$ of Assumption~\ref{ass:X} fails; the copula of the second arm violates Assumption~\ref{ass:U}; in the mixed cell at $n = 1000$ cross-validation chooses $J = 6.9$ on average, and already $J = 6$ gives $pq(2^{J}-1) = 1008$ penalized columns for 1000 observations, so that the empirical Gram matrix is singular and Proposition~\ref{prop:gram}(ii) does not apply, and in the larger model, where the mean is 6.24, $J = 6$ already gives 1512; and the resolution, the penalty and the threshold are chosen from the data, where the theorems take them fixed. Assumption~\ref{ass:besov} holds in every cell, with $\seff = 1/2$ where the components jump.}
 
 A larger model has $(p,q) = (6,4)$ at $n = 1000$, with 24 blocks of which
 6 are active: the active structure of the inhomogeneous cell twice, on
@@ -117,25 +119,25 @@ at the top of its grid takes more than an hour.
 
 The B-spline group lasso expands each component in cubic B-splines, centered
 on the training sample, and fits a group lasso \citep{Yuan-Lin-2006} with one
-group per block and the levels unpenalized, with \texttt{grpreg}; the number
+group per block and the constant terms unpenalized, with \texttt{grpreg}; the number
 of basis functions per block, $2^J$, and the penalty are chosen by
 cross-validation on the folds. It differs from the WAFC in the basis and in
 the unit of the penalty, a whole block instead of a chunk.
 
-The adaptive spline gives each block a cubic spline with its own knots, chosen
-from the data, in the spirit of \citet{Wang-Jiang-Liu-2024}, who choose the
+\textcolor{gray}{\sout{The adaptive spline gives each block a cubic spline with its own knots, chosen
+from the data, in the spirit of \mbox{\citet{Wang-Jiang-Liu-2024}}, who choose the
 knots by dynamic programming in a model with a single modulator. Here the
 knots of a block, at most 12 among 40 candidates at quantiles of its
 modulator, are inserted one at a time by the Bayesian information criterion,
 inside a backfitting cycle over the blocks, so that this row stands in for
-their method and does not implement it.
+their method and does not implement it.}} \textcolor{colR2}{The spline with BIC knots gives each block a cubic spline with its own knots, chosen from the data: the knots of a block, at most 12 among 40 candidates at quantiles of its modulator, are inserted one at a time by the Bayesian information criterion, inside a backfitting cycle over the blocks. It represents spline fits with data driven knots and is not the estimator of \citet{Wang-Jiang-Liu-2024}, who choose the knots by dynamic programming in a model with a single modulator; its errors are not evidence about that estimator.}
 
 The block lasso (KP) is the estimator of \citet{Klopp-Pensky-2015} on the
 wavelet design of the WAFC, with their chunk size $\lceil\log n\rceil$ and the
-levels penalized as one more group, as in their norm. It departs from their
+constant terms penalized as one more group, as in their norm. It departs from their
 estimator in the chunks, which stay inside a resolution level, each coarse
 level being a chunk of its own, and in the weights, which are the $|G|^{1/2}$
-of the solver; it differs from the WAFC in the penalized levels and in the
+of the solver; it differs from the WAFC in the penalized constant terms and in the
 cut of the chunks. Its $(J,\pen)$ is chosen by cross-validation, with no
 threshold.
 
@@ -205,7 +207,7 @@ any cell: GAM (REML) keeps about one null block per replicate in the cells with
 three active blocks and close to five of the 13 null blocks of the mixed cell
 (Section~S9 of the Supplementary Material). In the inhomogeneous and the mixed
 cells, where the components are spatially inhomogeneous, it is also the most
-accurate of the methods that do not know the structure: its error is 9\% and
+accurate of the methods that do not know the structure: its error is \textcolor{gray}{\sout{9\%}} \textcolor{colR2}{8\%} and
 4\% below that of GAM (REML), and smaller in 95\% and 82\% of the paired
 replicates, and within 3\% and 8\% of that of the oracle support, which is the
 price of not knowing the structure. In the smooth and the uneven cells, whose

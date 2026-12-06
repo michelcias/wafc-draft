@@ -245,7 +245,7 @@ $s_0^{2}$ and of the cone.
 \label{sec:oracle}
 
 Let $\betastar = (\bc,\thetastar)$ be the oracle of the approximation space, that is the vector
-whose components are the levels and the coefficients
+whose components are the constant terms and the coefficients
 $\coefs{\cv}{\md}{\lev}{\tsl}$ of Assumption~\ref{ass:besov} for $\lev < J$,
 so that $f_J$ is its fit, and let
 
@@ -257,7 +257,7 @@ so that $f_J$ is its fit, and let
   \qquad \Gbar = \{G : \thbar_{G} \ne 0\},
 \]
 for a comparator $\bar\bbeta = (\bar\bc,\thbar) \in \R^{p}\times\R^{d}$, any
-vector of levels and coefficients, $\Gbar$ being its active chunks, and
+vector of constant terms and coefficients, $\Gbar$ being its active chunks, and
 $\bar\Wcal = \Wcal(\Gbar) = \sum_{G\in\Gbar}w_{G}^{2}$.
 Let $\PA$ be the orthogonal projection onto the column space of $\Amat$, which
 exists whenever $\Amat$ has rank $p$, let $\MA = I_n - \PA$, and let
@@ -308,7 +308,7 @@ $\E(\normn{\PA\bveps}^{2}\mid\bX,\bU) \le \sigma^{2}p/n$.
 
 Four features separate Theorem~\ref{thm:oracle} from the standard treatment
 \citep[Chapter 6]{buhlmann2011statistics} and from that of the group
-lasso by \citet{Lounici-Pontil-vandeGeer-Tsybakov-2011}. The unpenalized levels are not
+lasso by \citet{Lounici-Pontil-vandeGeer-Tsybakov-2011}. \textcolor{colR2}{The cone is avoided by the design condition itself: a lower bound on $\lmin(\Gramhat)$ controls the quadratic form in every direction, and the price is that it cannot hold when $p + d > n$.} The unpenalized \textcolor{gray}{\sout{levels}} \textcolor{colR2}{constant terms} are not
 placed inside the support, which would require a compatibility condition on a
 cone; they are profiled out, and the Schur complement transfers the full
 smallest eigenvalue of $\Gramhat$ to the residualized block,
@@ -337,10 +337,10 @@ with $\Psitil_{G}$ replaced by $Q_{G}^{-1/2}\Psitil_{G}Q_{G}^{-1/2}$, $Q_{G}$
 being the centered Gram matrix of the chunk, which makes $\lamz{G}$ pivotal,
 and with $\bar\Wcal$ multiplied by $\max_{G}\lmaxx(Q_{G})$ (Remark~S5.2 in the
 Supplementary Material). The term $\sigma^{2}p/n$ in part (iii) is the price
-of leaving the $p$ levels out of the penalty; no choice of $\pen$ removes it,
+of leaving the $p$ constant terms out of the penalty; no choice of $\pen$ removes it,
 it is of smaller order than the estimation term whenever
 $p \lesssim |\Gbar|\log n$, and it is absent from
-\citet{Klopp-Pensky-2015}, where the levels are penalized along with
+\citet{Klopp-Pensky-2015}, where the constant terms are penalized along with
 everything else.
 
 \subsection{Rates}
@@ -506,6 +506,13 @@ order $\lamGone \asymp (\log n/n)^{1/2}$ of part (i): a coarse coefficient of
 fixed size costs its product with $\lamGone$ in the penalty or its square in
 the bias. Neither reading reaches the components, which need the design
 condition (Corollary~\ref{cor:components}).
+
+{\color{colR2}
+\begin{remark}[More columns than observations]
+\label{rem:wide}
+Theorem~\ref{thm:oracle}(i) and (iii) place no restriction on the number of columns: for every $n$ and $J$, with $\pen \ge \pen_{w}$ and on the event $\Tw$, $\normn{\widehat{f}-f}^{2} \le 18\pen\nGw{\thbar} + 24\normn{\bbar}^{2} + 3\normn{\PA\bveps}^{2}$ for every comparator, also when $p + d > n$ and $\Gramhat$ is singular. This is the situation of the mixed cell of Section~\ref{sec:simulation}, where already $J = 6$ gives $d = 1008$ penalized columns for $n = 1000$. Proposition~\ref{prop:slow} turns the bound into a rate with the deterministic penalty \eqref{eq:lambda}, which needs $\lmaxx(\Gramhat) \le \Lambda$; its condition $pq2^{J_n}\log(pq2^{J_n})/n \to 0$, which makes $d/n$ tend to zero, enters there and not through a lower bound on $\Gramhat$.
+\end{remark}
+}
 
 The second is the approximation lemma that produces Theorem~\ref{thm:main}.
 
@@ -676,7 +683,7 @@ Thresholding is also the estimator used for prediction
 (Section~\ref{sec:threshold}). Write $\thetahat^{(t)}$ for $\thetahat$ with the
 blocks outside $\widehat{\mathcal{S}}(t)$ set to zero, and
 $\widehat{g}^{(t)}_{\cv\md}$ and $\widehat{f}^{(t)} = \Amat\chat +
-\Bmat\thetahat^{(t)}$ for the resulting components and fit, so that the levels
+\Bmat\thetahat^{(t)}$ for the resulting components and fit, so that the constant terms
 and the blocks kept are those of the fit. Setting to zero an active block
 whose fitted norm is at most $t$ costs at most its norm, which is at most
 $t + \lVert\widehat{g}_{\cv\md} - \gcomp{\cv}{\md}\rVert_{L_2[0,1]}$, setting to

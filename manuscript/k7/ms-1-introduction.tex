@@ -42,7 +42,7 @@ carries that  program to the situation an applied problem usually presents,
 in which several variables modulate a coefficient at once. We let each
 coefficient be additive in the modulators, which keeps the estimator free of
 the curse of dimensionality in their number, we allow the covariates to depend
-on the modulators, and we  keep the block lasso but leave the levels of the
+on the modulators, and we  keep the block lasso but leave the constant terms of the
 coefficients unpenalized and group the wavelet coefficients in chunks of order
 $\log n$ within a resolution level, with weights whose ratio stays bounded, so
 that the standardized weights of group lasso software are covered.
@@ -50,15 +50,15 @@ Additivity produces cross terms between distinct modulators,
 so the population Gram matrix no longer factorizes as a Kronecker product and
 has to be bounded directly; dependence between the covariates and the
 modulators replaces a marginal second moment by a conditional one; and the
-unpenalized levels leave a term in the risk that full block penalization does not
+unpenalized constant terms leave a term in the risk that full block penalization does not
 incur. Our main result, Theorem~\ref{thm:main}, states that the estimator
 attains the rate of  
 Klopp and Pensky, with no logarithmic factor when the Besov integrability
 index is at least two, 
 % E5g (D57): "where it is minimax optimal", pela cota inferior do Theorem S6.1.
-where it is minimax optimal. It holds under weaker conditions than
-theirs: the number of covariates is fixed, a regime their high dimensional
-condition excludes, and the effective smoothness of the components need only
+where it is minimax optimal. It holds \textcolor{gray}{\sout{under weaker conditions than
+theirs}} \textcolor{colR2}{in a different regime from theirs}: the number of covariates is fixed, a regime their high dimensional
+condition excludes, \textcolor{colR2}{each component is constrained level by level instead of through a weighted $\ell_\nu$ ball over all the coefficients,} and the effective smoothness of the components need only
 exceed $s/(2s+1)$, which is below one half, where theirs must exceed one half.
 Components with effective smoothness one half, such as the inhomogeneous
 functions of Section~\ref{sec:simulation}, are covered here and not there. 
@@ -75,8 +75,7 @@ coefficients. Its contributions are of   three kinds. The first is the theory of
 the additive product design: a design condition for the Gram matrix of the
 products between a linear covariate and a wavelet of a modulator, which
 carries a cross term between distinct modulators and does not assume
-independence (Proposition~\ref{prop:gram}); an oracle inequality that needs no
-cone condition, because the unpenalized levels are profiled out, and
+independence (Proposition~\ref{prop:gram}); an oracle inequality \textcolor{gray}{\sout{that needs no cone condition, because the unpenalized levels are profiled out,}} \textcolor{colR2}{in which the smallest eigenvalue of that Gram matrix, passed to the penalized coordinates by profiling out the unpenalized constant terms, takes the place of a compatibility condition on a cone,} and
 that holds for any weights of bounded ratio, including those of the software
 that computes the estimator
 (Theorem~\ref{thm:oracle}); and rates 

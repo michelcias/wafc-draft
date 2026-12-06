@@ -34,15 +34,15 @@ component is expanded in a periodized wavelet basis. The resulting design is
 an approximation space of products between a linear covariate and a wavelet evaluated at a
 modulator, and the components are estimated by a single 
 block lasso problem in
-which the levels of the coefficients are left unpenalized and the
+which the constant terms of the coefficients are left unpenalized and the
 wavelet coefficients of each resolution level are grouped in chunks of order
 $\log n$. Three results are
 established. The population Gram matrix of the product design has its
 smallest eigenvalue bounded away from zero under a conditional second moment
 condition on the linear covariates and a bounded joint density for the
 modulators, with no independence between the two groups of covariates; the
-estimator satisfies a nonasymptotic oracle inequality that needs no cone
-condition, because the unpenalized levels are profiled out, and
+estimator satisfies a nonasymptotic oracle inequality \textcolor{gray}{\sout{that needs no cone
+condition, because the unpenalized levels are profiled out,}} \textcolor{colR2}{in which the smallest eigenvalue of the design, passed to the penalized coordinates by profiling out the unpenalized constant terms, takes the place of a compatibility condition on a cone,} and
 that holds for any weights of bounded ratio; and, at a
 resolution level chosen inside an explicit window, the prediction error and
 the componentwise error attain the rate of nonlinear wavelet approximation, with no logarithmic factor when the Besov
@@ -59,8 +59,8 @@ In a simulation study the thresholded estimator recovers
 the structure exactly in every replicate from $n = 1000$ and, where the
 components are spatially inhomogeneous, predicts better than penalized
 splines and within 8\% of an estimator that knows the structure; on hourly
-air pollution data it predicts within 3\% of penalized splines in London and
-8\% better in Beijing.
+air pollution data it predicts within 3\% of penalized splines in London\textcolor{gray}{\sout{ and
+8\% better in Beijing}}.
 An implementation in R and the code that reproduces every
 numerical result of the paper are made available with it.
 

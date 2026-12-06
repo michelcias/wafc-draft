@@ -24,6 +24,8 @@ $0 \equiv 1$. The bumps, blocks and heavisine functions are those of
 centering and the scaling constants are computed on $2^{16}$ midpoints of
 $[0,1]$.
 
+\textcolor{colR2}{The standard deviation of the error is $\sigma = s_n(f)/\mathrm{SNR}$, where $s_n(f)$ is the sample standard deviation of $f(\bX_i,\bU_i)$ over the $n$ observations of the replicate, as in the function that generates the data. It is a function of the whole sample of covariates and modulators, so that the errors, which are Gaussian given the design, have a conditional variance that depends on every observation and are not independent of the design; this is the departure from Assumption 1.}
+
 \subsection*{The larger model}
 
 With $(p,q) = (6,4)$ the levels are $(1, 2, -1.5, 0.5, 1, 2)$, and the

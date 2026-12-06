@@ -20,14 +20,14 @@ with each functional coefficient additive in the modulators,
   \qquad \int_{0}^{1}\gcomp{\cv}{\md}(v)\,dv = 0,
   \qquad \cv = 1,\dots,p .
 \end{equation}
-The constant $\lvl{\cv}$ is the level of the $\cv$th coefficient and
+The constant $\lvl{\cv}$ is the constant term of the $\cv$th coefficient and
 $\gcomp{\cv}{\md}$ is the component of that coefficient along the $\md$th
 modulator. The centering in \eqref{eq:additive} is with respect to Lebesgue
 measure, which is the convention of the wavelet literature and the one the
 basis of Section~\ref{sec:sieve} imposes at no cost; the parametrization
 centered at the law of $\bU$ is obtained from it by the shift
 $\lvl{\cv} \mapsto \lvl{\cv} + \sum_{\md}\E\{\gcomp{\cv}{\md}(U_{\md})\}$,
-which moves mass between the levels and the components but changes neither
+which moves mass between the constant terms and the components but changes neither
 $\fcoef{\cv}$ nor the estimator.
 
 The model contains several familiar ones. With $X_1 \equiv 1$ the first
@@ -49,8 +49,8 @@ corresponding components is.
 Suppose that $\E\norm{\bX}_2^2 < \infty$, that $\E(\bX\bX\T \mid \bU)$ is
 nonsingular almost surely, and that $\bU$ has a Lebesgue density on $[0,1]^q$
 that is positive almost everywhere. Then, among the parametrizations that
-satisfy \eqref{eq:additive}, the levels $\lvl{1},\dots,\lvl{p}$ and the
-components $\gcomp{\cv}{\md} \in L_2[0,1]$ are determined by $f$: the levels
+satisfy \eqref{eq:additive}, the constant terms $\lvl{1},\dots,\lvl{p}$ and the
+components $\gcomp{\cv}{\md} \in L_2[0,1]$ are determined by $f$: the constant terms
 uniquely, and each component up to a Lebesgue null set.
 \end{proposition}
 
@@ -78,7 +78,7 @@ $\{\mathbf{1}\}\cup\{\wav{\lev}{\tsl}\}$ is an orthonormal basis of
 $L_2[0,1]$ under Lebesgue measure and every wavelet in it integrates to zero
 \citep[Section 9.3]{Daubechies-1992}. We take the coarsest level to be
 $\jzero = 0$, so that the only scaling function is the constant
-$\phi_{00}\equiv 1$, and we discard it: it is already carried by the level
+$\phi_{00}\equiv 1$, and we discard it: it is already carried by the constant term
 $\lvl{\cv}$. The approximation space (the sieve) of resolution $J$ is then
 \[
   \WJ \;=\; \mathrm{span}\{\wav{\lev}{\tsl} : 0 \le \lev < J,\;
@@ -163,7 +163,7 @@ of the weights satisfies $\varrho^{2} \le (2b-1)/(b-1) \le 3$
 Section~\ref{sec:theory} holds for any weights whose ratio stays bounded, and
 the bound on $\varrho$ is what makes it cover the weights $|G|^{1/2}$ that
 group lasso software uses by default.
-The penalty does not reach the levels $\bc$: they are $p$ parameters of a
+The penalty does not reach the constant terms $\bc$: they are $p$ parameters of a
 parametric part, and shrinking them would bias every fitted coefficient by a
 constant. The fitted components and coefficients are recovered from
 $\thetahat$ by
@@ -179,7 +179,7 @@ Problem \eqref{eq:estimator} is a  group lasso \citep{Yuan-Lin-2006} with some c
 it is convex, and it is strictly convex, hence uniquely solved, whenever the
 Gram matrix of $\bZ$ is nonsingular.  It differs from the block lasso of
 \citet{Klopp-Pensky-2015} in three respects: their chunks run across resolution
-levels, their weights are equal, and their levels are penalized with everything
+levels, their weights are equal, and their constant terms are penalized with everything
 else. Two other penalties are available and are discussed in
 Section~\ref{sec:computation}: the lasso \citep{tibshirani1996regression}, with
 $\norm{\btheta}_{1}$ in place of $\nGw{\btheta}$, whose theory is given in
