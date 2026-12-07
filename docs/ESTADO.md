@@ -94,9 +94,9 @@ aberta e ainda sem cartão.
 | ~~RV1~~, revisão independente do caminho (parecer, plano, fase 2) | **fechada** em 2026-12-07: SS de 20% a 30% no caminho atual; R1 a R9 em `docs/revisao-RV1.md`; D137 a D145 pela RV1, mandato do autor | opus/max | |
 | ~~E11.3b~~, o código do desenho aprovado (`fit-gram.R`, D133) | **fechada** em 2026-12-07: igual ao `grpreg` a 2e-11 e 11,8 vezes mais rápido; suíte 0 falhas; as 20 partições do D89 rodando (`wafc/cache/e113b/d89/done`); D146 | sonnet/high | |
 | ~~E11.4a, E11.4b~~, bandas | **saem** (D140): a lacuna na Discussão | | |
-| S1, o limiar do G1 (`gam.reml.thr`) na aplicação periódica (D143) | | sonnet/medium | |
-| S2, o `gam.ad` em 3 réplicas na `mixed` e em `n = 2000`, com teto por ajuste (D143) | | sonnet/medium | |
-| E11.3c, o resto do D89 (núcleo `n = 2000`, braço de ~60 mil), D146, D136, D134 | | sonnet/high | E11.3b |
+| S1, o limiar do G1 (`gam.reml.thr`) na aplicação periódica (D143) | **aberta** em 2026-12-07 na Reserva 13 | sonnet/medium | |
+| S2, o `gam.ad` em 3 réplicas na `mixed` e em `n = 2000`, com teto por ajuste (D143) | **aberta** em 2026-12-07 na Reserva 14 | sonnet/medium | |
+| E11.3c, o resto do D89 (núcleo `n = 2000`, braço de ~60 mil), D146, D136, D134 | **aberta** em 2026-12-07 na Reserva 15 | sonnet/high | E11.3b |
 | E11.1e, sonda das colunas livres ortogonalizadas (pergunta 127) | | opus/high | E11.1c |
 | E11.2c, modelo maior pré-especificado na aplicação (D144) | | opus/high | S1, se a estrutura se mantiver |
 | E11.6, 100 réplicas no escopo da D141, medido antes em 3 | | script | S2, E11.3c |
@@ -129,7 +129,7 @@ As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (20
 
 ## 5. Próximo passo
 
-1. **Em curso:** a conferência do D89 nas 20 partições (fundo; marcador `wafc/cache/e113b/d89/done`); S1, S2 e E11.3c nas Reservas. Depois: E11.1e, E11.6 (escopo D141), E12.1.
+1. **Em curso:** a conferência do D89 nas 20 partições (fundo; marcador `wafc/cache/e113b/d89/done`); S1 (Reserva 13), S2 (Reserva 14), E11.3c (Reserva 15). Depois: E11.1e, E11.6 (escopo D141), E12.1.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
