@@ -109,7 +109,8 @@ aberta e ainda sem cartão.
 | ~~E12.2f~~, o supp S1 a S8, rascunho | **fechada** em 2026-12-07: 81 páginas, 0 erros, 0 indefinidos; D159 aplicada (corpo 39,42 de 40); D162 | sonnet/high | |
 | ~~E12.2d~~, o §6 (Aplicação) e o fecho, rascunho | **fechada** em 2026-12-07: 18 de 18 números conferidos; total 39,63 de 40; o tempo espera a máquina ociosa (D152); D163 | opus/high | |
 | E12.2e, g, h, i: §5; supp S9-S10; resumo e §1; §7 (`docs/esqueleto-k8.md` §7) | | ver o esqueleto | E12.1; d: E11.3c; e: E11.6; f: E12.2b; g: d, e; h: a-e; i: todas |
-| E12.3, números em macros e conferência texto × tabela | | sonnet/medium | E11.6 |
+| E12.3a, números em macros nos rascunhos feitos (§2 a §4, §6, fecho, supp S1 a S8) | **aberta** em 2026-12-07 na Reserva 14 | sonnet/medium | |
+| E12.3b, o resto (§5, S9, S10, resumo, §1, §7) e a conferência inteira | | sonnet/medium | E11.6, E12.2e, g, h, i |
 | E12.4, compilação, páginas, passada de coerência | | haiku/low; opus/medium | E12.2, E12.3 |
 | E12.5, leitura das provas | | autor e coautor | E12.2 |
 | E7, submissão (com a declaração da L16 e a D119) | | autor | E12 |
@@ -133,7 +134,7 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 
 ## 5. Próximo passo
 
-1. **Em curso:** E11.6 (Reserva 13, rodada até ~18h-19h). Depois: E12.2e (com a E11.6) e E12.3, g, h, i; o tempo da aplicação com a máquina ociosa depois da E11.6.
+1. **Em curso:** E11.6 (Reserva 13, rodada até ~18h-19h), E12.3a (Reserva 14). Depois: E12.2e (com a E11.6), g, h, i, E12.3b; o tempo da aplicação com a máquina ociosa depois da E11.6.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
