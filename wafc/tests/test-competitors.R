@@ -1562,6 +1562,29 @@ test_that("bs = 'ad' fits the adaptive smooths, with the terms of the other base
   expect_true(s[["extra"]][["k"]][1L] %in% kt[["k"]][ok])
 })
 
+test_that("wafc_competitor() reaches `m` with method named, and guards partial names", {
+  skip_if_not(has("mgcv"))
+  skip_if(inherits(try(mgcv::gam(y ~ s(x, k = 12, bs = "ad"),
+                                 data = data.frame(x = seq(0, 1, length.out = 80),
+                                                   y = sin(seq(0, 6, length.out = 80))),
+                                 select = TRUE), silent = TRUE), "try-error"),
+          "this mgcv cannot fit bs = \"ad\" with select = TRUE")
+  f <- wafc_competitor(method = "gam", xk, uk, yk, k = 12L, bs = "ad", m = 5)
+  expect_s3_class(f, "wafc_competitor")
+  expect_true(all(grepl("^s\\(", vapply(f[["fit"]][["smooth"]],
+                                        function(s) s[["label"]], ""))))
+  expect_true(all(vapply(f[["fit"]][["smooth"]],
+                         function(s) inherits(s, "pspline.smooth") ||
+                           inherits(s, "ad.smooth"), NA)))
+})
+
+test_that("wafc_competitor() stops on an argument that partially matches a formal", {
+  expect_error(wafc_competitor("gam", xk, uk, yk, m = 5),
+               "partially matches a formal")
+  expect_error(wafc_competitor("gam", xk, uk, yk, a = NULL),
+               "partially matches a formal")
+})
+
 test_that("bs and m are checked", {
   expect_error(wafc_fit_gam(xk, uk, yk, bs = 1), "basis code")
   expect_error(wafc_fit_gam(xk, uk, yk, bs = c("ad", "tp")), "basis code")

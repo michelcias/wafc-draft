@@ -175,7 +175,7 @@ fit_competitor <- function(ctx, tuning, options, fit, engine, own = list()) {
   out <- list(rows = list(), side = list(), ghat = list())
   restore_stream(ctx)
   f <- try(do.call(wafc_competitor,
-                   c(list(engine, ctx[["train"]][["x"]],
+                   c(list(method = engine, ctx[["train"]][["x"]],
                           ctx[["train"]][["u"]], ctx[["train"]][["y"]],
                           active = ctx[["active"]],
                           foldid = ctx[["foldid"]],
@@ -655,12 +655,14 @@ study_methods <- c(study_methods,
 ## wafc_competitor(), which takes the engine positionally: with `m` in the
 ## list, the engine would be matched to `x`. fit_competitor() is therefore run
 ## with a wafc_competitor() that names `method` before the call.
+## Since E9.4m (D122) fit_competitor() names `method`, so this wrapper is
+## redundant; it stays because E9.4b ran with it.
 gate4_competitor <- function(...) {
   a <- list(...)
   nm <- names(a)
   if (is.null(nm)) nm <- rep("", length(a))
   i <- which(!nzchar(nm))[1L]
-  names(a)[i] <- "method"
+  if (!("method" %in% nm)) names(a)[i] <- "method"
   do.call(wafc_competitor, a)
 }
 gate4_fit_competitor <- fit_competitor

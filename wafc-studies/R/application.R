@@ -262,7 +262,7 @@ application_fit_competitor <- function(ctx, tuning, options, label, engine,
                                        own = list()) {
   restore_stream(ctx)
   f <- try(do.call(wafc_competitor,
-                   c(list(engine, ctx[["train"]][["x"]],
+                   c(list(method = engine, ctx[["train"]][["x"]],
                           ctx[["train"]][["u"]], ctx[["train"]][["y"]],
                           active = NULL, foldid = ctx[["foldid"]],
                           wavelet.table = ctx[["table"]]),

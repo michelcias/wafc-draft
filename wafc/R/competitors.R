@@ -107,6 +107,24 @@
 wafc_competitor <- function(method = c("gam", "bsgl", "klopp", "aspline",
                                        "vcbart", "linear", "oracle"),
                             x, u, y, active = NULL, ...) {
+  ## An argument of the fitter whose name begins like a formal that comes
+  ## before '...' (for example 'm' of the adaptive smooth, which begins like
+  ## 'method') would be matched to that formal by R, and the positional
+  ## arguments would then land on the wrong formals without a warning.
+  nm <- names(sys.call())[-1L]
+  nm <- nm[!is.na(nm) & nzchar(nm)]
+  formals_before <- c("method", "x", "u", "y", "active")
+  ## A formal named in full is matched exactly, so a shorter name cannot
+  ## take it and goes to '...'.
+  open <- setdiff(formals_before, nm)
+  partial <- nm[!(nm %in% formals_before) &
+                  vapply(nm, function(a) any(startsWith(open, a)), NA)]
+  if (length(partial) > 0L) {
+    stop(sprintf(paste("the argument '%s' partially matches a formal of",
+                       "wafc_competitor(); name the whole formal (for",
+                       "example 'method = ') so that '%s' reaches the fitter."),
+                 partial[1L], partial[1L]), call. = FALSE)
+  }
   method <- match.arg(method)
   x <- wafc_as_matrix(x, "x")
   u <- wafc_as_matrix(u, "u")
