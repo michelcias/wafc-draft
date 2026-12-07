@@ -1,0 +1,17 @@
+% Gerado por manuscript/k8/tables/make-supp-app.R. Nao editar a mao.
+% Fonte: results/application/tables/structure-beijing.heat.csv
+\begin{table}[tp]
+\caption{Dongsi: for the WAFC, the partitions, of 20, in which each block is kept and, in parentheses, the range of the component in the fit to the whole sample, zero when that fit sets the block to zero; for the splines, which keep every block, the range. In the logarithm of PM2.5, per unit of the covariate for the coefficients of wind speed (\texttt{wind}, m/s), temperature (\texttt{temp}, $^{\circ}$C) and pressure (\texttt{pres}, hPa).}
+\label{tab:supp-app-beijing-struct}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}\hline
+Block & WAFC, $t_{\rm 1se}$ & WAFC, $t_{\min}$ & GAM (REML) & GAM (GCV) & GAM (CV) \\ \hline
+\texttt{one:doy} & 20 (6.33) & 20 (6.33) & 8.36 & 8.89 & 7.94 \\
+\texttt{one:rh} & 20 (2.26) & 20 (2.26) & 2.15 & 2.10 & 2.43 \\
+\texttt{wind:doy} & 20 (0.417) & 20 (0.417) & 0.685 & 0.744 & 0.397 \\
+\texttt{wind:rh} & 20 (0.294) & 20 (0.294) & 0.211 & 0.212 & 0.284 \\
+\texttt{temp:doy} & 20 (0.101) & 20 (0.101) & 0.178 & 0.198 & 0.127 \\
+\texttt{temp:rh} & 20 (0.0735) & 20 (0.0735) & 0.0654 & 0.0663 & 0.0616 \\
+\texttt{pres:doy} & 19 (0.109) & 20 (0.109) & 0.186 & 0.221 & 0.0706 \\
+\texttt{pres:rh} & 18 (0.0501) & 20 (0.0501) & 0.0350 & 0.0358 & 0.0276 \\
+\hline\end{tabular}\end{table}

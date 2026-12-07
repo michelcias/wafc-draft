@@ -74,9 +74,16 @@ base_settings:
   marylebone.ukair:
     method_options:
       wafc: {engine: grpreg}
+  # beijing.heat adds the spline whose k is chosen over the blocked folds of
+  # the WAFC (`gam.cv`): with the correlated residuals of an hourly series,
+  # REML and GCV take the largest k of the grid.
   beijing.heat:
+    methods: [wafc, gam.reml, gam.gcv, gam.cv, linear]
     method_options:
       wafc: {engine: grpreg}
+      gam.cv: {k.select: cv, engine: bam}
+    report:
+      splines: [gam.reml, gam.gcv, gam.cv]
   marylebone.periodic:
     methods: [wafc, gam.reml, gam.gcv, gam.cv, gam.ar1]
     tuning:

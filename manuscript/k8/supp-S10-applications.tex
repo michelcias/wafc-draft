@@ -1,0 +1,122 @@
+% RASCUNHO E12.2g1 (2026-12-07): o S10 do supp da k = 8, de
+% manuscript/k7/supp-S10-applications-further-results.tex, pelo esqueleto (docs/esqueleto-k8.md
+% §1, §3; D85, D146, D156, D163, D164). Sem marcacao de cor (D158). O Marylebone com a data sai.
+% Tabelas e macros geradas: manuscript/k8/tables/make-supp-app.R (--check confere as afirmacoes
+% abaixo). O tempo por ajuste nao entra (D152).
+\input{k8/tables/supp-app-numbers}
+\section{The application: further results}
+\label{sec:supp-app}
+
+\subsection*{The record of the design and the tuning of the nine-block fits}
+
+% D163(c); docs/desenho-E11.2c.md e o diario da E11.2c.
+The model, the methods and the rule for reading the structure in Section 6 of
+the paper were written in a document stamped \sappFreezeDate{} at
+\sappFreezeTime{} (UTC$-3$), before any fit to the response. Its wording was
+corrected at \sappWordingTime{}, and the first fit started at
+\sappFirstFitTime{}. The threshold on the block norms of the cross-validated
+spline was added after the fits.
+
+Table~\ref{tab:supp-app-nine-tuning} gives the choices of the nine-block fits.
+The WAFC stays at the lowest levels of its grid, $J \in \{2,3,4\}$. The
+splines tuned by REML and by GCV take the largest dimension allowed for each
+modulator, in the fit to the whole sample and in every partition, whereas the
+spline whose $k$ is chosen by cross-validation over blocks of weeks takes the
+smallest ones.
+
+\input{k8/tables/tab-supp-app-nine-tuning}
+
+\subsection*{The four-block model}
+
+The four-block model of Section 6 of the paper has the same data, response and
+splits, with the background and the slope on NOx modulated by the wind
+direction and the hour of the day only. The splines are cyclic, with $k$
+chosen by REML, by GCV or by cross-validation, and one fit by REML has AR(1)
+errors; the WAFC takes $J \in \{2,3,4\}$.
+Table~\ref{tab:supp-app-four-pred} gives the error on the held-out weeks,
+Table~\ref{tab:supp-app-four-struct} the structure and
+Table~\ref{tab:supp-app-four-tuning} the choices.
+
+With the threshold $t_{\min}$ the WAFC predicts as well as the splines tuned
+by REML, GCV and cross-validation: its paired difference to the best of them
+is smaller than its standard error. With $t_{\rm 1se}$ it is behind them, as
+is the spline with AR(1) errors. The rule $t_{\rm 1se}$ sets the modulation of
+the slope by the wind direction to zero in the fit to the whole sample and in
+every partition, and keeps that along the hour in only part of the
+partitions; $t_{\min}$ keeps both on the whole sample. The splines, which
+have no threshold, keep every block.
+
+\input{k8/tables/tab-supp-app-four-pred}
+\input{k8/tables/tab-supp-app-four-struct}
+\input{k8/tables/tab-supp-app-four-tuning}
+
+\subsection*{A second application: Beijing}
+
+% k7/supp-S10: os dados.
+The data are the hourly observations at the site Dongsi of the Beijing
+Multi-Site Air Quality data of the UCI Machine Learning Repository
+\citep{Chen-UCI-2017}, from \sappBeijingStart{} to \sappBeijingEnd{}, under
+the attribution given in the Acknowledgements of the paper. Dongsi is one of
+the 12 nationally controlled sites of the data set, which are among the 36
+sites whose \sappPM{} series \citet{Zhang-Guo-Dong-He-Xu-Chen-2017} analyze;
+the meteorological variables of a site are those of the nearest station of
+the China Meteorological Administration, which for Dongsi changes during the
+period
+\citep[Table~S1 of their Supplementary Material]{Zhang-Guo-Dong-He-Xu-Chen-2017}.
+We use the \sappBeijingHours{} hours
+with \sappPM{}, temperature, pressure, dew point and wind speed observed, a
+positive \sappPM{} and a relative humidity that is positive and does not exceed
+saturation. The response is the logarithm of \sappPM{}, the linear covariates
+are the constant, the wind speed (m/s), the temperature ($^{\circ}$C) and the
+pressure minus $10^{3}$~hPa, and the modulators are the day of the year, with
+the hour as a fraction of the day, and the relative humidity, computed from
+the temperature and the dew point by the Magnus formula. Every coefficient is
+modulated by both, so that $p = 4$, $q = 2$ and the model has eight blocks.
+
+The partitions and the folds are blocks of weeks, as in Section 6 of the
+paper. The WAFC takes $J \in \{2,\dots,8\}$, with the day of the year periodic,
+as the periodized basis is. The splines are the thin plate regression splines
+of \texttt{mgcv}, not constrained to be periodic, with $k \le 80$ per modulator
+chosen by REML, by GCV or by cross-validation over the same folds as the WAFC;
+the last row of the comparison is the model with constant coefficients. The
+adaptive spline of the simulation study of Section 5 of the paper was not run
+on these data: the application keeps the splines with which it was studied, and
+the comparison therefore does not cover a locally adaptive smoother.
+
+% D85, D156: a unica aplicacao em que o WAFC perde.
+Table~\ref{tab:supp-app-beijing-pred} gives the prediction, and it is the case
+in which the WAFC loses: its error is \sappBeijingBehindLow\% to
+\sappBeijingBehindHigh\% larger than that of the cross-validated spline, the
+best of the splines on average, and it is below it in only one partition. It is
+ahead of the
+splines tuned by REML and by GCV, which take the largest dimension at both
+modulators in every partition (Table~\ref{tab:supp-app-beijing-tuning}),
+while the cross-validated spline takes small dimensions and has an error about
+\sappBeijingCvGain\% smaller than the REML one. The ranking among the splines is
+thus decided by the criterion that chooses the dimension, and a comparison
+with the REML and GCV fits alone would have favored the WAFC.
+
+\input{k8/tables/tab-supp-app-beijing-pred}
+
+Every block is kept in the fit to the whole sample, under both rules
+(Table~\ref{tab:supp-app-beijing-struct}); under $t_{\rm 1se}$, only the blocks
+of the pressure are dropped, in a few partitions.
+
+\input{k8/tables/tab-supp-app-beijing-struct}
+\input{k8/tables/tab-supp-app-beijing-tuning}
+
+The winter heating season of Beijing and the North China Plain usually runs
+from 15 November to 15 March, and the weather-adjusted \sappPM{} level rises
+significantly at its start and falls at its end in every season examined by
+\citet[Section~7]{Liang-Zou-Guo-Li-Zhang-Zhang-Huang-Chen-2015}; the effective
+dates move with the temperature, so the nominal dates are an approximation.
+Table~\ref{tab:supp-app-beijing-season} gives, for the coefficients of wind
+speed, temperature and pressure, the mean of the component along the day of
+the year inside the nominal season minus its mean outside it. The contrasts
+are negative in every fit of the WAFC and of the splines shown, except that of
+the pressure, which is zero where the WAFC drops the block: inside the season
+a unit of wind speed goes with a larger decrease of \sappPM{}, and a degree of
+temperature with a smaller increase, than outside it.
+
+\input{k8/tables/tab-supp-app-beijing-season}
+\clearpage

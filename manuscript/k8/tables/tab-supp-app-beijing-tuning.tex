@@ -1,0 +1,26 @@
+% Gerado por manuscript/k8/tables/make-supp-app.R. Nao editar a mao.
+% Fonte: results/application/tables/choices-beijing.heat.csv
+\begin{table}[tp]
+\caption{Dongsi, tuning choices on the whole sample and over the 20 partitions (median and range, or, for $k$, the partitions with each value): $J$ and $\pen$ of the WAFC, which the two thresholds share; the threshold in percent of the largest block norm and the nonzero coefficients after it; the basis dimension $k$ of each spline, one per modulator; the smooths flagged by \texttt{k.check} of \texttt{mgcv}, when it applies.}
+\label{tab:supp-app-beijing-tuning}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}\hline
+ & Whole sample & Partitions \\ \hline
+$J$ & 4 & 4 (3 to 4) \\
+$\pen \times 10^{3}$ & 0.425 & 0.883 (0.556 to 1.60) \\
+\multicolumn{3}{l}{WAFC, $t_{\rm 1se}$} \\
+\quad Threshold (\%) & 0.95 & 0.98 (0.55 to 1.1) \\
+\quad Nonzero coefficients & 120 & 120 (56 to 120) \\
+\multicolumn{3}{l}{WAFC, $t_{\min}$} \\
+\quad Threshold (\%) & 0.46 & 0.46 (0.28 to 1.0) \\
+\quad Nonzero coefficients & 120 & 120 (56 to 120) \\
+\multicolumn{3}{l}{GAM (REML)} \\
+\quad $k$ & (80, 80) & (80, 80) in 20 \\
+\quad Smooths flagged & 4 & 4 (4 to 8) \\
+\multicolumn{3}{l}{GAM (GCV)} \\
+\quad $k$ & (80, 80) & (80, 80) in 20 \\
+\quad Smooths flagged & 4 & 4 (4 to 8) \\
+\multicolumn{3}{l}{GAM (CV)} \\
+\quad $k$ & (5, 5) & (5, 5) in 13, (10, 10) in 7 \\
+\quad Smooths flagged & 4 & 4 (4 to 8) \\
+\hline\end{tabular}\end{table}

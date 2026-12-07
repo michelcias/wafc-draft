@@ -1,0 +1,29 @@
+% Gerado por manuscript/k8/tables/make-supp-app.R. Nao editar a mao.
+% Fonte: wafc/cache/e112c/*-splitNN.rds
+\begin{table}[tp]
+\caption{Marylebone Road, nine blocks, tuning choices on the whole sample and over the 20 partitions (median and range, or, for $k$, the partitions with each value): $J$ and $\pen$ of the WAFC, which the two thresholds share; the threshold in percent of the largest block norm and the nonzero coefficients after it; the basis dimension $k$ of each spline, one per modulator; the smooths flagged by \texttt{k.check} of \texttt{mgcv}, when it applies.}
+\label{tab:supp-app-nine-tuning}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}\hline
+ & Whole sample & Partitions \\ \hline
+$J$ & 2 & 2 (2 to 3) \\
+$\pen \times 10^{3}$ & 16.1 & 17.0 (11.4 to 28.1) \\
+\multicolumn{3}{l}{WAFC, $t_{\rm 1se}$} \\
+\quad Threshold (\%) & 9.7 & 9.6 (8.8 to 11) \\
+\quad Nonzero coefficients & 15 & 18 (12 to 42) \\
+\multicolumn{3}{l}{WAFC, $t_{\min}$} \\
+\quad Threshold (\%) & 1.3 & 1.9 (0.31 to 8.7) \\
+\quad Nonzero coefficients & 24 & 27 (18 to 63) \\
+\multicolumn{3}{l}{GAM (REML)} \\
+\quad $k$ & (80, 23, 80) & (80, 23, 80) in 20 \\
+\quad Smooths flagged & 0 & 3 (2 to 6) \\
+\multicolumn{3}{l}{GAM (GCV)} \\
+\quad $k$ & (80, 23, 80) & (80, 23, 80) in 20 \\
+\quad Smooths flagged & 0 & 3 (0 to 5) \\
+\multicolumn{3}{l}{GAM (CV)} \\
+\quad $k$ & (5, 5, 5) & (5, 5, 5) in 14, (10, 10, 10) in 6 \\
+\quad Smooths flagged & 3 & 3 (3 to 6) \\
+\multicolumn{3}{l}{GAM (AR1)} \\
+\quad $k$ & (80, 23, 80) & (80, 23, 80) in 20 \\
+\quad $\rho$ of the AR(1) errors & 0.78 & 0.76 (0.75 to 0.78) \\
+\hline\end{tabular}\end{table}

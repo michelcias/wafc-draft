@@ -109,18 +109,16 @@ add("numAppNineGainMin", nine4("wafc.cv", "four.wafc.cv"),
 add("numAppNineRemlLoss", nine4("gam.reml", "four.gam.reml"),
     paste0(dir, "/e112c-splits.csv, gam.reml / four.gam.reml"))
 
-## ---- §6: Beijing contra o gam.cv (E6.1b) ----------------------------------------------
-## O cache da E6.1b (wafc/cache/e61b) nao esta nesta maquina: a fonte e a tabela
-## registrada em docs/aplicacao-candidatas.md (linhas da base beijing.heat).
-f <- "docs/aplicacao-candidatas.md"
-md <- readLines(src(f), encoding = "UTF-8")
-i <- one(grep("^\\| beijing\\.heat \\| WAFC `\\+cv1se`", md))
-ratio <- function(line) {
-  as.numeric(sub(",", ".", trimws(strsplit(line, "|", fixed = TRUE)[[1L]][5L])))
-}
-r <- c(ratio(md[i]), ratio(md[i + 1L]))
-add("numBeijingBehindLow", fx(100 * (min(r) - 1), 1L), paste(f, "razao ao gam.cv, menor"))
-add("numBeijingBehindHigh", fx(100 * (max(r) - 1), 1L), paste(f, "razao ao gam.cv, maior"))
+## ---- §6: Beijing contra o gam.cv (o compendio, E12.2g1) -------------------------------
+f <- "wafc-studies/results/application/tables/prediction-beijing.heat.csv"
+pb <- rd(f)
+## o gam.cv e o spline de menor RMSE medio (a razao do CSV e ao melhor spline da particao)
+stopifnot(all(pb[["versus"]] == "gam.cv"))
+r <- vapply(c("wafc.cv1se", "wafc.cv"), function(m) {
+  one(pb[pb[["label"]] == m, "ratio_best_spline"])
+}, 0)
+add("numBeijingBehindLow", fx(100 * (min(r) - 1), 1L), paste(f, "razao ao melhor spline, menor"))
+add("numBeijingBehindHigh", fx(100 * (max(r) - 1), 1L), paste(f, "razao ao melhor spline, maior"))
 
 ## ---- escrita --------------------------------------------------------------------------
 numbers_tex <- c(

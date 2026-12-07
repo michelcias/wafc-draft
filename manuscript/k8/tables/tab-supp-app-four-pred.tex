@@ -1,0 +1,15 @@
+% Gerado por manuscript/k8/tables/make-supp-app.R. Nao editar a mao.
+% Fonte: results/application/tables/prediction-marylebone.periodic.csv
+\begin{table}[tp]
+\caption{Marylebone Road, four blocks (ppb), the held-out weeks over 20 partitions: root mean squared error (RMSE), mean and standard error corrected as in \citet{Nadeau-Bengio-2003}; mean ratio to the best spline of each partition; paired difference to GAM (REML), the spline with the smallest mean RMSE, with the corrected standard error; partitions in which the method is below it; and $R^2$ on the held-out weeks.}
+\label{tab:supp-app-four-pred}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}\hline
+Method & RMSE & Ratio & Difference & Wins & $R^2$ \\ \hline
+WAFC, $t_{\rm 1se}$ & 13.89 (0.21) & 1.019 & 0.25 (0.20) & 5 & 0.52 \\
+WAFC, $t_{\min}$ & 13.65 (0.15) & 1.000 & 0.00 (0.02) & 13 & 0.54 \\
+GAM (REML) & 13.64 (0.14) & 1.000 & -- & -- & 0.54 \\
+GAM (GCV) & 13.65 (0.14) & 1.001 & 0.01 (0.00) & 1 & 0.54 \\
+GAM (CV) & 13.64 (0.14) & 1.000 & 0.00 (0.01) & 11 & 0.54 \\
+GAM (AR1) & 13.90 (0.17) & 1.019 & 0.25 (0.09) & 1 & 0.52 \\
+\hline\end{tabular}\end{table}

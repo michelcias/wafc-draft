@@ -1,0 +1,38 @@
+# session of a run of design 'application', 2026-12-07 14:47:45 -03
+# study file: /home/michelcias/Documents/repo/wafc-draft/wafc-studies/config/study.yaml
+# design file: /home/michelcias/Documents/repo/wafc-draft/wafc-studies/config/application.yaml
+# WAFC code: /home/michelcias/Documents/repo/wafc-draft/wafc/R at commit 065f1b9f3bd5e8468fbe2feebdb59d1c3c669c4c (tree 3bee4af5e8833eec3859125ee9e90d6b9bd1c21d)
+# WaveBased: 2.10-1 @ 26c42aba08a72db7887793f43c42ebeaec465763
+# master seed: 20261006
+
+R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/Sao_Paulo
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices datasets  utils     methods   base     
+
+other attached packages:
+[1] grpreg_3.6.0     glmnet_5.1       Matrix_1.7-6     WaveBased_2.10-1
+
+loaded via a namespace (and not attached):
+ [1] codetools_0.2-20 shape_1.4.6.1    mgcv_1.9-4       lattice_0.23-1  
+ [5] splines_4.6.2    iterators_1.0.14 bspm_0.5.7       foreach_1.5.2   
+ [9] grid_4.6.2       renv_1.3.0       compiler_4.6.2   tools_4.6.2     
+[13] nlme_3.1-170     VCBART_1.2.5     Rcpp_1.1.2       yaml_2.3.12     
+[17] survival_3.8-12  MASS_7.3-66     

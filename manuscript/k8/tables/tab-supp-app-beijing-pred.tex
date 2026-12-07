@@ -1,0 +1,15 @@
+% Gerado por manuscript/k8/tables/make-supp-app.R. Nao editar a mao.
+% Fonte: results/application/tables/prediction-beijing.heat.csv
+\begin{table}[tp]
+\caption{Dongsi, logarithm of PM2.5, the held-out weeks over 20 partitions: root mean squared error (RMSE), mean and standard error corrected as in \citet{Nadeau-Bengio-2003}; mean ratio to the best spline of each partition; paired difference to GAM (CV), the spline with the smallest mean RMSE, with the corrected standard error; partitions in which the method is below it; and $R^2$ on the held-out weeks.}
+\label{tab:supp-app-beijing-pred}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}\hline
+Method & RMSE & Ratio & Difference & Wins & $R^2$ \\ \hline
+WAFC, $t_{\rm 1se}$ & 0.800 (0.017) & 1.026 & 0.020 (0.008) & 1 & 0.53 \\
+WAFC, $t_{\min}$ & 0.797 (0.016) & 1.022 & 0.017 (0.008) & 1 & 0.54 \\
+GAM (REML) & 0.871 (0.027) & 1.116 & 0.091 (0.022) & 0 & 0.45 \\
+GAM (GCV) & 0.892 (0.029) & 1.143 & 0.112 (0.023) & 0 & 0.42 \\
+GAM (CV) & 0.780 (0.014) & 1.000 & -- & -- & 0.56 \\
+Constant coefficients & 1.059 (0.016) & 1.358 & 0.279 (0.014) & 0 & 0.18 \\
+\hline\end{tabular}\end{table}
