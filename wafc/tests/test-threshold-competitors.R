@@ -131,6 +131,29 @@ if (has("mgcv")) {
     }
     expect_equal(length(prep_gam[["fits"]]), max(folds))
   })
+
+  test_that("the folds of a cyclic GAM take the knots of the whole fit", {
+    kn <- stats::setNames(rep(list(c(0, 1)), q), gam0[["unames"]])
+    cc0 <- wafc_competitor("gam", x0, u0, y0, k = 8L, engine = "bam",
+                           bs = "cc", knots = kn)
+    prep <- wafc_gthr_prepare(cc0, x0, u0, y0, folds)
+    for (v in seq_len(max(folds))) {
+      rows <- which(folds != v)
+      d <- wafc_frame(x0, u0, cc0[["xnames"]], cc0[["unames"]])
+      d[["y"]] <- y0
+      ref <- mgcv::bam(stats::formula(cc0[["fit"]]), data = d[rows, ],
+                       method = "fREML", discrete = TRUE,
+                       select = prep[["base"]][["select"]],
+                       sp = cc0[["fit"]][["sp"]], knots = kn)
+      fi <- prep[["fits"]][[v]][["fit"]]
+      for (i in seq_along(fi[["smooth"]])) {
+        xp <- fi[["smooth"]][[i]][["xp"]]
+        expect_identical(range(xp), c(0, 1))
+        expect_equal(xp, ref[["smooth"]][[i]][["xp"]])
+      }
+      expect_equal(stats::coef(fi), stats::coef(ref))
+    }
+  })
 }
 
 if (has("grpreg")) {

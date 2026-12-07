@@ -102,6 +102,7 @@ base_settings:
   # modulators periodic in [0, 1). wafc/scripts/21-app-many.R fits it on
   # the partitions of marylebone.periodic (the same rows and weeks).
   marylebone.many:
+    seed_from: marylebone.periodic
     methods: [wafc, gam.reml, gam.gcv, gam.cv, gam.ar1]
     tuning:
       J: [2, 3, 4]

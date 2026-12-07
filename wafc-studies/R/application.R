@@ -123,8 +123,12 @@ application_for <- function(cfg, base) {
 #' one sample per application (entered as the single sample size 0), and
 #' the split is the replicate, the whole sample being replicate 1 and
 #' partition s replicate s + 1. The seed is that of the test stream: it
-#' draws the blocks of the test sample, and then the folds.
+#' draws the blocks of the test sample, and then the folds. An application
+#' with `seed_from` in its `base_settings` takes the seeds of the one named
+#' there, and with them its partitions when the rows and weeks are the same.
 application_seed <- function(cfg, base, split) {
+  from <- cfg[["base_settings"]][[base]][["seed_from"]]
+  if (!is.null(from)) base <- from
   sc <- list(seeds = list(master = cfg[["seeds"]][["master"]],
                           keys = cfg[["seeds"]][["keys"]],
                           sample_sizes = list(0L),

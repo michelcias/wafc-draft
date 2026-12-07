@@ -270,6 +270,10 @@ wafc_gthr_gam_select <- function(fit) {
   all(vapply(fit[["smooth"]], function(s) length(s[["S"]]), 0L) == 2L)
 }
 
+## The knots of the fit are read back from its cyclic smooths: the two ends of
+## the period, which a fold refit would otherwise take from its own rows;
+## mgcv places the interior knots as it did in the whole fit, from the rows
+## and those ends. Interior knots given one by one are not recovered.
 wafc_gthr_base_gam <- function(object, x, u, y) {
   fit <- object[["fit"]]
   xn <- object[["xnames"]]
@@ -281,15 +285,21 @@ wafc_gthr_base_gam <- function(object, x, u, y) {
   sel <- wafc_gthr_gam_select(fit)
   engine <- object[["extra"]][["engine"]]
   smooth.method <- object[["extra"]][["smooth.method"]]
+  knots <- list()
+  for (s in fit[["smooth"]]) {
+    if (inherits(s, "cyclic.smooth")) knots[[s[["term"]]]] <- range(s[["xp"]])
+  }
   fold_fit <- function(rows) {
     d <- dat[rows, , drop = FALSE]
     fi <- if (engine == "bam" && smooth.method == "REML") {
       mgcv::bam(fo, data = d, method = "fREML", discrete = TRUE,
-                select = sel, sp = sp)
+                select = sel, sp = sp, knots = knots)
     } else if (engine == "bam") {
-      mgcv::bam(fo, data = d, method = smooth.method, select = sel, sp = sp)
+      mgcv::bam(fo, data = d, method = smooth.method, select = sel, sp = sp,
+                knots = knots)
     } else {
-      mgcv::gam(fo, data = d, method = smooth.method, select = sel, sp = sp)
+      mgcv::gam(fo, data = d, method = smooth.method, select = sel, sp = sp,
+                knots = knots)
     }
     wafc_gthr_gam_fit(fi, xn, un, length(rows))
   }

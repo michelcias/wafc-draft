@@ -12,7 +12,10 @@
 ## for the base (application_methods()), fitted as application_unit() fits
 ## them, and "gthr", the threshold of the gate G1 on the gam.reml of the base
 ## (the functions of wafc/R/threshold-competitors.R, as in
-## wafc/scripts/19-s1-gam-thr.R, with the cyclic knots in the fold refits).
+## wafc/scripts/19-s1-gam-thr.R; the fold refits keep the cyclic knots).
+## "gthr.cv" is the same threshold on the gam.cv of the base, an extension
+## outside the frozen design (decision D150): it is fitted only when asked for
+## (--methods gthr.cv) and 'report' prints it apart, after the criterion.
 ## Split 0 is the whole sample; splits 1 to 20 are the partitions of
 ## "marylebone.periodic": the seed is the one of that base, whose rows and
 ## weeks are the same, so the test samples are the same and the nine-block
@@ -37,13 +40,15 @@ opt <- function(name, default) {
   v
 }
 METHODS <- c("wafc", "gam.reml", "gam.gcv", "gam.cv", "gam.ar1", "gthr")
+GTHR <- c("gthr", "gthr.cv")
 workers <- as.integer(opt("--workers", 1L))
 methods <- strsplit(opt("--methods", paste(METHODS, collapse = ",")), ",",
                     fixed = TRUE)[[1L]]
 if (length(args) < 1L || !(args[1L] %in% c("fit", "report")) ||
-    !all(methods %in% METHODS)) {
+    !all(methods %in% c(METHODS, GTHR))) {
   stop("usage: 21-app-many.R fit <from> <to> [--workers W] ",
-       "[--methods ", paste(METHODS, collapse = ","), "] | report",
+       "[--methods ", paste(c(METHODS, "gthr.cv"), collapse = ","),
+       "] | report",
        call. = FALSE)
 }
 out_dir <- file.path(root, "wafc", "cache", "e112c")
@@ -96,36 +101,15 @@ if (args[1L] == "fit") {
     out
   }, envir = globalenv())
 
-  ## the fold refits of the threshold of G1, with the knots of the cyclic
-  ## splines (as in 19-s1-gam-thr.R)
-  gopts <- cfg[["method_options"]][["gam.reml"]]
-  knots <- lapply(gopts[["knots"]], as.numeric)
-  gopts[["knots"]] <- knots
-  env <- environment(wafc_gthr_prepare)
-  base_gam <- get("wafc_gthr_base_gam", envir = env)
-  assign("wafc_gthr_base_gam", function(object, x, u, y) {
-    out <- base_gam(object, x, u, y)
-    xn <- object[["xnames"]]
-    un <- object[["unames"]]
-    dat <- wafc_frame(x, u, xn, un)
-    dat[["y"]] <- y
-    fit <- object[["fit"]]
-    stopifnot(object[["extra"]][["engine"]] == "bam",
-              object[["extra"]][["smooth.method"]] == "REML")
-    out[["fold_fit"]] <- function(rows) {
-      fi <- mgcv::bam(stats::formula(fit), data = dat[rows, , drop = FALSE],
-                      method = "fREML", discrete = TRUE,
-                      select = out[["select"]], sp = fit[["sp"]],
-                      knots = knots)
-      stopifnot(all(vapply(fi[["smooth"]],
-                           function(s) identical(range(s[["xp"]]), c(0, 1)),
-                           TRUE)))
-      wafc_gthr_gam_fit(fi, xn, un, length(rows))
-    }
-    out
-  }, envir = env)
+  ## the options of the splines the threshold of G1 is put on: gam.reml
+  ## ("gthr") and gam.cv ("gthr.cv")
+  gam_options <- function(m) {
+    o <- cfg[["method_options"]][[c(gthr = "gam.reml", gthr.cv = "gam.cv")[[m]]]]
+    o[["knots"]] <- lapply(o[["knots"]], as.numeric)
+    o
+  }
 
-  fit_gthr <- function(ctx) {
+  fit_gthr <- function(ctx, gopts) {
     restore_stream(ctx)
     tr <- ctx[["train"]]
     te <- ctx[["test"]]
@@ -168,7 +152,7 @@ if (args[1L] == "fit") {
     }
     gram_count$paths <- 0L
     gram_count$fallback <- character(0L)
-    res <- try(if (m == "gthr") fit_gthr(ctx) else {
+    res <- try(if (m %in% GTHR) fit_gthr(ctx, gam_options(m)) else {
       o <- cfg[["method_options"]][[m]]
       if (is.null(o)) o <- list()
       application_methods[[m]][["fit"]](ctx, cfg[["tuning"]], o)
@@ -177,15 +161,15 @@ if (args[1L] == "fit") {
       message(m, " split ", s, ": ", conditionMessage(attr(res, "condition")))
       return(FALSE)
     }
-    err <- if (m == "gthr") NULL else unlist(lapply(res, `[[`, "error"))
+    err <- if (m %in% GTHR) NULL else unlist(lapply(res, `[[`, "error"))
     if (length(err) > 0L) {
       message(m, " split ", s, ": row error: ", err[1L])
       return(FALSE)
     }
     u <- list(split = s, method = m, sizes = ctx[["sizes"]],
               grid = if (m == "wafc") ctx[["grid"]] else NULL,
-              rows = if (m == "gthr") NULL else res,
-              gthr = if (m == "gthr") res else NULL,
+              rows = if (m %in% GTHR) NULL else res,
+              gthr = if (m %in% GTHR) res else NULL,
               engine = list(option = getOption("wafc.engine", "auto"),
                             gram.paths = gram_count$paths,
                             gram.fallback = gram_count$fallback),
@@ -198,7 +182,7 @@ if (args[1L] == "fit") {
   units <- expand.grid(method = methods, split = splits,
                        stringsAsFactors = FALSE)
   ## the costliest first
-  cost <- c(gam.cv = 1, gthr = 2, gam.gcv = 3, gam.ar1 = 4, wafc = 5,
+  cost <- c(gthr.cv = 0, gam.cv = 1, gthr = 2, gam.gcv = 3, gam.ar1 = 4, wafc = 5,
             gam.reml = 6)
   units <- units[order(cost[units$method], units$split), , drop = FALSE]
   units <- units[!file.exists(e112c_path(units$method, units$split)), ,
@@ -367,4 +351,39 @@ if (args[1L] == "fit") {
                    file.path(out_dir, "e112c-splits.csv"), row.names = FALSE)
   saveRDS(list(verdict = verdict, prediction = pr),
           file.path(out_dir, "e112c-verdict.rds"))
+
+  ## the extension: the threshold of G1 on gam.cv, outside the design
+  if (all(file.exists(e112c_path("gthr.cv", splits)))) {
+    gv <- lapply(splits, function(s) {
+      readRDS(e112c_path("gthr.cv", s))[["gthr"]]
+    })
+    ## its unthresholded fit is the gam.cv of the same split
+    stopifnot(isTRUE(all.equal(vapply(gv[part], `[[`, 0, "rmse"),
+                               unname(rm[, "gam.cv"]), tolerance = 1e-10)))
+    cat("\nEXTENSION (outside the frozen design): G1 threshold on gam.cv\n")
+    ext <- data.frame(block = blocks)
+    for (r in RULES) {
+      kv <- vapply(gv, function(z) cell(z$rules[[r]]$kept),
+                   logical(length(blocks)))
+      kg <- kept_g(r)
+      kw <- kept_w(r)
+      o <- data.frame(block = blocks, f.W = rowMeans(kw[, part]),
+                      f.Greml = rowMeans(kg[, part]),
+                      f.Gcv = rowMeans(kv[, part]),
+                      whole = paste0(ifelse(kw[, 1L], "W", "-"),
+                                     ifelse(kg[, 1L], "R", "-"),
+                                     ifelse(kv[, 1L], "C", "-")))
+      cat(sprintf("rule %s (whole: W = WAFC, R = gam.reml, C = gam.cv)\n", r))
+      print(o, row.names = FALSE, digits = 2)
+      x <- vapply(gv[part], function(z) z$rules[[r]]$rmse, 0)
+      cat(sprintf(paste0("  rmse %.4f; ratio to the best spline %.4f; wins ",
+                         "%d; %s; to WAFC %.4f\n"),
+                  mean(x), mean(x / best), sum(x < best), cls(x / best),
+                  mean(x / rm[, paste0("wafc.", r)])))
+      ext <- cbind(ext, stats::setNames(o[, -1L],
+                                        paste0(names(o)[-1L], ".", r)))
+    }
+    utils::write.csv(ext, file.path(out_dir, "e112c-gthrcv.csv"),
+                     row.names = FALSE)
+  }
 }
