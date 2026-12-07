@@ -157,6 +157,18 @@
 #' @param design An object returned by \code{\link{wafc_design}}, to be
 #'   used instead of building one from \code{x} and \code{u}. This is how
 #'   several fits share one design.
+#' @param engine What solves the block LASSO (\code{penalty = "block"}; the
+#'   other penalties ignore it): \code{"grpreg"}; \code{"gram"}, the same
+#'   group descent run on the Gram matrix of the design, with the same
+#'   standardization, penalty, path and stopping rule, whose iterations do
+#'   not depend on \eqn{n} (step E11.3); or \code{"auto"}, the default
+#'   (option \code{wafc.engine}), which takes the Gram only when
+#'   \eqn{n \ge 5000} and \eqn{n} is at least ten times the number of
+#'   columns (decision D133). A design the Gram engine does not take (no
+#'   unpenalized column, a chunk without full rank, a Gram above 2 GB) is
+#'   fitted by \pkg{grpreg}. When the Gram was the engine asked,
+#'   \code{conv$engine} records what was used. Through \code{...} of
+#'   \code{\link{cv.wafc}} it also governs the folds and the threshold.
 #' @param ... Further arguments passed to \code{\link{wafc_design}}
 #'   (\code{j0}, \code{family}, \code{filter.size}, \code{boundary},
 #'   \code{poly}, \code{rescale}, \code{eps}, \code{use.table},
@@ -219,10 +231,12 @@ wafc <- function(x, u, y, J = 4L, penalty = c("block", "lasso", "sglasso"),
                  asparse = 0.05, block.size = NULL, intercept = NULL,
                  standardize = FALSE,
                  thresh = if (penalty == "block") 1e-4 else 1e-9,
-                 maxit = NULL, design = NULL, ...) {
+                 maxit = NULL, design = NULL,
+                 engine = getOption("wafc.engine", "auto"), ...) {
 
   this_call <- wafc_compact_call(match.call(), "wafc")
   penalty <- match.arg(penalty)
+  engine <- match.arg(engine, c("auto", "grpreg", "gram"))
 
   if (is.null(design)) {
     if (missing(x) || missing(u)) {
@@ -258,7 +272,7 @@ wafc <- function(x, u, y, J = 4L, penalty = c("block", "lasso", "sglasso"),
                           nlambda = nlambda,
                           lambda.min.ratio = lambda.min.ratio,
                           block.size = block.size, thresh = thresh,
-                          maxit = maxit))
+                          maxit = maxit, engine = engine))
   }
   if (is.null(intercept)) intercept <- !is.na(carrier[["index"]])
   if (!isTRUE(intercept) && !is.na(carrier[["index"]])) {
@@ -821,21 +835,44 @@ wafc_block_args <- function(design, y, lambda, nlambda, lambda.min.ratio,
   list(args = args, blk = blk)
 }
 
-## The block LASSO of wafc(): one grpreg path on the design.
+## The block LASSO of wafc(): one grpreg path on the design, run by grpreg
+## or on the Gram (wafc/R/fit-gram.R). conv$engine is written only when the
+## Gram was the engine asked, so that the fits of grpreg are as before.
 wafc_block_fit <- function(design, y, carrier, call, lambda, nlambda,
-                           lambda.min.ratio, block.size, thresh, maxit) {
+                           lambda.min.ratio, block.size, thresh, maxit,
+                           engine = "auto") {
   if (!requireNamespace("grpreg", quietly = TRUE)) {
     stop("penalty = \"block\" needs the package 'grpreg' ",
          "(see docs/CONTINUAR.md, section 2).", call. = FALSE)
   }
-  a <- wafc_block_args(design, y, lambda, nlambda, lambda.min.ratio,
-                       block.size, thresh, maxit)
-  fit <- do.call(grpreg::grpreg, a[["args"]])
-  wafc_block_new(design, y, fit, a[["blk"]], carrier, call,
-                 nlambda = if (is.null(lambda)) as.integer(nlambda) else
-                   length(lambda),
-                 max.iter = if (is.null(maxit)) wafc_grpreg_default("max.iter")
-                   else as.integer(maxit))
+  nl <- if (is.null(lambda)) as.integer(nlambda) else length(lambda)
+  mi <- if (is.null(maxit)) wafc_grpreg_default("max.iter") else
+    as.integer(maxit)
+  used <- NULL
+  fit <- NULL
+  if (wafc_use_gram(engine, design)) {
+    fit <- wafc_fit_gram(design, y, lambda = lambda, nlambda = nlambda,
+                         lambda.min.ratio = lambda.min.ratio,
+                         block.size = block.size, thresh = thresh,
+                         maxit = maxit)
+    used <- "gram"
+    if (inherits(fit, "wafc_gram_fallback")) {
+      used <- paste0("grpreg (", fit[["reason"]], ")")
+      fit <- NULL
+    }
+  }
+  if (is.null(fit)) {
+    a <- wafc_block_args(design, y, lambda, nlambda, lambda.min.ratio,
+                         block.size, thresh, maxit)
+    fit <- do.call(grpreg::grpreg, a[["args"]])
+    blk <- a[["blk"]]
+  } else {
+    blk <- wafc_block_groups(design, block.size)
+  }
+  out <- wafc_block_new(design, y, fit, blk, carrier, call, nlambda = nl,
+                        max.iter = mi)
+  if (!is.null(used)) out[["conv"]][["engine"]] <- used
+  out
 }
 
 ## A "wafc" object from a grpreg fit of the block LASSO, the full fit of

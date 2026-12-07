@@ -299,7 +299,7 @@ cv.wafc <- function(x, u, y, J = NULL,
   ## intercept, are set there).
   if (threshold != "none") {
     eng <- dots[["fit"]][names(dots[["fit"]]) %in%
-                           c("thresh", "maxit", "standardize")]
+                           c("thresh", "maxit", "standardize", "engine")]
     th <- do.call(wafc_threshold, c(list(out, rule = threshold), eng))
     out[["threshold"]] <- wafc_cv_thr_slot(out, th)
   }
@@ -1439,13 +1439,35 @@ wafc_cv_block <- function(design, y, foldid, lambda, nlambda,
   thresh <- if ("thresh" %in% names(fit_args)) fit_args[["thresh"]] else
     eval(formals(wafc)[["thresh"]], list(penalty = "block"))
   maxit <- fit_args[["maxit"]]
-  a <- wafc_block_args(design, y, lambda, nlambda, lambda.min.ratio,
-                       fit_args[["block.size"]], thresh, maxit)
-  cvg <- do.call(grpreg::cv.grpreg,
-                 c(a[["args"]], list(fold = foldid,
-                                     returnY = type.measure == "mae")))
+  engine <- if ("engine" %in% names(fit_args)) fit_args[["engine"]] else
+    getOption("wafc.engine", "auto")
+  used <- NULL
+  cvg <- NULL
+  if (wafc_use_gram(engine, design)) {
+    cvg <- wafc_fit_gram(design, y, foldid = foldid, lambda = lambda,
+                         nlambda = nlambda,
+                         lambda.min.ratio = lambda.min.ratio,
+                         block.size = fit_args[["block.size"]],
+                         thresh = thresh, maxit = maxit,
+                         returnY = type.measure == "mae")
+    used <- "gram"
+    if (inherits(cvg, "wafc_gram_fallback")) {
+      used <- paste0("grpreg (", cvg[["reason"]], ")")
+      cvg <- NULL
+    }
+  }
+  if (is.null(cvg)) {
+    a <- wafc_block_args(design, y, lambda, nlambda, lambda.min.ratio,
+                         fit_args[["block.size"]], thresh, maxit)
+    cvg <- do.call(grpreg::cv.grpreg,
+                   c(a[["args"]], list(fold = foldid,
+                                       returnY = type.measure == "mae")))
+    blk <- a[["blk"]]
+  } else {
+    blk <- wafc_block_groups(design, fit_args[["block.size"]])
+  }
   carrier <- wafc_carrier(design)
-  full <- wafc_block_new(design, y, cvg[["fit"]], a[["blk"]], carrier,
+  full <- wafc_block_new(design, y, cvg[["fit"]], blk, carrier,
                          call = as.call(list(as.symbol("wafc"),
                                              design = quote(design),
                                              y = quote(y), penalty = "block")),
@@ -1454,6 +1476,7 @@ wafc_cv_block <- function(design, y, foldid, lambda, nlambda,
                          max.iter = if (is.null(maxit))
                            wafc_grpreg_default("max.iter") else
                              as.integer(maxit))
+  if (!is.null(used)) full[["conv"]][["engine"]] <- used
   lam <- as.numeric(cvg[["lambda"]])
   n <- length(y)
   if (type.measure == "mse") {
@@ -1475,6 +1498,7 @@ wafc_cv_block <- function(design, y, foldid, lambda, nlambda,
             conv = wafc_kp_conv(Ji, cvg,
                                 nlambda = full[["conv"]][["nlambda"]],
                                 max.iter = full[["conv"]][["max.iter"]]))
+  if (!is.null(used)) z[["engine"]] <- used
   list(cv = z, fit = full)
 }
 
