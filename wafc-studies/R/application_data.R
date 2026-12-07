@@ -15,6 +15,8 @@
 ##                     supplementary material)
 ##   marylebone.periodic  Marylebone Road with the wind direction and the
 ##                     hour of the day, both periodic (the article)
+##   marylebone.many   the same rows with nine blocks: three coefficients
+##                     by three periodic modulators (step E11.2c)
 
 #' The applications
 #'
@@ -132,7 +134,50 @@ application_bases <- list(
     },
     fixed_range = list(wd = c(0, 1), hr = c(0, 1)),
     ## the axes are printed in degrees and in hours
-    scale = list(wd = 360, hr = 24))
+    scale = list(wd = 360, hr = 24)),
+
+  ## Marylebone Road with nine blocks (docs/desenho-E11.2c.md): the rows and
+  ## the response of marylebone.periodic, three coefficients (the oxidant
+  ## background, the slope in NOx and the slope in the wind speed) and three
+  ## periodic modulators (the wind direction, the hour of the day and the
+  ## day of the year). The day of the year is (day - 1 + (hour GMT + 0.5)/24)
+  ## over the days of its calendar year, in [0, 1). In the street canyon of
+  ## Marylebone Road the ventilation by the wind depends on whether it runs
+  ## along the road or across it, which motivates the block ws:wd.
+  marylebone.many = list(
+    label = "Marylebone Road, London, nine blocks",
+    file = "marylebone.rds",
+    yname = "NO2 + O3 (ppb)",
+    xlab = c(one = "Background", nox = "NOx", ws = "Wind speed"),
+    betalab = c(one = "Oxidant background (ppb)",
+                nox = "Slope (percent of NOx)",
+                ws = "Per m/s"),
+    ulab = c(wd = "Wind direction (degrees)", hr = "Hour of the day (GMT)",
+             doy = "Day of the year"),
+    build = function(d) {
+      d <- d[d[["date"]] < as.POSIXct("2005-01-01 00:00:00", tz = "GMT"), ]
+      t0 <- as.POSIXct("1998-01-01 00:00:00", tz = "GMT")
+      day <- as.numeric(difftime(d[["date"]], t0, units = "days"))
+      wd <- d[["wd"]] / 360
+      wd[wd >= 1] <- 0
+      h <- as.integer(format(d[["date"]], "%H", tz = "GMT"))
+      hr <- (h + 0.5) / 24
+      yr <- as.integer(format(d[["date"]], "%Y", tz = "GMT"))
+      ndays <- ifelse((yr %% 4L == 0L & yr %% 100L != 0L) | yr %% 400L == 0L,
+                      366, 365)
+      doy <- (as.integer(format(d[["date"]], "%j", tz = "GMT")) - 1 + hr) /
+        ndays
+      stopifnot(!anyNA(wd), !anyNA(hr), !anyNA(doy), !anyNA(d[["ws"]]),
+                all(doy >= 0 & doy < 1), !is.unsorted(d[["date"]]))
+      list(y = d[["no2"]] + d[["o3"]],
+           x = cbind(one = 1, nox = d[["nox"]] / 100, ws = d[["ws"]]),
+           u = cbind(wd = wd, hr = hr, doy = doy),
+           block = as.integer(floor(day)) %/% 7L,
+           time = as.numeric(d[["date"]]) / 3600)
+    },
+    fixed_range = list(wd = c(0, 1), hr = c(0, 1), doy = c(0, 1)),
+    ## the axes are printed in degrees, in hours and in days
+    scale = list(wd = 360, hr = 24, doy = 365))
 )
 
 #' The data of one application
