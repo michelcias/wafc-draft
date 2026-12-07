@@ -89,8 +89,9 @@ aberta e ainda sem cartão.
 | E11.1c, auditoria do lema em contexto novo | | opus/high | E11.1b |
 | E11.2, o Marylebone periódico no compêndio | **aberta** em 2026-12-07 às 01h25 na Reserva 13 | sonnet/high | |
 | E11.3a, velocidade em `n` grande: perfil e desenho (reabre D37, D89) | **aberta** em 2026-12-07 às 01h25 na Reserva 03 | opus/high | |
-| E11.3b, o código do desenho aprovado (`fit-gram.R`) | | sonnet/high | E11.3a e o autor |
-| E11.4a, bandas: desenho e medição da cobertura | | opus/high | uma vaga (depois da E11.1a, que mexe em `wafc/R/`) |
+| RV1, revisão independente do caminho (parecer, plano, fase 2), pedida pelo autor | cartão pronto; abre quando fecharem E11.1a, E11.1b, E11.2 e E11.3a; sozinha ou só com a E11.1c | opus/max | as quatro em curso |
+| E11.3b, o código do desenho aprovado (`fit-gram.R`) | | sonnet/high | E11.3a, RV1 e o autor |
+| E11.4a, bandas: desenho e medição da cobertura | | opus/high | RV1 |
 | E11.4b, bandas: código, se a cobertura passar a entrada | | sonnet/high | E11.4a |
 | E11.6, produção de 100 réplicas das linhas e células novas | | script; aviso do autor | E11.1a (e E11.4b, se entrar) |
 | E12.1, o esqueleto do `k = 8` e o orçamento de páginas | | opus/high; autor aprova | E11 |
