@@ -96,7 +96,7 @@ aberta e ainda sem cartão.
 | ~~E11.4a, E11.4b~~, bandas | **saem** (D140): a lacuna na Discussão | | |
 | ~~S1~~, o limiar do G1 (`gam.reml.thr`) na aplicação periódica (D143) | **fechada** em 2026-12-07: o GAM com o mesmo limiar guarda a mesma estrutura (amostra inteira idêntica; 15 de 20 partições); abre a E11.2c (D144); D148 | sonnet/medium | |
 | ~~S2~~, o `gam.ad` em 3 réplicas com teto (D143) | **fechada** em 2026-12-07: 3,5 a 9,7 min por ajuste, nenhuma falha; razão WAFC/`gam.ad` 0,90 a 0,97; as três células entram na E11.6 (D151) | sonnet/medium | |
-| E11.3c, o resto do D89 (núcleo `n = 2000`, braço de ~60 mil), D146, D136, D134 | **aberta** na Reserva 15: arremates e braço `big` feitos (60 mil abaixo de 83 s); o `core` rodando (`wafc/cache/e113b/core/done`) | sonnet/high | |
+| ~~E11.3c~~, o resto do D89, D146, D136, D134 | **fechada** em 2026-12-07: `core` 20 de 20 nas cinco células (a Gram forçada é mais lenta em `n = 2 000`, como o `auto` prevê); `big` até 82,8 s; a conferência do §8 passa inteira | sonnet/high | |
 | ~~E11.1e~~, sonda das colunas livres ortogonalizadas (pergunta 127) | **fechada** em 2026-12-07: constante de desenho livre de `J`, mas MSE 6% a 32% pior; ficam as de Legendre (D154) | opus/high | |
 | ~~E11.1f~~, a edição do `10-termo-polinomial.tex` | **fechada** em 2026-12-07: auditoria aplicada, D147, D154; compila limpo; P1 e P2 OK; D155 | opus/high | |
 | ~~E11.2c~~, a aplicação com nove blocos, desenho congelado antes do ajuste (D144) | **fechada** em 2026-12-07: estrutura diferente da do GAM com o mesmo limiar (`nox:doy`); 3,6% a 4,6% melhor que o de 4 blocos; vai ao corpo (D149) | opus/high | |
@@ -133,7 +133,7 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 
 ## 5. Próximo passo
 
-1. **Em curso:** E11.6 (Reserva 13, rodada até ~18h-19h), E11.3c (Reserva 15, fechando: o `core` terminou). Depois: E12.2e (com a E11.6) e E12.3, g, h, i; o tempo da aplicação com a máquina ociosa depois da E11.6.
+1. **Em curso:** E11.6 (Reserva 13, rodada até ~18h-19h). Depois: E12.2e (com a E11.6) e E12.3, g, h, i; o tempo da aplicação com a máquina ociosa depois da E11.6.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
