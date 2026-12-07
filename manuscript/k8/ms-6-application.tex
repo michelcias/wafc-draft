@@ -18,7 +18,7 @@ At a roadside site the total oxidant $\mathrm{OX} = \mathrm{NO_2} +
 the regional background, and the slope estimates the fraction of NOx emitted
 directly as $\mathrm{NO_2}$ \citep[Section~2.3]{Clapp-Jenkin-2001}
 \citep[Section~2.4]{Carslaw-Beevers-2005}, about 10\% at Marylebone Road,
-London, before 2002 \citep{Carslaw-2005}. We use the 57,153 hours from 1998
+London, before 2002 \citep{Carslaw-2005}. We use the \numAppHours{} hours from 1998
 to 2004 of site MY1 of the Automatic Urban and Rural Network
 \citep{Defra-UKAIR-2026}, with the wind at 10~m of the ERA5 reanalysis
 \citep{Hersbach-2020,Hersbach-ERA5-2023} retrieved through Open-Meteo
@@ -40,7 +40,7 @@ structure were fixed in a time-stamped document before the first fit
 % ajuste as 07:02 (diario, E11.2c). A hora no texto, ou so no S10?
 
 % desenho §3 e §4; o limiar sobre o gam.cv e a extensao da D150.
-Splits are by weeks: 20 partitions hold out 30\% of the 358 weeks, and the
+Splits are by weeks: \numPartitions{} partitions hold out 30\% of the \numAppWeeks{} weeks, and the
 training weeks form 10 folds. The WAFC chooses $(J,\pen)$, $J \in
 \{2,3,4\}$, and the threshold by both rules of Section~\ref{sec:threshold}.
 The splines are the cyclic ones of \texttt{mgcv}
@@ -49,7 +49,7 @@ REML, by GCV, or by cross-validation, and the REML fit with AR(1) errors. The
 same threshold on their block norms gives the structure of the REML spline
 and, as an extension decided after the fits, of the cross-validated one. A
 block is kept, or set to zero, when it is so in at least 18, or at most 2,
-of the 20 partitions, and the rule $t_{\rm 1se}$ decides.
+of the \numPartitions{} partitions, and the rule $t_{\rm 1se}$ decides.
 
 \subsection{Structure}
 \label{sec:app-structure}
@@ -64,12 +64,12 @@ although the street canyon suggested both, and leaves \texttt{nox:doy},
 \texttt{ws:hr} and \texttt{ws:doy} undecided. On the whole sample it sets
 \texttt{nox:doy} and \texttt{ws:hr} to zero, which both thresholded splines
 keep. Under $t_{\min}$ the thresholded cross-validated spline reaches the
-structure of the WAFC. The slope along the day of the year is kept in 9, 15
-and 19 of the 20 partitions by the WAFC and by the cross-validated and the
+structure of the WAFC. The slope along the day of the year is kept in \numAppNoxDoyKeptWafc, \numAppNoxDoyKeptGamCv{}
+and \numAppNoxDoyKeptGamReml{} of the \numPartitions{} partitions by the WAFC and by the cross-validated and the
 REML splines, undecided in the first two.
 % D153 diz "instavel nos tres"; pelo criterio congelado (>= 18 de 20) o 19 do gam.reml e
 % "mantido estavel". O texto segue o criterio (handoff, pergunta 1). Along the hour (Figure~\ref{fig:app})
-the slope moves over 4.3 percentage points, lowest at night, as
+the slope moves over \numAppSlopeRange{} percentage points, lowest at night, as
 \citet[Section~2.3]{Clapp-Jenkin-2001} describe.
 % wafc-split00.rds, wafc.cv1se: amplitude do nox:hr 4.32, minimo na hora 0.
 
@@ -80,7 +80,7 @@ background (top, ppb), of the slope on NOx (middle, percent of NOx) and of
 the coefficient of the wind speed (bottom, ppb per m/s) along each modulator.
 Solid: the WAFC with $t_{\rm 1se}$, whole sample; dashed: with $t_{\min}$;
 dotted: the spline with $k$ chosen by cross-validation, without threshold;
-band: the range of the WAFC with $t_{\rm 1se}$ over the 20 partitions, zero
+band: the range of the WAFC with $t_{\rm 1se}$ over the \numPartitions{} partitions, zero
 where a block is set to zero.}
 \label{fig:app}
 \end{figure}
@@ -92,14 +92,14 @@ where a block is set to zero.}
 \input{k8/tables/tab-app-pred}
 
 On the held-out weeks (Table~\ref{tab:app-pred}) the WAFC with $t_{\min}$
-predicts as well as the best spline, the cross-validated one: 13.02 against
-13.08~ppb, a paired difference of $-0.06$ with standard error 0.06
-\citep{Nadeau-Bengio-2003}. With $t_{\rm 1se}$ it is 2.3\% behind. The
-nine-block WAFC predicts 3.6\% and 4.6\% better than the four-block model,
+predicts as well as the best spline, the cross-validated one: \numAppRmseWafcMin{} against
+\numAppRmseGamCv~ppb, a paired difference of $\numAppPairedDiff$ with standard error \numAppPairedSe{}
+\citep{Nadeau-Bengio-2003}. With $t_{\rm 1se}$ it is \numAppBehindOnese\% behind. The
+nine-block WAFC predicts \numAppNineGainOnese\% and \numAppNineGainMin\% better than the four-block model,
 the background and the slope modulated by the wind direction and the hour,
-and the REML spline 5.2\% worse.
+and the REML spline \numAppNineRemlLoss\% worse.
 % 5.2: a razao media e 1.052486 (o diario da E11.2c diz 5,3%, arredondando 1.0525). A fit of the WAFC takes
 \apptime{wafc9.1se}~s with the Gram engine of Section~\ref{sec:solver}, on
 an idle machine, against \apptime{gam9.cv}~s for the cross-validated spline.
 Section~S10 adds the tuning choices, the four-block model, and Beijing, where
-the WAFC is 2.0\% to 2.6\% behind the cross-validated spline.
+the WAFC is \numBeijingBehindLow\% to \numBeijingBehindHigh\% behind the cross-validated spline.
