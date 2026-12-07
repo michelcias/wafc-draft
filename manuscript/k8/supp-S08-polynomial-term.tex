@@ -1,0 +1,475 @@
+% RASCUNHO E12.2f (2026-12-07): S8 da k = 8, o termo polinomial nao penalizado.
+% derivations/10-termo-polinomial.tex: Lemas 18, 19 e 20 e Proposicao 9
+% (numeracao global; no supp, Lemmas S8.1 a S8.3 e Proposition S8.1), com a
+% auditoria E11.1c e a E11.1f como estao, a notacao local de D147 e D155 e a
+% frase de D154. A Proposicao 10 e o Corolario 17 ficam fora (D157, D160).
+\section{The unpenalized polynomial term}
+\setcounter{equation}{0}
+
+% macros locais desta secao (D155)
+\newcommand{\dP}{d_{P}}
+\newcommand{\muPJ}{\mu^{P}_{J}}
+\newcommand{\Pz}{\mathcal{P}^{0}_{\dP}}
+\newcommand{\Ber}[1]{\mathsf{B}_{#1}}
+\newcommand{\QJ}{Q_{J}}
+\newcommand{\jmp}[2]{\delta_{#1}(#2)}
+\newcommand{\vt}[1]{\widetilde{v}_{#1}}
+\newcommand{\Gd}{G_{J,\dP}}
+\newcommand{\seam}{\mathrm{seam}}
+
+Section~2.3 of the paper allows each block $(\cv,\md)$ to gain the
+unpenalized columns $X_{\cv}P_{k}(U_{\md})$, $k = 1,\dots,\dP$, and this
+section gives what these columns do to identification and to approximation,
+in a notation that is local to it: $\dP$, $\muPJ$, $\Pz$, $P_{k}$,
+$\Ber{k}$, $\QJ$, $\jmp{a}{\cdot}$, $\Lambda_{r}$, $a_{r}$, $K_{r}$,
+$\vt{r}$, $\nu_{\dP}$, $\kappa_{\dP}$, $M$ and $\Gd$, defined below, are not
+used elsewhere, and several of these letters have other meanings in the other
+sections. The basis is that of Assumption~4 with $N \ge 2$ vanishing moments
+and filter length $L$ ($L = 2N$ for Daubechies' wavelets and Symmlets), and
+we write $\operatorname{supp}\psi = [0,L-1]$, a convention that differs from
+that of Section~S3 by an integer translation, which nothing below sees. As
+before, $\WJ$ is spanned by the periodized wavelets of levels
+$0 \le \lev < J$, $\VJ = \operatorname{span}\{\mathbf{1}\} \oplus \WJ$, and
+here $\PiJ$ is the orthogonal projection of $L_2[0,1]$ onto $\VJ$ and
+$\QJ = I - \PiJ$.
+
+\emph{Polynomials.} $\mathcal{P}_{\dP}$ is the space of polynomials of degree
+at most $\dP$ and $\Pz = \{\rho\in\mathcal{P}_{\dP} : \int_0^1\rho = 0\}$, of
+dimension $\dP$. The shifted Legendre polynomials,
+$P_{k}(u) = \sqrt{2k+1}\,\mathrm{Le}_{k}(2u-1)$ with $\mathrm{Le}_{k}$ that of
+degree $k$ on $[-1,1]$, have $P_{0} = 1$, and $\{P_{1},\dots,P_{\dP}\}$ is an
+orthonormal basis of $\Pz$ in $L_2[0,1]$ with
+$\norm{P_{k}}_{\infty} = \sqrt{2k+1}$. The Bernoulli polynomials are defined
+by $\Ber{0} = 1$, $\Ber{k}' = k\Ber{k-1}$ and $\int_0^1\Ber{k} = 0$ for
+$k \ge 1$; thus $\Ber{1} = u - 1/2$, $\Ber{2} = u^{2}-u+1/6$,
+$\{\Ber{1},\dots,\Ber{\dP}\}$ is another basis of $\Pz$,
+$P_{1} = 2\sqrt{3}\,\Ber{1}$ and $P_{2} = 6\sqrt{5}\,\Ber{2}$.
+
+\emph{Jumps at the seam.} For $g$ with $a$ one-sided derivatives at the
+endpoints, $\jmp{a}{g} = g^{(a)}(1)-g^{(a)}(0)$. At the seam, where $0$ and $1$
+are identified, the one-periodic extension $\tilde g$ has
+$\tilde g(y) = g(1+y)$ for $y < 0$ and $\tilde g(y) = g(y)$ for $y > 0$, so
+that its jumps are $-\jmp{a}{g}$.
+
+\emph{The seam seen by the basis.} Let
+$\Lambda_{r}(\tau) = \int_{z>\tau}(z-\tau)^{r}\psi(z)\,dz$ for
+$r = 0,\dots,N-1$; then $\Lambda_{r}(\tau) = 0$ for $\tau \le 0$, because the
+moments of order $r < N$ vanish, and for $\tau \ge L-1$, by the support. Write
+$a_{r} = (\Lambda_{r}(\tau))_{\tau=1}^{L-2}\in\R^{L-2}$,
+$K_{r} = \norm{a_{r}}_2^{2}$ and
+$\vt{r} = (2^{-i(r+1/2)}a_{r})_{i\ge0}$, an element of
+$\ell_2(\mathbb{N}_0;\R^{L-2})$ with
+$\norm{\vt{r}}^{2} = K_{r}/(1-2^{-(2r+1)})$. At a level $\lev$ with
+$2^{\lev} > L-1$, the periodized wavelets whose support crosses the seam are
+exactly the $L-2$ with translation $\tsl \equiv -\tau \pmod{2^{\lev}}$,
+$\tau = 1,\dots,L-2$; the vector of the coefficients of $F$ against them is
+$\theta^{\seam}_{\lev}(F)\in\R^{L-2}$. The remaining ones have support in
+$[0,1]$ and are the \emph{interior} ones.
+
+\emph{H\"older classes.} For $s = m + \alpha$ with $m \in \mathbb{N}_0$ and
+$\alpha\in(0,1]$, $C^{s}[0,1]$ is the set of functions with $m$ derivatives
+continuous up to the boundary and
+$|g^{(m)}(x)-g^{(m)}(y)| \le |g|_{s}\,|x-y|^{\alpha}$.
+
+\subsection*{The polynomial that closes the seam}
+
+\begin{lemma}[The polynomial that closes the seam]
+\label{lem:bernoulli}
+Let $\dP \ge 1$. The map $T_{\dP} : \Pz \to \R^{\dP}$,
+$T_{\dP}(\rho) = (\jmp{0}{\rho},\dots,\jmp{\dP-1}{\rho})$, is a bijection,
+with $T_{\dP}(\Ber{k}) = k!\,e_{k-1}$ for $k = 1,\dots,\dP$, where the
+$e_{k}$, $k = 0,\dots,\dP-1$, form the canonical basis of $\R^{\dP}$.
+Consequently, for $g \in C^{\dP-1}[0,1]$,
+\begin{equation}
+  \label{eq:pig}
+  \pi_{g} \;=\; \sum_{k=1}^{\dP}\frac{\jmp{k-1}{g}}{k!}\,\Ber{k}
+\end{equation}
+is the only element of $\Pz$ such that $h = g - \pi_{g}$ has
+$\jmp{a}{h} = 0$ for $a = 0,\dots,\dP-1$; and
+$\pi_{g}^{(\dP)} \equiv \jmp{\dP-1}{g}$ is constant, so that
+$\jmp{\dP}{h} = \jmp{\dP}{g}$ when $g \in C^{\dP}[0,1]$.
+\end{lemma}
+
+\begin{proof}
+By induction, $\Ber{k}^{(a)} = \{k!/(k-a)!\}\Ber{k-a}$ for $a \le k$ and
+$\Ber{k}^{(a)} = 0$ for $a > k$. From the definition,
+$\jmp{0}{\Ber{1}} = \int_0^1\Ber{1}' = \int_0^1\Ber{0} = 1$, for $k \ge 2$,
+$\jmp{0}{\Ber{k}} = k\int_0^1\Ber{k-1} = 0$, and $\jmp{0}{\Ber{0}} = 0$. Hence
+$\jmp{a}{\Ber{k}} = \{k!/(k-a)!\}\mathbf{1}\{k-a = 1\}$, which is $k!$ at
+$a = k-1$ and zero at the other $a \le \dP-1$. Since
+$\Ber{1},\dots,\Ber{\dP}$ have degrees $1,\dots,\dP$ and zero integral, they
+form a basis of $\Pz$, and $T_{\dP}$ maps it to $\{k!\,e_{k-1}\}$: it is a
+bijection. Then $T_{\dP}(\pi_{g}) = (\jmp{0}{g},\dots,\jmp{\dP-1}{g})$, which
+is the first statement, with uniqueness by injectivity. Finally, only the term
+$k = \dP$ survives in $\pi_{g}^{(\dP)}$, and $\Ber{\dP}^{(\dP)} = \dP!$.
+\end{proof}
+
+\subsection*{The seam in the periodized basis}
+
+\begin{lemma}[The seam in the periodized basis]
+\label{lem:seam}
+Let $(\phi,\psi)$ be an orthonormal pair with compact support,
+$\operatorname{supp}\psi = [0,L-1]$ and $N \ge 2$ vanishing moments, and let
+$2^{\lev} > L-1$.
+\begin{enumerate}
+\item[(i)] (The formula.) If $F \in C^{n+1}[0,1]$ with $n \le N-1$,
+\[
+  \theta^{\seam}_{\lev}(F) \;=\; -\sum_{a=0}^{n}
+  \frac{\jmp{a}{F}}{a!}\,2^{-\lev(a+1/2)}\,a_{a} + r_{\lev},
+\]
+\[
+  \norm{r_{\lev}}_{\infty} \;\le\;
+  \frac{\norm{F^{(n+1)}}_{\infty}}{(n+1)!}\,
+  \bigl\{(L-1)2^{-\lev}\bigr\}^{n+1}\norm{\psi}_1\,2^{-\lev/2},
+\]
+and every interior coefficient obeys the same bound as $r_{\lev}$. If
+$F \in \mathcal{P}_{N-1}$, the formula holds with $n = N-1$ and
+$r_{\lev} = 0$, and the interior coefficients vanish.
+\item[(ii)] (The constant does not vanish.) $a_{r} \ne 0$, that is
+$K_{r} > 0$, for every $r = 0,\dots,N-1$.
+\item[(iii)] (Independence.) $\vt{0},\dots,\vt{N-1}$ are linearly independent
+in $\ell_2$. In particular, for $1 \le \dP \le N-1$,
+\[
+  \nu_{\dP} := \lmin\bigl(\bigl[\inner{\vt{a}}{\vt{b}}\bigr]_{a,b<\dP}\bigr) > 0,
+  \qquad
+  \kappa_{\dP} := \operatorname{dist}\bigl(\vt{\dP},
+  \operatorname{span}\{\vt{0},\dots,\vt{\dP-1}\}\bigr) > 0,
+\]
+and $\kappa_{0} := \norm{\vt{0}} = (2K_{0})^{1/2} > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i).} For $\tau\in\{1,\dots,L-2\}$, the nonperiodized wavelet
+$\psi_{\lev,-\tau}$ has support $[-\tau2^{-\lev},(L-1-\tau)2^{-\lev}]$, which
+contains $0$ and has length $(L-1)2^{-\lev} < 1$; hence the coefficient of the
+periodized one is $\int_{\R}\tilde F\,\psi_{\lev,-\tau}$, and only the seam
+$y = 0$ appears in the support. Let $T_{1}(y) = \sum_{a\le n}F^{(a)}(1)y^{a}/a!$
+and $T_{0}(y) = \sum_{a\le n}F^{(a)}(0)y^{a}/a!$ be the Taylor polynomials of
+degree $n$ on the left and on the right. Then
+$\tilde F(y) = T_{1}(y) + \{T_{0}(y)-T_{1}(y)\}\mathbf{1}\{y>0\} + R(y)$, with
+$T_{0}-T_{1} = -\sum_{a\le n}\jmp{a}{F}y^{a}/a!$ and
+$|R(y)| \le \norm{F^{(n+1)}}_{\infty}|y|^{n+1}/(n+1)!$. The term $T_{1}$ has
+degree $n \le N-1$ and is annihilated by the $N$ vanishing moments. The change
+of variables $z = 2^{\lev}y+\tau$ gives
+$\int y^{a}\mathbf{1}\{y>0\}\,\psi_{\lev,-\tau}(y)\,dy =
+2^{-\lev(a+1/2)}\Lambda_{a}(\tau)$. Moreover
+$|\int R\,\psi_{\lev,-\tau}| \le
+\sup_{|y|\le(L-1)2^{-\lev}}|R|\cdot\norm{\psi_{\lev,-\tau}}_1$, with
+$\norm{\psi_{\lev\tsl}}_1 = 2^{-\lev/2}\norm{\psi}_1$. For an interior
+coefficient the same computation with a single Taylor polynomial, centered at
+a point of the support, gives the bound on $r_{\lev}$. For
+$F \in \mathcal{P}_{N-1}$, $R \equiv 0$, and in the interior $F$ is a
+polynomial of degree below $N$.
+
+\emph{(ii).} Suppose $a_{r} = 0$, that is $\Lambda_{r}(\tau) = 0$ for every
+$\tau\in\mathbb{Z}$. The same change of variables gives
+$\inner{y_{+}^{r}}{\psi_{\lev\tsl}} = 2^{-\lev(r+1/2)}\Lambda_{r}(-\tsl) = 0$
+for all $\lev,\tsl\in\mathbb{Z}$, where $y_{+}^{r}$ is the truncated power and
+the inner product is the integral over the compact support of
+$\psi_{\lev\tsl}$. In this proof $\mathcal{F}$ is the Fourier transform and
+$\mathcal{M}$ the B-spline
+\[
+  \mathcal{M}(y) \;=\; \frac{1}{r!}\sum_{i=0}^{r+1}(-1)^{i}\binom{r+1}{i}
+  (y-i)_{+}^{r} .
+\]
+By induction on $r$, $\mathcal{M}$ is the convolution of $r+1$ copies of
+$\mathbf{1}_{[0,1)}$: convolving with $\mathbf{1}_{[0,1)}$ is
+$f \mapsto \int_{y-1}^{y}f$, that is applying the primitive and then the
+difference $f(y)-f(y-1)$, and the primitive of $y_{+}^{a}/a!$ is
+$y_{+}^{a+1}/(a+1)!$. Hence $\mathcal{M}$ is bounded, has support $[0,r+1]$,
+$\mathcal{F}\mathcal{M}(\xi) = \{(1-e^{-i\xi})/(i\xi)\}^{r+1}$ and, since
+$\mathbf{1}_{[0,1)}(y) = \mathbf{1}_{[0,1)}(2y) + \mathbf{1}_{[0,1)}(2y-1)$,
+\[
+  \mathcal{F}\mathcal{M}(\xi) \;=\;
+  \Bigl(\frac{1+e^{-i\xi/2}}{2}\Bigr)^{r+1}\mathcal{F}\mathcal{M}(\xi/2).
+\]
+For $\lev \ge 0$,
+$\inner{(y-i)_{+}^{r}}{\psi_{\lev\tsl}} =
+\inner{y_{+}^{r}}{\psi_{\lev,\tsl-2^{\lev}i}} = 0$, so that $\mathcal{M}$ is
+orthogonal in $L_2(\R)$ to every wavelet of level $\lev \ge 0$, and therefore
+$\mathcal{M} \in V_{0}$:
+$\mathcal{M} = \sum_{\tsl}c_{\tsl}\phi(\cdot-\tsl)$, with finitely many
+$c_{\tsl} = \inner{\mathcal{M}}{\phi_{0\tsl}}$ different from zero, because
+$\mathcal{M}$ and $\phi$ have compact support. Let
+$C(z) = \sum_{\tsl}c_{\tsl}z^{\tsl}$, a nonzero Laurent polynomial; then
+$\mathcal{F}\mathcal{M}(\xi) = C(e^{-i\xi})\mathcal{F}\phi(\xi)$. On the other
+side, $\mathcal{F}\phi(\xi) = m_{0}(\xi/2)\mathcal{F}\phi(\xi/2)$, with
+$m_{0}(\omega) = \{(1+e^{-i\omega})/2\}^{N}\mathcal{L}(\omega)$, $\mathcal{L}$
+a trigonometric polynomial (the $N$ vanishing moments), and
+$|m_{0}(\omega)|^{2}+|m_{0}(\omega+\pi)|^{2} = 1$ (orthonormality)
+\citep[Chapters 5 and 6]{Daubechies-1992} [VERIFICAR the sections]. Equating
+the two expressions of $\mathcal{F}\mathcal{M}(2\omega)$,
+\[
+  C(e^{-2i\omega})\,m_{0}(\omega)\,\mathcal{F}\phi(\omega) \;=\;
+  \Bigl(\frac{1+e^{-i\omega}}{2}\Bigr)^{r+1}C(e^{-i\omega})\,
+  \mathcal{F}\phi(\omega).
+\]
+Since $\phi$ has compact support, $\mathcal{F}\phi$ is entire, with
+$\mathcal{F}\phi(0) = 1$; its zeros are isolated and may be cancelled. With
+$z = e^{-i\omega}$ and $r+1 \le N$ there remains the identity of Laurent
+polynomials
+\[
+  C(z^{2})\Bigl(\frac{1+z}{2}\Bigr)^{N-r-1}\mathcal{L}(z) \;=\; C(z).
+\]
+If the exponents of $C$ occupy $[\alpha,\beta]$ and those of $\mathcal{L}$
+occupy $[\alpha',\beta']$, with nonzero extreme coefficients, those of the
+left side occupy exactly $[2\alpha+\alpha',\,2\beta+\beta'+N-r-1]$, because the
+extreme coefficients multiply. Hence $\alpha = -\alpha'$ and
+$\beta = -\beta'-(N-r-1)$, and $\beta \ge \alpha$ forces
+$\beta'-\alpha'+N-r-1 \le 0$: $r = N-1$ and $\mathcal{L}$ is a monomial
+$c\,z^{q}$. But then
+$|m_{0}(\omega)|^{2} = |c|^{2}\cos^{2N}(\omega/2)$, $m_{0}(0) = 1$ gives
+$|c| = 1$, and the orthonormality identity at $\omega = \pi/2$ gives
+$2\cdot2^{-N} = 1$, which is false for $N \ge 2$.
+
+\emph{(iii).} If $\sum_{r\le n}x_{r}\vt{r} = 0$, then, for each $\tau$ and
+every $i \ge 0$, $\sum_{r}x_{r}\Lambda_{r}(\tau)q_{r}^{\,i} = 0$ with
+$q_{r} = 2^{-(r+1/2)}$ distinct; the Vandermonde determinant at
+$i = 0,\dots,n$ gives $x_{r}\Lambda_{r}(\tau) = 0$ for all $r$ and $\tau$, and
+by (ii) $x_{r} = 0$. The value of $\kappa_{0}$ is
+$\norm{\vt{0}}^{2} = K_{0}/(1-2^{-1})$.
+\end{proof}
+
+\subsection*{Identification and the Gram matrix of a block}
+
+With the polynomial term of degree $\dP$, block $(\cv,\md)$ has the columns
+\begin{equation}
+  \label{eq:block-poly}
+  \bigl[\,X_{\cv}P_{1}(U_{\md}),\dots,X_{\cv}P_{\dP}(U_{\md}) \;\bigm|\;
+  X_{\cv}\{\wav{\lev}{\tsl}(U_{\md})\}_{\lev<J,\,\tsl}\bigr],
+\end{equation}
+the first $\dP$ unpenalized and the $\NJ = 2^{J}-1$ wavelets penalized as
+before.
+
+\begin{proposition}[Identification and the Gram matrix of a block]
+\label{prop:gram-poly}
+Let the basis be as in Assumption~4 with $N \ge 2$, and $1 \le \dP \le N-1$.
+Let $\Gd = \int_0^1 b(u)b(u)\T du$, with $b$ the vector of
+$P_{1},\dots,P_{\dP}$ and of the wavelets of level below $J$, the Gram matrix
+of the block in $L_2[0,1]$; let
+$M = (\inner{P_{k}}{\wav{\lev}{\tsl}})$, of dimension $\dP\times\NJ$; and let
+\[
+  \muPJ \;=\; \min\bigl\{\norm{\QJ\rho}_{L_2[0,1]}^{2} : \rho\in\Pz,\
+  \norm{\rho}_{L_2[0,1]} = 1\bigr\}.
+\]
+Then:
+\begin{enumerate}
+\item[(i)] (The centering still holds.) Every column of the block has zero
+integral, so that every element of $\Pz\oplus\WJ$ satisfies
+$\int_0^1\gcomp{\cv}{\md} = 0$ with no restriction on the coefficients.
+\item[(ii)] (Independence.) $\Pz\cap\WJ = \{0\}$ for every $J$; hence $\Gd$ is
+positive definite, and the injectivity of Lemma~1 holds with the block
+\eqref{eq:block-poly}: the map from the coefficients (constant terms,
+polynomial, wavelet) to the regression function is injective in $L_2(P)$, and
+the population Gram matrix $\Gram$ is positive definite.
+\item[(iii)] (The Gram matrix and the Schur complement.)
+$\lmin(I - M\T M) = \muPJ$,
+$\lmin(\Gd) = 1-(1-\muPJ)^{1/2} \in [\muPJ/2,\,\muPJ]$ and
+$\lmaxx(\Gd) \le 2$.
+\item[(iv)] (The order of $\muPJ$.) If $2^{J} > L-1$,
+\[
+  \nu_{\dP}\,t_{\dP}^{2}\,2^{-J(2\dP-1)} \;\le\; \muPJ \;\le\;
+  \frac{\dP^{2}K_{\dP-1}}{(1-2^{-(2\dP-1)})\norm{\Ber{\dP}}^{2}}\,
+  2^{-J(2\dP-1)},
+\]
+with $\nu_{\dP}$ of Lemma~\ref{lem:seam}(iii) and
+$t_{\dP} = \min\{\norm{c(\rho)}_2 : \rho\in\Pz,\ \norm{\rho} = 1\} > 0$, where
+$c(\rho) = (\jmp{a}{\rho}/a!)_{a<\dP}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i).} $\int_0^1P_{k} = \inner{P_{k}}{P_{0}} = 0$ for $k \ge 1$, and
+$\int_0^1\wav{\lev}{\tsl} = 0$ by Lemma~1.
+
+\emph{(ii).} If $\rho + w = 0$ with $\rho\in\Pz$ and $w\in\WJ$, then
+$\rho\in\WJ\subseteq W_{J'}$ for every $J' \ge J$, and $Q_{J'}\rho = 0$. Take
+$J'$ with $2^{J'} > L-1$. By Lemma~\ref{lem:seam}(i) with $F = \rho$, the
+coefficients of $\rho$ at the levels $\lev \ge J'$ are
+$-\sum_{a<\dP}c_{a}(\rho)2^{-\lev(a+1/2)}a_{a}$ at the seam and zero in the
+interior, since $\jmp{\dP}{\rho} = 0$ ($\rho^{(\dP)}$ is constant). Their
+vanishing is
+$\sum_{a<\dP}c_{a}(\rho)2^{-J'(a+1/2)}\vt{a} = 0$, and
+Lemma~\ref{lem:seam}(iii) gives $c(\rho) = 0$, that is $T_{\dP}(\rho) = 0$, so
+that $\rho = 0$ by Lemma~\ref{lem:bernoulli}, and $w = 0$. The proof of
+Lemma~1 (Section~S2) uses the orthonormality of the wavelets in a single step,
+$\sum(\btheta-\tilde\btheta)_{\lev\tsl}\wav{\lev}{\tsl} = 0 \Rightarrow
+\btheta = \tilde\btheta$, which is linear independence; with the block
+\eqref{eq:block-poly} the same step is what has just been proved, and
+Proposition~1 applies by (i).
+
+\emph{(iii).} Since $\{P_{k}\}$ and $\{\wav{\lev}{\tsl}\}$ are orthonormal,
+$\Gd = \bigl[\begin{smallmatrix} I_{\dP} & M\\ M\T & I\end{smallmatrix}\bigr]$,
+whose eigenvalues are $1 \pm \sigma_{i}(M)$ and $1$. For
+$\rho = \sum_{k}\beta_{k}P_{k}$, $M\T\beta$ is the vector of the coefficients of
+$\PiJ\rho\in\WJ$ (because $\rho \perp \mathbf{1}$), and
+$\norm{\PiJ\rho}^{2} = \norm{\rho}^{2}-\norm{\QJ\rho}^{2}$; hence
+$\sigma_{\max}(M)^{2} = 1-\muPJ$. The eigenvalues of $I-M\T M$ are
+$1-\sigma_{i}^{2}$ and $1$, which gives the first identity, and
+$\lmin(\Gd) = 1-\sigma_{\max}$. For $x\in[0,1]$,
+$x/2 \le 1-\sqrt{1-x} \le x$.
+
+\emph{(iv).} By Lemma~\ref{lem:seam}(i) with $F = \rho$, at the levels
+$\lev \ge J$ and in the coordinate $i = \lev - J$, $\QJ\rho$ has the
+coefficients
+$-\sum_{a<\dP}c_{a}(\rho)2^{-J(a+1/2)}(2^{-i(a+1/2)}a_{a})$, so that
+\[
+  \norm{\QJ\rho}^{2} \;=\;
+  \Bigl\lVert\sum_{a<\dP}c_{a}(\rho)2^{-J(a+1/2)}\vt{a}\Bigr\rVert^{2}
+  \;\ge\; \nu_{\dP}\sum_{a<\dP}c_{a}(\rho)^{2}2^{-J(2a+1)}
+  \;\ge\; \nu_{\dP}\,2^{-J(2\dP-1)}\norm{c(\rho)}^{2},
+\]
+and $\norm{c(\rho)} \ge t_{\dP}\norm{\rho}$, with $t_{\dP} > 0$ because $c$ is
+linear and injective (Lemma~\ref{lem:bernoulli}) on a space of finite
+dimension. For the upper bound, $c(\Ber{\dP}) = \dP\,e_{\dP-1}$ by
+Lemma~\ref{lem:bernoulli}, and
+$\norm{\QJ\Ber{\dP}}^{2} = \dP^{2}2^{-J(2\dP-1)}\norm{\vt{\dP-1}}^{2}$.
+\end{proof}
+
+% derivations/10, Observacao 5 (ultimo paragrafo), reduzida a frase de D154.
+The block is therefore identified at every resolution, but by parts~(iii)
+and~(iv) the smallest eigenvalue of its Gram matrix is of order
+$2^{-J(2\dP-1)}$: the unpenalized polynomials become nearly collinear with the
+wavelets as $J$ grows. The columns
+$\QJ\Ber{k}/\norm{\QJ\Ber{k}}$, $k = 1,\dots,\dP$, span with $\WJ$ the same
+space and are orthogonal to $\WJ$; this orthogonalized parametrization removes
+the collinearity, and we conjecture that it would give a rate for every
+$\dP$, but it moves the projection of the trend onto $\WJ$ to the penalized
+coordinates and it did worse in finite samples, so that the estimator keeps
+the Legendre columns. No rate is claimed for the estimator with $\dP \ge 1$.
+
+\subsection*{Approximation with the polynomial term}
+
+Let $E_{J,\dP}(g) = \inf\{\norm{g-F}_{L_2[0,1]} : F\in\Pz\oplus\WJ\}$, the
+error of the projection of $g$ onto the space of the block, with
+$\mathcal{P}^{0}_{0} = \{0\}$. For $\int g = 0$ it is also the error of the
+projection onto $\mathcal{P}_{\dP}+\VJ$, because the two spaces differ by the
+constants.
+
+\begin{lemma}[Approximation with the polynomial term]
+\label{lem:approx-poly}
+Let the basis be as in Assumption~4 with $N \ge 2$, let $0 \le \dP \le N-1$,
+let $g : [0,1]\to\R$ have $\int_0^1 g = 0$, and let $2^{J} > L-1$.
+\begin{enumerate}
+\item[(i)] (H\"older, $s > \dP$.) If $g\in C^{s}[0,1]$ with $\dP < s \le N$,
+\[
+  E_{J,\dP}(g)^{2} \;\le\; C_{\mathrm{int}}\,2^{-2Js}
+  + C_{\seam}\,2^{-J(2\dP+1)},
+\]
+\[
+  C_{\mathrm{int}} = \frac{(L-1)^{2s}\norm{\psi}_1^{2}\,|g|_{s}^{2}}
+  {(m!)^{2}(1-2^{-2s})},
+  \qquad
+  C_{\seam} = \frac{(L-1)^{2\dP+1}\norm{\psi}_1^{2}\,\omega_{\dP}^{2}}
+  {(\dP!)^{2}(1-2^{-(2\dP+1)})},
+\]
+with $\omega_{\dP}$ the supremum of
+$|g^{(\dP)}-\int_0^1 g^{(\dP)}|$, so that
+$\omega_{\dP} \le 2\norm{g^{(\dP)}}_{\infty}$ and
+$\omega_{0} = \norm{g}_{\infty}$. Hence
+$E_{J,\dP}(g)^{2} = O(2^{-2J\min(s,\,\dP+1/2)})$.
+\item[(ii)] (H\"older, $s \le \dP$.) If $g\in C^{s}[0,1]$ with
+$0 < s \le \dP$,
+\[
+  E_{J,\dP}(g)^{2} \;\le\;
+  \frac{4(L-1)^{2s}\norm{\psi}_1^{2}\,|g|_{s}^{2}}{(m!)^{2}(1-2^{-2s})}\,
+  2^{-2Js}:
+\]
+the seam no longer counts, and only the first $\lceil s\rceil$ polynomials do
+work.
+\item[(iii)] (Besov, $s > \dP+1/\pi$.) If $g\in\Besov{s}{\pi}{r}[0,1]$, the
+space of the interval with no periodicity condition, with
+$1 \le \pi, r \le \infty$ (the Besov indices, not the $\pi_{g}$ of
+\eqref{eq:pig}) and $\dP+1/\pi < s < N$,
+\[
+  E_{J,\dP}(g)^{2} \;\le\; C\,2^{-2J\seff} + C_{\seam}\,2^{-J(2\dP+1)},
+  \qquad \seff = s-(1/\pi-1/2)_{+},
+\]
+with $C$ as in Proposition~S3.1 and $C_{\seam}$ as in (i), finite by the
+embedding $\Besov{s}{\pi}{r}[0,1]\subset C^{\dP}[0,1]$, valid for
+$s-1/\pi > \dP$ \citep[Chapter 3]{Triebel-1983} [VERIFICAR the section]. The
+order is $\min(\seff,\dP+1/2)$, and it is $\dP+1/2$ whenever $\pi \le 2$,
+because then $\seff = s-1/\pi+1/2 > \dP+1/2$.
+\item[(iv)] (The order is exact.) If $g\in C^{\dP+1}[0,1]$, $\dP+1 \le N$,
+and $\jmp{\dP}{g} \ne 0$,
+\[
+  \lim_{J\to\infty}2^{J(2\dP+1)}E_{J,\dP}(g)^{2} \;=\;
+  \Bigl(\frac{\jmp{\dP}{g}}{\dP!}\Bigr)^{2}\kappa_{\dP}^{2} \;>\; 0,
+\]
+with $\kappa_{\dP}$ of Lemma~\ref{lem:seam}(iii). With $\dP = 0$ it is the
+exact order of Proposition~S3.1, with the constant
+$2\jmp{0}{g}^{2}K_{0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In every item, for every $\rho\in\Pz$,
+$E_{J,\dP}(g) \le \norm{\QJ(g-\rho)}$, because
+$\rho+\PiJ(g-\rho)\in\Pz\oplus\WJ$ (the integral of $g-\rho$ is zero, so that
+$\PiJ(g-\rho)\in\WJ$); and
+$\norm{\QJ F}^{2} = \sum_{\lev\ge J}\sum_{\tsl}\inner{F}{\wav{\lev}{\tsl}}^{2}$
+by the completeness of the periodized basis.
+
+\emph{(i).} Take $\rho = \pi_{g}$ of \eqref{eq:pig} (zero if $\dP = 0$) and
+$h = g-\pi_{g}$; since $s > \dP$, $m \ge \dP$ and $g\in C^{\dP}[0,1]$.
+\emph{Interior:} $\pi_{g}$ has degree at most $\dP \le N-1$, so that the
+interior coefficients of $h$ are those of $g$; with the Taylor polynomial $T$
+of $g$ of degree $m \le N-1$ centered at a point $y_{0}$ of the support,
+$|g(y)-T(y)| \le |g|_{s}|y-y_{0}|^{s}/m!$, and each of them is at most
+$(|g|_{s}/m!)\{(L-1)2^{-\lev}\}^{s}\norm{\psi}_12^{-\lev/2}$; with at most
+$2^{\lev}$ of them per level, the tail sum is at most
+$C_{\mathrm{int}}2^{-2Js}$. \emph{Seam:} by Lemma~\ref{lem:bernoulli},
+$\jmp{a}{h} = 0$ for $a < \dP$, and
+$h^{(\dP)} = g^{(\dP)}-\jmp{\dP-1}{g} = g^{(\dP)}-\int_0^1g^{(\dP)}$;
+Lemma~\ref{lem:seam}(i) with $F = h$ and $n = \dP-1$ (for $\dP = 0$, the
+direct bound $|\theta| \le \norm{g}_{\infty}\norm{\psi}_12^{-\lev/2}$ of the
+proof of Proposition~S3.1) gives
+$\norm{\theta^{\seam}_{\lev}(h)}_{\infty} \le
+(\omega_{\dP}/\dP!)\{(L-1)2^{-\lev}\}^{\dP}\norm{\psi}_12^{-\lev/2}$, and with
+at most $L-1$ coefficients per level the tail is at most
+$C_{\seam}2^{-J(2\dP+1)}$.
+
+\emph{(ii).} Let $m+1 = \lceil s\rceil \le \dP$ and
+$\pi' = \sum_{k=1}^{m+1}\jmp{k-1}{g}\Ber{k}/k!\in\mathcal{P}^{0}_{m+1}
+\subseteq\Pz$, the polynomial of Lemma~\ref{lem:bernoulli} with $m+1$ in place
+of $\dP$, which uses only the derivatives up to order $m$. Then
+$h = g-\pi'$ has $\jmp{a}{h} = 0$ for $a \le m$, and
+$h^{(m)} = g^{(m)}-\jmp{m}{g}\Ber{1}-\mathrm{const}$ is $\alpha$-H\"older on
+$[0,1]$ with constant at most $|g|_{s}+|\jmp{m}{g}| \le 2|g|_{s}$, because
+$|x-y| \le |x-y|^{\alpha}$ on $[0,1]$. At the seam, the Taylor polynomials of
+degree $m$ of the two sides coincide, and the remainder, on each side, is at
+most $2|g|_{s}|y|^{s}/m!$; in the interior, the computation of (i). Every
+coefficient of level $\lev$ is then at most
+$(2|g|_{s}/m!)\{(L-1)2^{-\lev}\}^{s}\norm{\psi}_12^{-\lev/2}$, with at most
+$2^{\lev}$ per level.
+
+\emph{(iii).} The seam is that of (i), with
+$\omega_{\dP} \le 2\norm{g^{(\dP)}}_{\infty} < \infty$ by the embedding. The
+interior coefficients of $h$ are those of $g$, and the interior step of the
+proof of Proposition~S3.1 (the extension operator and the characterization of
+$\Besov{s}{\pi}{r}(\R)$, which needs only $N > s$) gives the bound
+$C2^{-2J\seff}$ [VERIFICAR that step].
+
+\emph{(iv).} $E_{J,\dP}(g)^{2} =
+\min_{\rho\in\Pz}\norm{\QJ(h+\pi_{g}-\rho)}^{2}$, and $\pi_{g}-\rho$ runs
+over $\Pz$. By Lemma~\ref{lem:seam}(i) with $F = h\in C^{\dP+1}$, $n = \dP$,
+$\jmp{a}{h} = 0$ for $a < \dP$ and $\jmp{\dP}{h} = \jmp{\dP}{g}$: in the
+coordinate $i = \lev-J$, the seam part of $\QJ h$ is
+$-(\jmp{\dP}{g}/\dP!)2^{-J(\dP+1/2)}\vt{\dP}+e_{J}$, with
+$\norm{e_{J}} = O(2^{-J(\dP+3/2)})$, and the interior part has norm
+$O(2^{-J(\dP+1)})$, both by the bound on $r_{\lev}$. By the same lemma with
+$F = \rho'\in\Pz$, $\QJ\rho'$ is \emph{exactly}
+$-\sum_{a<\dP}c_{a}(\rho')2^{-J(a+1/2)}\vt{a}$ at the seam and zero in the
+interior. Multiplying by $2^{J(\dP+1/2)}$,
+\[
+  2^{J(2\dP+1)}E_{J,\dP}(g)^{2} \;=\; \min_{y\in\R^{\dP}}
+  \Bigl\lVert\frac{\jmp{\dP}{g}}{\dP!}\vt{\dP}+\sum_{a<\dP}y_{a}\vt{a}
+  +O(2^{-J})\Bigr\rVert^{2}+O(2^{-J}),
+\]
+because $y_{a} = c_{a}(\rho')2^{J(\dP-a)}$ runs over $\R^{\dP}$ when $\rho'$
+runs over $\Pz$ (Lemma~\ref{lem:bernoulli}). The distance to a fixed subspace
+of finite dimension is $1$-Lipschitz, and the limit is
+$(\jmp{\dP}{g}/\dP!)^{2}\kappa_{\dP}^{2}$, positive by
+Lemma~\ref{lem:seam}(iii).
+\end{proof}

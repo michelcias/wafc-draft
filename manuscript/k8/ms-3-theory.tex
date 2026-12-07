@@ -304,37 +304,13 @@ with components $\widehat{g}^{(t)}_{\cv\md}$ and fit
 $\widehat{f}^{(t)} = \Amat\chat + \Bmat\thetahat^{(t)}$.
 
 % derivations/06-selecao-limiar.tex, Lema 16 e Corolario 13 (numeracao global); D45.
-% E12.2b: sai o ramo do LASSO coordenado (D139).
-\begin{corollary}[Risk of the thresholded estimator]
-\label{cor:thrisk}
-Let $(\chat,\thetahat)$ be the fit of Corollary~\ref{cor:threshold}, let
-$r_n = \rhoG$, and let $t_n \ge 0$.
-\begin{enumerate}
-\item[(i)] With no further assumption,
-$\sum_{\cv,\md}\lVert\widehat{g}^{(t_n)}_{\cv\md}-\gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2}
-= O_p(r_n^{2} + t_n^{2})$ and
-$\normn{\widehat{f}^{(t_n)}-f}^{2} = O_p(r_n^{2} + t_n^{2})$.
-\item[(ii)] If Assumption~\ref{ass:sep} holds
-and $\limsup_n t_n/\nu_{\min,n} < 1$, then with probability tending to one
-$\mathcal{S} \subseteq \widehat{\mathcal{S}}(t_n)$,
-\[
-  \sum_{\cv,\md}\lVert\widehat{g}^{(t_n)}_{\cv\md}-\gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2}
-  \;\le\; \sum_{\cv,\md}\lVert\widehat{g}_{\cv\md}-\gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2}
-\]
-and
-\[
-  \normn{\widehat{f}^{(t_n)}-f}^{2} \;\le\;
-  \frac{4\Lambda}{\gamma}\normn{\widehat{f}-f_{J_n}}^{2} + 2\normn{\bb}^{2},
-\]
-so that the thresholded estimator keeps the rate $r_n^{2}$ of the fit. If
-moreover $t_n/r_n \to \infty$, then
-$\widehat{\mathcal{S}}(t_n) = \mathcal{S}$ with probability tending to one,
-and the null blocks no longer contribute to the error of the components.
-\end{enumerate}
-\end{corollary}
-
-The corollary prices any threshold; it does not say which one a data-driven
-rule selects. A polynomial term of degree $d_P$ (Section~\ref{sec:tuning})
+% E12.2f (D159): o Corollary 2 desce ao supp como Corollary S7.1.
+This estimator costs nothing in rate: its error, in prediction and for the
+components, is $O_p\{(\rhoG)^{2} + t_n^{2}\}$ with no separation, and under
+Assumption~\ref{ass:sep}, with $\limsup_n t_n/\nu_{\min,n} < 1$, it keeps the
+rate $(\rhoG)^{2}$ of the unthresholded fit (Corollary~S7.1 in the
+Supplementary Material). The result prices any threshold; it does not say
+which one a data-driven rule selects. A polynomial term of degree $d_P$ (Section~\ref{sec:tuning})
 raises the order of approximation of a nonperiodic component in $C^{s}[0,1]$
 from $\min(s, 1/2)$ to $\min(s, d_P + 1/2)$ (Lemma~S8.3); a rate for the
 estimator with it is open (Section~\ref{sec:discussion}).
