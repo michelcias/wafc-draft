@@ -101,7 +101,7 @@ aberta e ainda sem cartão.
 | ~~E11.1f~~, a edição do `10-termo-polinomial.tex` | **fechada** em 2026-12-07: auditoria aplicada, D147, D154; compila limpo; P1 e P2 OK; D155 | opus/high | |
 | ~~E11.2c~~, a aplicação com nove blocos, desenho congelado antes do ajuste (D144) | **fechada** em 2026-12-07: estrutura diferente da do GAM com o mesmo limiar (`nox:doy`); 3,6% a 4,6% melhor que o de 4 blocos; vai ao corpo (D149) | opus/high | |
 | ~~E11.2d~~, limiar sobre o `gam.cv`, `seed_from`, `knots` (D148, D150) | **fechada** em 2026-12-07: com `cv1se` o `gam.cv` limiarizado difere do WAFC, com `cv` coincide; a D149 fica com o relato inteiro (D153) | sonnet/medium | |
-| E11.6, 100 réplicas no escopo da D141 e D151, a linha `poly` com Legendre (D154) | **aberta** na Reserva 13: rodada lançada às 8h14 (`wafc-studies/outputs/e116-*/done`), fim previsto às 18h-19h | sonnet/high | |
+| E11.6, 100 réplicas no escopo da D141 e D151, a linha `poly` com Legendre (D154) | **fechada** (Reserva 13, 08h14 a 20h34): estrutura só na `scale` (+22 pontos), empate nas `snr1`; WAFC/`gam.ad` 0,92 a 0,97; G4 com 33 falhas em 500; D168, pergunta 129 | sonnet/high | |
 | ~~E12.1~~, o esqueleto do `k = 8` e o orçamento de páginas (RV1 §4.4) | **fechada** em 2026-12-07: 38 páginas na classe da SS, folga de 2; a SS fica (D142); D156 a D158 | opus/high | |
 | ~~E12.2b~~, o §3 (Teoria), rascunho | **fechada** em 2026-12-07: 9,31 páginas (8,43 com o Corolário 2 ao supp, D159); total 38,4 de 40 | opus/high | |
 | ~~E12.2a~~, o §2 (Modelo), rascunho | **fechada** em 2026-12-07: 4,00 páginas; total 39,1 de 40 com a D159; D160 | sonnet/high | |
@@ -120,7 +120,7 @@ aberta e ainda sem cartão.
 
 As de 114 e 115 viraram D132 e D133; as de 109 a 113, D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 129; a próxima decisão, D168.
+A próxima pergunta nova é a 130; a próxima decisão, D169.
 
 A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (2026-12-07).
 
@@ -132,10 +132,14 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 - **128 (D158), a marcação da `k = 8`.** A `k = 8` é reescrita por inteiro (D156), então os rascunhos da E12.2
   não levam a marcação de cor contra a `k = 7`; a revisão sai de um `latexdiff` do `ms_7` contra o `ms_8` na
   E12.4. Recomendação: aceitar; a marcação de cor volta da `k = 9` em diante, para as mudanças pontuais.
+- **129 (E11.6), a `mixed` 500 do `gam.ad`.** Nas 17 réplicas sem candidato `k > 5` falho, a razão WAFC/`gam.ad`
+  é 1,021 (o `gam.ad` à frente); nas 70 com falha, 0,929; nas outras quatro combinações fica abaixo de 1 dos dois
+  jeitos. Recomendação: dizê-lo numa frase no S9 e numa oração do §5 (D123: o concorrente não se mostra pior que é);
+  a E12.2e e a E12.2g2 seguem a recomendação até a resposta.
 
 ## 5. Próximo passo
 
-1. **Em curso:** E11.6 (Reserva 13, rodada até ~18h-19h). Depois: E12.2e (§5) e o tempo da aplicação com a máquina ociosa; E12.2g2 (S9), h, i, E12.3b, E12.4.
+1. **Em curso:** E12.2e (§5) e o tempo da aplicação com a máquina ociosa (D152). Depois: E12.2g2 (S9), h, i, E12.3b, E12.4.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
