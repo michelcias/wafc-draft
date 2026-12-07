@@ -42,6 +42,9 @@ o relatório (`docs/revisao-RV1.md`), em português, direto, com números e refe
    bandas (E11.4: entrar ou deixar a lacuna na Discussão); o esqueleto da E12.1 (o que fica no corpo das 40
    páginas, a ordem dos argumentos depois de G1 não passar, D97, D129); o alvo (manter a *Statistica
    Sinica* ou não, e a ordem das reservas).
+   E a pergunta 116 do `ESTADO.md`: o `poly2` (que o G2 aprovou, D124) ou o `poly1` (o único que o lema
+   da E11.1b, `derivations/10-termo-polinomial.tex`, sustenta em taxa) como a opção do artigo, e se a
+   conferência P3 (rodada) vale o custo.
 5. Riscos: o que, se der errado, derruba a submissão; e o teste barato que o antecipa.
 6. O que o plano faz a mais (custo sem efeito na aceitação).
 7. As mudanças de decisão ou de estrutura que você propõe (pode ser nenhuma), cada uma no formato da

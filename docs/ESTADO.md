@@ -84,13 +84,15 @@ aberta e ainda sem cartão.
 | ~~E9.4m~~, o `m` e o `method` do `wafc_competitor` (D122) | **fechada** em 2026-12-06 (sem commit): guarda no `wafc_competitor`, `method` nomeado no compêndio; testes 0 falhas; equivalência do `gam.ad` com diferença 0 | código | |
 | ~~E9.2e~~, diagnóstico da base do intervalo (pergunta 113) | **fechada** em 2026-12-07 às 00h50 (sem commit): sem defeito (o ajuste reproduz o cache com diferença 0); a perda é variância das 15 colunas de escala livres por bloco (`j0 = 4` no Daublet 8) | leitura | |
 | ~~a rota~~ | **Rota A** (D129), 2026-12-07; a E11.5 sai (D130) | autor | |
-| E11.1a, a opção `poly` no produto (código, documentação, testes) | **aberta** em 2026-12-07 às 01h25 na Reserva 14 | opus/high | |
-| E11.1b, o lema do termo polinomial (`derivations/10-termo-polinomial.tex`) | **aberta** em 2026-12-07 às 01h40 na Reserva 15 (xhigh com o sim do autor) | opus/xhigh | |
-| E11.1c, auditoria do lema em contexto novo | | opus/high | E11.1b |
-| E11.2, o Marylebone periódico no compêndio | **aberta** em 2026-12-07 às 01h25 na Reserva 13 | sonnet/high | |
-| E11.3a, velocidade em `n` grande: perfil e desenho (reabre D37, D89) | **aberta** em 2026-12-07 às 01h25 na Reserva 03 | opus/high | |
-| RV1, revisão independente do caminho (parecer, plano, fase 2), pedida pelo autor | cartão pronto; abre quando fecharem E11.1a, E11.1b, E11.2 e E11.3a; sozinha ou só com a E11.1c | opus/max | as quatro em curso |
-| E11.3b, o código do desenho aprovado (`fit-gram.R`) | | sonnet/high | E11.3a, RV1 e o autor |
+| ~~E11.1a~~, a opção `poly` no produto (código, documentação, testes) | **fechada** em 2026-12-07 (sem commit): só documentação e `test-poly.R`; o limiar já trata o bloco inteiro; `poly = 0` idêntico; D131 | opus/high | |
+| ~~E11.1b~~, o lema do termo polinomial (`derivations/10-termo-polinomial.tex`) | **fechada** em 2026-12-07: Lema 20 (peneira `2^{-J(2d+1)}`, exata) e Corolário 17 (taxa com `min(s', 3/2)` só para `d = 1`); `d ≥ 2` conjectura; D136, pergunta 116 | opus/xhigh | |
+| E11.1c, auditoria do lema em contexto novo, mais P1 e P2 e a numeração (D136) | **aberta** em 2026-12-07 na Reserva 13 | opus/high | |
+| ~~E11.1d~~, o `nonzero` só das colunas penalizadas e três arremates (D131) | **fechada** em 2026-12-07: suíte 0 falhas; `poly = 0` idêntico; D134 | sonnet/medium | |
+| ~~E11.2b~~, o `fetch.R` e o `prepare.R --check` (D132) | **fechada** em 2026-12-07: digests conferem, `--check` idêntico nos dois `.rds`; D135 | sonnet/medium | |
+| ~~E11.2~~, o Marylebone periódico no compêndio | **fechada** em 2026-12-07 (sem commit): reproduz o E9.3b a 1e-13; tabelas e figura em `wafc-studies/results/application/`; falta o `--check` de ponta a ponta (pergunta 114) | sonnet/high | |
+| ~~E11.3a~~, velocidade em `n` grande: perfil e desenho (reabre D37, D89) | **fechada** em 2026-12-07: 90% a 96% do tempo no `grpreg`; a Gram reproduz a 1e-13 e é 55 a 168 vezes mais rápida; desenho em `docs/desenho-E11.3.md` (pergunta 115) | opus/high | |
+| RV1, revisão independente do caminho (parecer, plano, fase 2), pedida pelo autor | **aberta** em 2026-12-07 na Reserva 15, ao lado só da E11.3b e da E11.1c | opus/max | |
+| E11.3b, o código do desenho aprovado (`fit-gram.R`, D133) | **aberta** em 2026-12-07 na Reserva 14 | sonnet/high | |
 | E11.4a, bandas: desenho e medição da cobertura | | opus/high | RV1 |
 | E11.4b, bandas: código, se a cobertura passar a entrada | | sonnet/high | E11.4a |
 | E11.6, produção de 100 réplicas das linhas e células novas | | script; aviso do autor | E11.1a (e E11.4b, se entrar) |
@@ -103,15 +105,22 @@ aberta e ainda sem cartão.
 
 ## 4. Perguntas que pedem o autor
 
-As de 109 a 113 viraram D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
+As de 114 e 115 viraram D132 e D133; as de 109 a 113, D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 114; a próxima decisão, D131.
+A próxima pergunta nova é a 117; a próxima decisão, D137.
 
-Nenhuma aberta.
+- **116 (E11.1b), `poly2` ou `poly1` como a opção do artigo.** O G2 aprovou o `poly2` (D124): na
+  `trend`, 1,09 e 1,14, enquanto o `poly1` falhou por pouco (1,297 e 1,340 contra 1,29 e 1,31). O lema
+  prova a taxa só para `d = 1` (os polinômios ficam quase colineares com as ondaletas, e o custo cresce
+  com `d`); com `d = 2` a vantagem do G2 seria de amostra finita, e a conjectura diz que `d ≥ 2` não ganha
+  taxa e perde no periódico suave. Recomendação do orquestrador: manter o `poly = d` como opção com `d`
+  escolhido pelo usuário, o artigo recomenda `d = 2` pelo G2 e diz que a taxa está provada para `d = 1`
+  (com `d = 2` como conjectura, Observação 5); a conferência P3 (LASSO com ruído, `poly` 0, 1 e 2, `n`
+  crescente) decide se a frase fica. A RV1 opina antes.
 
 ## 5. Próximo passo
 
-1. **Em curso:** E11.1a, E11.1b, E11.2, E11.3a (Rota A, D129).
+1. **Em curso:** RV1 (Reserva 15, opus/max), E11.3b (Reserva 14), E11.1c (Reserva 13). Depois da RV1, o caminho dela (mandato do autor).
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
