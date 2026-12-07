@@ -84,11 +84,11 @@ aberta e ainda sem cartão.
 | ~~E9.4m~~, o `m` e o `method` do `wafc_competitor` (D122) | **fechada** em 2026-12-06 (sem commit): guarda no `wafc_competitor`, `method` nomeado no compêndio; testes 0 falhas; equivalência do `gam.ad` com diferença 0 | código | |
 | ~~E9.2e~~, diagnóstico da base do intervalo (pergunta 113) | **fechada** em 2026-12-07 às 00h50 (sem commit): sem defeito (o ajuste reproduz o cache com diferença 0); a perda é variância das 15 colunas de escala livres por bloco (`j0 = 4` no Daublet 8) | leitura | |
 | ~~a rota~~ | **Rota A** (D129), 2026-12-07; a E11.5 sai (D130) | autor | |
-| E11.1a, a opção `poly` no produto (código, documentação, testes) | **aberta** em 2026-12-07 | opus/high | |
-| E11.1b, o lema do termo polinomial (`derivations/10-*.tex`) | pronta; esforço xhigh pede o sim do autor | opus/xhigh | |
+| E11.1a, a opção `poly` no produto (código, documentação, testes) | **aberta** em 2026-12-07 às 01h25 na Reserva 14 | opus/high | |
+| E11.1b, o lema do termo polinomial (`derivations/10-termo-polinomial.tex`) | **aberta** em 2026-12-07 às 01h40 na Reserva 15 (xhigh com o sim do autor) | opus/xhigh | |
 | E11.1c, auditoria do lema em contexto novo | | opus/high | E11.1b |
-| E11.2, o Marylebone periódico no compêndio | **aberta** em 2026-12-07 | sonnet/high | |
-| E11.3a, velocidade em `n` grande: perfil e desenho (reabre D37, D89) | **aberta** em 2026-12-07 | opus/high | |
+| E11.2, o Marylebone periódico no compêndio | **aberta** em 2026-12-07 às 01h25 na Reserva 13 | sonnet/high | |
+| E11.3a, velocidade em `n` grande: perfil e desenho (reabre D37, D89) | **aberta** em 2026-12-07 às 01h25 na Reserva 03 | opus/high | |
 | E11.3b, o código do desenho aprovado (`fit-gram.R`) | | sonnet/high | E11.3a e o autor |
 | E11.4a, bandas: desenho e medição da cobertura | | opus/high | uma vaga (depois da E11.1a, que mexe em `wafc/R/`) |
 | E11.4b, bandas: código, se a cobertura passar a entrada | | sonnet/high | E11.4a |
@@ -110,7 +110,7 @@ Nenhuma aberta.
 
 ## 5. Próximo passo
 
-1. **Em curso:** E11.1a, E11.2, E11.3a (Rota A, D129). **Autor:** o sim para o esforço xhigh da E11.1b.
+1. **Em curso:** E11.1a, E11.1b, E11.2, E11.3a (Rota A, D129).
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
