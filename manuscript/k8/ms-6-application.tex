@@ -1,0 +1,105 @@
+% RASCUNHO E12.2d (2026-12-07): o §6 (Application) da k = 8, pelo esqueleto
+% (docs/esqueleto-k8.md §1, §3; D149, D150, D152, D153, D156, D158). Pela RV1 R1 o texto final
+% e do autor. Base: docs/desenho-E11.2c.md (o desenho congelado e o criterio), wafc/cache/e112c/
+% (E11.2c, E11.2d), manuscript/k7/ms-6-application.tex:4-70. Lista de conferencia em
+% docs/handoff-E12.2d.md. Sem marcacao de cor (D158).
+% Tabelas e figura geradas: manuscript/k8/tables/make-app.R, manuscript/k8/figures/make-app.R.
+% O tempo (D152) espera a medicao com a maquina ociosa, depois da E11.6: \apptime{<linha>}.
+\providecommand{\apptime}[1]{[time]}
+\section{Application}
+\label{sec:application}
+
+\subsection{Data, model, and evaluation}
+\label{sec:app-data}
+
+% k7/ms-6-application.tex:7-21, encurtado; o degrau de 2003 sai (RV1 §4.4).
+At a roadside site the total oxidant $\mathrm{OX} = \mathrm{NO_2} +
+\mathrm{O_3}$ is close to linear in the nitrogen oxides NOx: the intercept is
+the regional background, and the slope estimates the fraction of NOx emitted
+directly as $\mathrm{NO_2}$ \citep[Section~2.3]{Clapp-Jenkin-2001}
+\citep[Section~2.4]{Carslaw-Beevers-2005}, about 10\% at Marylebone Road,
+London, before 2002 \citep{Carslaw-2005}. We use the 57,153 hours from 1998
+to 2004 of site MY1 of the Automatic Urban and Rural Network
+\citep{Defra-UKAIR-2026}, with the wind at 10~m of the ERA5 reanalysis
+\citep{Hersbach-2020,Hersbach-ERA5-2023} retrieved through Open-Meteo
+\citep{Zippenfenig-OpenMeteo-2024}, and fit
+% docs/desenho-E11.2c.md §1.
+\begin{equation}
+  \label{eq:app-model}
+  \mathrm{OX} = \fcoef{1}(\bU) + \fcoef{2}(\bU)\,\mathrm{NOx}
+  + \fcoef{3}(\bU)\,\mathrm{WS} + \varepsilon, \qquad
+  \bU = (\mathrm{WD}, \mathrm{HR}, \mathrm{DOY}),
+\end{equation}
+with NOx in units of 100~ppb, so that $\fcoef{2}$ reads as a percentage, the
+wind speed WS in m/s, and the wind direction, the hour, and the day of the
+year as periodic modulators: nine blocks, written as \texttt{nox:doy} for
+$\gcomp{2}{3}$. The model, the methods, and the rule for reading the
+structure were fixed in a time-stamped document before the first fit
+(Section~S10).
+% AUTOR: o desenho congelado as 06:59 de 2026-12-07 (correcao de redacao as 07:01), o primeiro
+% ajuste as 07:02 (diario, E11.2c). A hora no texto, ou so no S10?
+
+% desenho §3 e §4; o limiar sobre o gam.cv e a extensao da D150.
+Splits are by weeks: 20 partitions hold out 30\% of the 358 weeks, and the
+training weeks form 10 folds. The WAFC chooses $(J,\pen)$, $J \in
+\{2,3,4\}$, and the threshold by both rules of Section~\ref{sec:threshold}.
+The splines are the cyclic ones of \texttt{mgcv}
+\citep{Wood-2017,Wood-mgcv-2025}, with $k \le 80$ per modulator chosen by
+REML, by GCV, or by cross-validation, and the REML fit with AR(1) errors. The
+same threshold on their block norms gives the structure of the REML spline
+and, as an extension decided after the fits, of the cross-validated one. A
+block is kept, or set to zero, when it is so in at least 18, or at most 2,
+of the 20 partitions, and the rule $t_{\rm 1se}$ decides.
+
+\subsection{Structure}
+\label{sec:app-structure}
+
+% e112c-gthrcv.csv (Tabela 4); D153 (i) a (v).
+\input{k8/tables/tab-app-struct}
+
+Under $t_{\rm 1se}$ (Table~\ref{tab:app-struct}) the WAFC keeps the
+background along the three modulators and the slope along the hour, sets the
+modulation of the slope and of the wind speed by the wind direction to zero,
+although the street canyon suggested both, and leaves \texttt{nox:doy},
+\texttt{ws:hr} and \texttt{ws:doy} undecided. On the whole sample it sets
+\texttt{nox:doy} and \texttt{ws:hr} to zero, which both thresholded splines
+keep. Under $t_{\min}$ the thresholded cross-validated spline reaches the
+structure of the WAFC. The slope along the day of the year is kept in 9, 15
+and 19 of the 20 partitions by the WAFC and by the cross-validated and the
+REML splines, undecided in the first two.
+% D153 diz "instavel nos tres"; pelo criterio congelado (>= 18 de 20) o 19 do gam.reml e
+% "mantido estavel". O texto segue o criterio (handoff, pergunta 1). Along the hour (Figure~\ref{fig:app})
+the slope moves over 4.3 percentage points, lowest at night, as
+\citet[Section~2.3]{Clapp-Jenkin-2001} describe.
+% wafc-split00.rds, wafc.cv1se: amplitude do nox:hr 4.32, minimo na hora 0.
+
+\begin{figure}[tp]\centering
+\includegraphics[width=\textwidth]{k8/figures/fig-app}
+\caption{Marylebone Road, the nine-block model: the components of the
+background (top, ppb), of the slope on NOx (middle, percent of NOx) and of
+the coefficient of the wind speed (bottom, ppb per m/s) along each modulator.
+Solid: the WAFC with $t_{\rm 1se}$, whole sample; dashed: with $t_{\min}$;
+dotted: the spline with $k$ chosen by cross-validation, without threshold;
+band: the range of the WAFC with $t_{\rm 1se}$ over the 20 partitions, zero
+where a block is set to zero.}
+\label{fig:app}
+\end{figure}
+
+\subsection{Prediction and cost}
+\label{sec:app-pred}
+
+% e112c-splits.csv (Tabela 5); Nadeau-Bengio com n2/n1 medio das unidades (lista de conferencia).
+\input{k8/tables/tab-app-pred}
+
+On the held-out weeks (Table~\ref{tab:app-pred}) the WAFC with $t_{\min}$
+predicts as well as the best spline, the cross-validated one: 13.02 against
+13.08~ppb, a paired difference of $-0.06$ with standard error 0.06
+\citep{Nadeau-Bengio-2003}. With $t_{\rm 1se}$ it is 2.3\% behind. The
+nine-block WAFC predicts 3.6\% and 4.6\% better than the four-block model,
+the background and the slope modulated by the wind direction and the hour,
+and the REML spline 5.2\% worse.
+% 5.2: a razao media e 1.052486 (o diario da E11.2c diz 5,3%, arredondando 1.0525). A fit of the WAFC takes
+\apptime{wafc9.1se}~s with the Gram engine of Section~\ref{sec:solver}, on
+an idle machine, against \apptime{gam9.cv}~s for the cross-validated spline.
+Section~S10 adds the tuning choices, the four-block model, and Beijing, where
+the WAFC is 2.0\% to 2.6\% behind the cross-validated spline.

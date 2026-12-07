@@ -1,0 +1,57 @@
+% RASCUNHO E12.2d (2026-12-07): o fecho da k = 8 (Supplementary Materials, Acknowledgements),
+% pelo esqueleto (docs/esqueleto-k8.md §1; D95, D139, D156, D158). Pela RV1 R1 o texto final e
+% do autor. Base: manuscript/k7/ms-8-back.tex. Sem marcacao de cor (D158).
+% O que muda: o paragrafo do supp segue a ordem S1 a S10 da k = 8 (sem o lasso coordenado, D139;
+% com o modelo de quatro blocos e a Beijing no S10, D156); as atribuicoes cobrem o §6 e o S10;
+% a declaracao de IA da D95 numa frase, com o texto a espera da resposta da revista (pergunta 117).
+\section*{Supplementary Materials}
+
+The online Supplementary Material contains the proofs of the results stated
+in the paper, with the lemmas they use, the slow rate, and the polynomial
+term; the methods, test functions, and further results of the simulation
+study; and, for the application, the tuning choices, the four-block model,
+and a second application, to data from Beijing.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Acknowledgements}
+
+Write the acknowledgements here.
+% D95: o uso de IA declarado aqui, numa frase. ESPERA a resposta da Statistica Sinica
+% (pergunta 117): a redacao abaixo e proposta e muda com a politica da revista.
+% [ESPERA pergunta 117]
+The authors used Claude (Anthropic), a large language model, to draft text and
+code and to check derivations and numbers, and take full responsibility for
+the content.
+\par
+% E5h (k = 5): as atribuicoes que as licencas dos dados pedem, copiadas como os
+% licenciadores as dao (wafc-studies/data/README.md); por isso "licenced" fica na grafia
+% britanica. A da UCI fica: a Beijing esta no S10 (D156).
+
+The data of Section~\ref{sec:application} and of Section~S10 of the
+Supplementary Material are used under the following attributions.
+\copyright{} Crown 2026 copyright Defra via uk-air.defra.gov.uk, licenced
+under the Open Government Licence (OGL). Generated using or contains
+modified Copernicus Climate Change Service information 2026. Neither the
+European Commission nor ECMWF is responsible for any use that may be made of
+the Copernicus information or data it contains. Hourly ERA5 wind data were
+retrieved through the Open-Meteo historical weather API
+\citetext{\citealp{Zippenfenig-OpenMeteo-2024}; \url{https://open-meteo.com/}},
+licensed under CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/});
+the instantaneous values were linearly interpolated to the middle of each
+hour. Beijing Multi-Site Air Quality data, UCI Machine Learning Repository
+(\url{https://doi.org/10.24432/C5RK5G}), licensed under CC BY 4.0
+(\url{https://creativecommons.org/licenses/by/4.0/}); only the site Dongsi is
+used.
+\par
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibhang=1.7pc
+\bibsep=2pt
+\fontsize{9}{14pt plus.8pt minus .6pt}\selectfont
+\renewcommand\bibname{\large \bf References}
+\expandafter\ifx\csname
+natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL}\fi
