@@ -1,0 +1,20 @@
+% Tabela 1 da k = 8, gerada por manuscript/k8/tables/make-sim.R (E12.2e). Nao editar a mao.
+\begin{table}[!tb]
+\caption{Simulation, 100 replicates per cell. (a) Root mean squared error of prediction at $n = 1000$ (standard errors at most 0.010); (b) mean over the replicates of the ratio of the error of the WAFC to that of GAM (REML). The adaptive GAM is run in two cells, over the 93 and 92 replicates in which it fits; the larger model is run at $n = 1000$ only.}
+\label{tab:sim-pred}\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccc}\hline
+ & Smooth & Uneven & Inhomog. & Mixed & Larger & Null \\ \hline
+\multicolumn{7}{l}{(a) Prediction error, $n = 1000$} \\
+WAFC & 0.165 & 0.247 & 0.768 & 0.820 & 1.458 & 0.0301 \\
+GAM (REML) & 0.131 & 0.224 & 0.836 & 0.854 & 1.498 & 0.0481 \\
+GAM (GCV) & 0.144 & 0.222 & 0.785 & -- & -- & 0.0699 \\
+GAM (adaptive) & -- & -- & 0.837 & 0.864 & -- & -- \\
+Block lasso (KP) & 0.175 & 0.263 & 0.796 & 1.015 & 1.585 & 0.0649 \\
+B-spline group lasso & 0.208 & 0.308 & 0.941 & 0.975 & 1.602 & 0.0453 \\
+Oracle support & 0.157 & 0.234 & 0.748 & 0.758 & 1.341 & 0.0302 \\
+\hline
+\multicolumn{7}{l}{(b) WAFC over GAM (REML)} \\
+$n = 500$ & 1.25 & 1.11 & 0.93 & 0.97 & -- & 0.68 \\
+$n = 1000$ & 1.27 & 1.11 & 0.92 & 0.96 & 0.97 & 0.67 \\
+$n = 2000$ & 1.18 & 1.14 & 1.02 & 1.06 & -- & 0.70 \\
+\hline\end{tabular}\end{table}

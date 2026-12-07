@@ -4,8 +4,6 @@
 % (E11.2c, E11.2d), manuscript/k7/ms-6-application.tex:4-70. Lista de conferencia em
 % docs/handoff-E12.2d.md. Sem marcacao de cor (D158).
 % Tabelas e figura geradas: manuscript/k8/tables/make-app.R, manuscript/k8/figures/make-app.R.
-% O tempo (D152) espera a medicao com a maquina ociosa, depois da E11.6: \apptime{<linha>}.
-\providecommand{\apptime}[1]{[time]}
 \section{Application}
 \label{sec:application}
 
@@ -98,8 +96,9 @@ predicts as well as the best spline, the cross-validated one: \numAppRmseWafcMin
 nine-block WAFC predicts \numAppNineGainOnese\% and \numAppNineGainMin\% better than the four-block model,
 the background and the slope modulated by the wind direction and the hour,
 and the REML spline \numAppNineRemlLoss\% worse.
-% 5.2: a razao media e 1.052486 (o diario da E11.2c diz 5,3%, arredondando 1.0525). A fit of the WAFC takes
-\apptime{wafc9.1se}~s with the Gram engine of Section~\ref{sec:solver}, on
-an idle machine, against \apptime{gam9.cv}~s for the cross-validated spline.
+% 5.2: a razao media e 1.052486 (o diario da E11.2c diz 5,3%, arredondando 1.0525).
+A fit of the WAFC takes
+\numAppTimeWafc~s with the Gram engine of Section~\ref{sec:solver}, on
+an idle machine, against \numAppTimeGamCv~s for the cross-validated spline.
 Section~S10 adds the tuning choices, the four-block model, and Beijing, where
 the WAFC is \numBeijingBehindLow\% to \numBeijingBehindHigh\% behind the cross-validated spline.

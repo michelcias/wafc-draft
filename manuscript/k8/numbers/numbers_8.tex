@@ -55,9 +55,77 @@
 \newcommand{\numAppNineGainMin}{4.6}
 % wafc/cache/e112c/e112c-splits.csv, gam.reml / four.gam.reml
 \newcommand{\numAppNineRemlLoss}{5.2}
+% wafc-studies/results/application/tables/time-marylebone.csv, mediana de seconds, wafc9.1se
+\newcommand{\numAppTimeWafc}{4.98}
+% wafc-studies/results/application/tables/time-marylebone.csv, mediana de seconds, gam9.cv
+\newcommand{\numAppTimeGamCv}{9.38}
 % wafc-studies/results/application/tables/prediction-beijing.heat.csv razao ao melhor spline, menor
 \newcommand{\numBeijingBehindLow}{2.2}
 % wafc-studies/results/application/tables/prediction-beijing.heat.csv razao ao melhor spline, maior
 \newcommand{\numBeijingBehindHigh}{2.6}
-% D152: o tempo por ajuste, provisorio ate a medicao com a maquina ociosa.
-\newcommand{\apptime}[1]{[TEMPO]}
+% results/tables/core/replicates.csv, 1 - media wafc.cv1se/gam.reml, inhomogeneous, n = 1000
+\newcommand{\numSimInhRemlGain}{8}
+% results/tables/core/replicates.csv, media wafc.cv1se/oracle - 1, inhomogeneous, n = 1000
+\newcommand{\numSimInhOracle}{3}
+% results/tables/core/replicates.csv, 1 - media wafc.cv1se/gam.reml, mixed, n = 1000
+\newcommand{\numSimMixRemlGain}{4}
+% results/tables/core/replicates.csv, media wafc.cv1se/oracle - 1, mixed, n = 1000
+\newcommand{\numSimMixOracle}{8}
+% results/tables/core/replicates.csv, media wafc.cv1se/gam.reml - 1, smooth, n = 1000
+\newcommand{\numSimSmoothLoss}{27}
+% results/tables/core/replicates.csv, media wafc.cv1se/gam.reml - 1, uneven, n = 1000
+\newcommand{\numSimUnevenLoss}{11}
+% results/tables/core/summary.csv exact_support, wafc.cv1se, inhomogeneous, n = 500
+\newcommand{\numSimExactInhMid}{91}
+% results/tables/core/summary.csv exact_support, wafc.cv1se, mixed, n = 500
+\newcommand{\numSimExactMixMid}{84}
+% results/tables/arms/replicates.csv media wafc.cv1se/gam.reml - 1, as duas snr1
+\newcommand{\numSimWeakLoss}{5}
+% results/tables/arms/replicates.csv menor media wafc.cv1se/gam.reml, urho e xu
+\newcommand{\numSimArmLow}{0.92}
+% results/tables/arms/replicates.csv maior media wafc.cv1se/gam.reml, urho e xu
+\newcommand{\numSimArmHigh}{0.96}
+% wafc-studies/outputs/e116-g4/ratios.csv menor ratio
+\newcommand{\numSimAdRatioLow}{0.92}
+% wafc-studies/outputs/e116-g4/ratios.csv maior ratio
+\newcommand{\numSimAdRatioHigh}{0.97}
+% wafc-studies/outputs/e116-g4/ratios.csv menor fail_lo
+\newcommand{\numSimAdImputedLow}{0.91}
+% wafc-studies/outputs/e116-g4/ratios.csv maior fail_hi
+\newcommand{\numSimAdImputedHigh}{0.97}
+% wafc-studies/outputs/e116-g4/ratios.csv failed, inhomogeneous, n = 500
+\newcommand{\numSimAdFailInhA}{3}
+% wafc-studies/outputs/e116-g4/ratios.csv failed, inhomogeneous, n = 1000
+\newcommand{\numSimAdFailInhB}{7}
+% wafc-studies/outputs/e116-g4/ratios.csv failed, inhomogeneous, n = 2000
+\newcommand{\numSimAdFailInhC}{2}
+% wafc-studies/outputs/e116-g4/ratios.csv failed, mixed, n = 500
+\newcommand{\numSimAdFailMixA}{13}
+% wafc-studies/outputs/e116-g4/ratios.csv failed, mixed, n = 1000
+\newcommand{\numSimAdFailMixB}{8}
+% e116-g4/tables, mixed 500, replicas com gam.ad ajustado e sem k > 5 falho
+\newcommand{\numSimAdCleanCount}{17}
+% idem, media wafc.cv1se/gam.ad
+\newcommand{\numSimAdCleanRatio}{1.02}
+% wafc-studies/outputs/e116-g1/structure.csv scale, bsgl.cv
+\newcommand{\numSimLargeMinExactBsgl}{79}
+% wafc-studies/outputs/e116-g1/structure.csv scale, wafc.g1.cv
+\newcommand{\numSimLargeMinExactWafc}{72}
+% wafc-studies/outputs/e116-g1/pairs.csv R = 100, regra da celula, menor
+\newcommand{\numSimThrRatioLow}{0.89}
+% wafc-studies/outputs/e116-g1/pairs.csv R = 100, regra da celula, maior
+\newcommand{\numSimThrRatioHigh}{0.98}
+% wafc-studies/outputs/e116-g2/ratios.csv piso do menor ratio do wafc.cv1se na trend
+\newcommand{\numSimTrendZeroTimes}{4}
+% results/tables/core/summary.csv e scale, menor time_median do WAFC, n = 1000
+\newcommand{\numSimTimeWafcLow}{40}
+% results/tables/core/summary.csv e scale, maior time_median do WAFC, n = 1000
+\newcommand{\numSimTimeWafcHigh}{79}
+% results/tables/core/summary.csv menor time_median do gam.reml, (3,2)
+\newcommand{\numSimTimeRemlLow}{41}
+% results/tables/core/summary.csv maior time_median do gam.reml, (3,2)
+\newcommand{\numSimTimeRemlHigh}{47}
+% results/tables/core/summary.csv gam.reml, mixed 1000
+\newcommand{\numSimTimeRemlMixed}{430}
+% results/tables/scale/summary.csv, gam.reml, n = 1000
+\newcommand{\numSimTimeRemlLarge}{440}

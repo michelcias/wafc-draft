@@ -4,8 +4,9 @@
 ##   e112c-gthrcv.csv   o mesmo com o gam.cv limiarizado (extensao declarada, D150)
 ##   e112c-splits.csv   o RMSE de teste por particao (nove blocos; e os de quatro, pareados)
 ##   gthr.cv-splitNN.rds o RMSE de teste do gam.cv limiarizado por particao (so ele nao esta num CSV)
-## Escreve tab-app-struct.tex e tab-app-pred.tex nesta pasta. O tempo (D152) fica no
-## lugar marcado \apptime{...}: medido depois, com a maquina ociosa e o motor dito.
+## Escreve tab-app-struct.tex e tab-app-pred.tex nesta pasta. O tempo (D152) e a mediana
+## das particoes de wafc-studies/results/application/tables/time-marylebone.csv
+## (wafc/scripts/24-app-time.R: maquina ociosa, WAFC com o motor da Gram).
 ## Uso (da raiz do repositorio ou de qualquer pasta):
 ##   Rscript manuscript/k8/tables/make-app.R
 args <- commandArgs(trailingOnly = FALSE)
@@ -98,20 +99,28 @@ R <- list(
   list("", "WAFC, $t_{\\min}$", spl[["four.wafc.cv"]], "wafc4.min"),
   list("", "GAM (REML)", spl[["four.gam.reml"]], "gam4.reml"))
 is_spline9 <- c(FALSE, FALSE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE)
+tim <- utils::read.csv(file.path(root, "wafc-studies", "results", "application", "tables",
+                                 "time-marylebone.csv"), stringsAsFactors = FALSE)
+keys <- vapply(R, function(r) r[[4L]], "")
+stopifnot(setequal(tim[["row"]], keys), all(tim[["same_choice"]]), all(tim[["load_before"]] < 3),
+          all(table(tim[["row"]]) == 3L))
+time_s <- vapply(keys, function(k) {
+  sub("\\.$", "", formatC(stats::median(tim[["seconds"]][tim[["row"]] == k]),
+                          digits = 3L, format = "fg", flag = "#"))
+}, "")
 rows5 <- character(length(R))
 for (i in seq_along(R)) {
   x <- R[[i]][[3L]]
   wins <- if (is_spline9[i]) "--" else sprintf("%d", sum(x < best))
-  rows5[i] <- sprintf("%s & %s & %.2f & %.3f & %s & \\apptime{%s} \\\\",
+  rows5[i] <- sprintf("%s & %s & %.2f & %.3f & %s & %s \\\\",
                       R[[i]][[1L]], R[[i]][[2L]], mean(x), mean(x / best), wins,
-                      R[[i]][[4L]])
+                      time_s[i])
 }
 rows5[9L] <- paste0("\\hline ", rows5[9L])
 tab5 <- c(
   "% Tabela 5 da k = 8 (E12.2d), gerada por manuscript/k8/tables/make-app.R de",
   "% wafc/cache/e112c/e112c-splits.csv e gthr.cv-splitNN.rds (E11.2c, E11.2d). Nao editar a mao.",
-  "% O tempo (D152) espera a medicao com a maquina ociosa: \\apptime{<linha>} marca o lugar.",
-  "\\providecommand{\\apptime}[1]{[time]}",
+  "% Tempo: mediana das particoes 1 a 3, wafc-studies/results/application/tables/time-marylebone.csv.",
   "\\begin{table}[tp]",
   paste0("\\caption{Marylebone Road: test RMSE (ppb) over 20 partitions; mean ",
          "ratio to the best nine-block spline; partitions below it; time per fit.}"),

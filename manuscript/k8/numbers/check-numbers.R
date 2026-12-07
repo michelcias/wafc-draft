@@ -39,6 +39,10 @@ allow <- list(
   "ms-2-model.tex" = "1993",                             # chave de citacao
   "ms-3-theory.tex" = "1000",                            # o n do exemplo (rem:wide)
   "ms-4-computation.tex" = c("5000", "1000"),            # regra do motor auto (D133)
+  ## §5: o desenho da simulacao (wafc-studies/config/): n, teste, constantes, ruido da null,
+  ## as 100 replicas
+  "ms-5-simulation.tex" = c("250", "500", "1000", "2000", "100", "10900",
+                            "3 of 16", "6 of 24", "0.9"),
   ## Carslaw 2005 (10% antes de 2002); o desenho (periodo, 30%); a unidade (100 ppb)
   "ms-6-application.tex" = c("10\\%", "30\\%", "100", "1998", "2002", "2004"),
   "ms-8-back.tex" = c("2026", "4.0", "1.7"),             # atribuicao, licenca, \bibhang

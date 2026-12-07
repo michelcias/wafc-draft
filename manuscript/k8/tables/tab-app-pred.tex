@@ -1,21 +1,20 @@
 % Tabela 5 da k = 8 (E12.2d), gerada por manuscript/k8/tables/make-app.R de
 % wafc/cache/e112c/e112c-splits.csv e gthr.cv-splitNN.rds (E11.2c, E11.2d). Nao editar a mao.
-% O tempo (D152) espera a medicao com a maquina ociosa: \apptime{<linha>} marca o lugar.
-\providecommand{\apptime}[1]{[time]}
+% Tempo: mediana das particoes 1 a 3, wafc-studies/results/application/tables/time-marylebone.csv.
 \begin{table}[tp]
 \caption{Marylebone Road: test RMSE (ppb) over 20 partitions; mean ratio to the best nine-block spline; partitions below it; time per fit.}
 \label{tab:app-pred}\centering\small
 \begin{tabular}{llcccc}\hline
 Model & Method & RMSE & Ratio & Wins & Time (s) \\ \hline
-Nine blocks & WAFC, $t_{\rm 1se}$ & 13.38 & 1.023 & 3 & \apptime{wafc9.1se} \\
- & WAFC, $t_{\min}$ & 13.02 & 0.995 & 16 & \apptime{wafc9.min} \\
- & GAM (REML) & 14.36 & 1.098 & -- & \apptime{gam9.reml} \\
- & GAM (GCV) & 14.37 & 1.098 & -- & \apptime{gam9.gcv} \\
- & GAM (CV) & 13.08 & 1.000 & -- & \apptime{gam9.cv} \\
- & GAM (AR1) & 14.05 & 1.074 & -- & \apptime{gam9.ar1} \\
- & GAM (CV), $t_{\rm 1se}$ & 13.33 & 1.019 & 0 & \apptime{gam9.cv.1se} \\
- & GAM (CV), $t_{\min}$ & 13.08 & 1.000 & 7 & \apptime{gam9.cv.min} \\
-\hline Four blocks & WAFC, $t_{\rm 1se}$ & 13.89 & 1.062 & 0 & \apptime{wafc4.1se} \\
- & WAFC, $t_{\min}$ & 13.65 & 1.043 & 0 & \apptime{wafc4.min} \\
- & GAM (REML) & 13.64 & 1.043 & 0 & \apptime{gam4.reml} \\
+Nine blocks & WAFC, $t_{\rm 1se}$ & 13.38 & 1.023 & 3 & 4.98 \\
+ & WAFC, $t_{\min}$ & 13.02 & 0.995 & 16 & 4.92 \\
+ & GAM (REML) & 14.36 & 1.098 & -- & 3.53 \\
+ & GAM (GCV) & 14.37 & 1.098 & -- & 12.8 \\
+ & GAM (CV) & 13.08 & 1.000 & -- & 9.38 \\
+ & GAM (AR1) & 14.05 & 1.074 & -- & 4.75 \\
+ & GAM (CV), $t_{\rm 1se}$ & 13.33 & 1.019 & 0 & 10.4 \\
+ & GAM (CV), $t_{\min}$ & 13.08 & 1.000 & 7 & 10.4 \\
+\hline Four blocks & WAFC, $t_{\rm 1se}$ & 13.89 & 1.062 & 0 & 1.70 \\
+ & WAFC, $t_{\min}$ & 13.65 & 1.043 & 0 & 1.70 \\
+ & GAM (REML) & 13.64 & 1.043 & 0 & 0.839 \\
 \hline\end{tabular}\end{table}

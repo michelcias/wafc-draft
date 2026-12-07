@@ -1,0 +1,17 @@
+% Tabela 2 da k = 8, gerada por manuscript/k8/tables/make-sim.R (E12.2e). Nao editar a mao.
+\begin{table}[!tb]
+\caption{The structure under the same threshold, $n = 1000$, 100 replicates: frequency of the exact structure and mean number of null blocks kept.}
+\label{tab:sim-struct}\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{llcccccc}\hline
+ & & \multicolumn{2}{c}{Larger} & \multicolumn{2}{c}{Inhom., ratio 1} & \multicolumn{2}{c}{Mixed, ratio 1} \\
+Method & Rule & Exact & Null & Exact & Null & Exact & Null \\ \hline
+WAFC & $t_{\rm 1se}$ & 0.65 & 0.00 & 0.06 & 0.01 & 0.07 & 0.02 \\
+ & $t_{\min}$ & 0.72 & 0.93 & 0.62 & 0.59 & 0.47 & 1.67 \\
+GAM (REML) & $t_{\rm 1se}$ & 0.43 & 0.00 & 0.03 & 0.00 & 0.00 & 0.00 \\
+ & $t_{\min}$ & 0.00 & 6.53 & 0.18 & 1.00 & 0.00 & 4.97 \\
+B-spline group lasso & $t_{\rm 1se}$ & 0.40 & 0.00 & 0.03 & 0.00 & 0.04 & 0.00 \\
+ & $t_{\min}$ & 0.79 & 0.46 & 0.63 & 0.39 & 0.48 & 1.45 \\
+Block lasso (KP) & $t_{\rm 1se}$ & 0.33 & 0.00 & 0.07 & 0.00 & 0.08 & 0.00 \\
+ & $t_{\min}$ & 0.68 & 1.17 & 0.62 & 0.53 & 0.45 & 1.42 \\
+WAFC, no threshold & -- & 0.00 & 17.65 & 0.00 & 2.84 & 0.00 & 9.63 \\
+\hline\end{tabular}\end{table}

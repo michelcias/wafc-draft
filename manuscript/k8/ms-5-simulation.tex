@@ -1,0 +1,144 @@
+% RASCUNHO E12.2e (2026-12-07): o §5 (Simulation) da k = 8, pelo esqueleto
+% (docs/esqueleto-k8.md §1, §4; D97, D115, D123, D124, D126, D141, D151, D152, D158, D161, D168,
+% pergunta 129). Pela RV1 R1 o texto final e do autor. Base: manuscript/k7/ms-5-simulation.tex,
+% a producao E4.4 (results/tables/) e a E11.6 (wafc-studies/outputs/e116-g{1,2,4}/).
+% Lista de conferencia em docs/handoff-E12.2e.md. Sem marcacao de cor (D158).
+% Tabelas geradas: manuscript/k8/tables/make-sim.R; numeros: manuscript/k8/numbers/.
+\section{Simulation}
+\label{sec:simulation}
+
+\subsection{Design}
+\label{sec:sim-design}
+
+% k7/ms-5-simulation.tex:7-90, encurtado; wafc-studies/config/{core,arms,scale,e116-g1,e116-g2}.yaml;
+% wafc/R/dgp.R (wafc_scenario, wafc_sprime).
+The samples follow model \eqref{eq:model} with $X_1 \equiv 1$, the other
+covariates standard normal, the modulators uniform on $[0,1]$, all
+independent, and Gaussian errors whose standard deviation is that of the
+regression function over the sample divided by the signal to noise ratio.
+Each nonzero component is a centered test function of unit $L_2[0,1]$ norm. In
+the smooth cell, $(p,q) = (3,2)$, the first coefficient adds a sine in $U_1$
+to a cubic in $U_2$, the second is a cosine in $U_1$, and the ratio is 4. The
+uneven cell replaces the sine and the cubic by two Gaussian bumps of different
+widths and a chirp. The inhomogeneous cell uses the bumps, blocks, and
+heavisine functions of \citet{Donoho-Johnstone-1994}, with ratio 3. The mixed
+cell places these in a model with $(p,q) = (4,4)$, so that 3 of 16 blocks are
+active, and the null cell has no active block and a fixed noise level. A larger model, $(p,q) = (6,4)$,
+repeats the inhomogeneous structure twice, with 6 of 24 blocks active. Two
+cells keep the structure and have trends, logistic, exponential, and
+logarithmic, alone or added to the inhomogeneous components; their periodic
+extensions jump where $1$ meets $0$. In terms of Assumption~\ref{ass:besov},
+$\seff = 3/2$ in the smooth cell, $\seff = 1/2$ wherever a component jumps,
+and the uneven cell is limited only by the wavelet.
+
+The core cells use $n = 250$, $500$, $1000$, and $2000$, the trends $500$ and
+$1000$, and the larger model $1000$, with 100 replicates, each with a test
+sample of size 2000 and 10 folds shared by all methods. Variants at $n = 1000$
+of the inhomogeneous and mixed cells have ratio 1, correlated modulators, or
+covariates that depend on them. Some assumptions of
+Section~\ref{sec:theory} fail by design: unbounded covariates, a noise level
+set from the sample, correlated modulators, more columns than observations
+(Remark~\ref{rem:wide}), and data driven tuning.
+
+\subsection{Methods and measures}
+\label{sec:sim-methods}
+
+% k7:92-198, so os nomes e as regras; o resto vai ao S9 (esqueleto §1).
+The WAFC uses periodized \citet{Daubechies-1992} wavelets with four vanishing
+moments and is tuned as in Section~\ref{sec:tuning}, with $t_{\rm 1se}$ unless
+stated. It is compared with the additive varying coefficient models of
+\texttt{mgcv} \citep{Wood-2017,Wood-mgcv-2025}, with the null space penalty of
+\citet{Marra-Wood-2011}, tuned by restricted maximum likelihood, GAM (REML),
+or by generalized cross-validation, GAM (GCV), and with adaptive smooths, GAM
+(adaptive); with the B-spline group lasso \citep{Yuan-Lin-2006}; with the
+block lasso of \citet{Klopp-Pensky-2015}; and with the oracle support, the
+WAFC on the active blocks only. A fit of GAM (adaptive) fails if no basis
+dimension can be fitted or if it takes more than 30 minutes. The error is the
+root mean squared difference between the fitted and the true regression
+function on the test sample, and a ratio of errors is the mean over replicates
+of the paired ratio. To compare structures on equal terms, the threshold of
+Section~\ref{sec:selection}, with both rules, is also applied to GAM (REML),
+the B-spline group lasso, and the block lasso. Section~S9 gives the
+details and full results.
+
+\subsection{Results}
+\label{sec:sim-results}
+
+% figures/make-sim-components.R (E5b); a leitura dos picos e a de k7:221-225, sem os numeros.
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/sim-components.pdf}
+\caption{Inhomogeneous cell, $n = 1000$: the components $\gcomp{1}{1}$ (bumps,
+left) and $\gcomp{1}{2}$ (blocks, right). The thick line is the truth; solid
+and dashed lines are the pointwise medians over 100 replicates of the WAFC and
+of GAM (REML).}
+\label{fig:sim}
+\end{figure}
+
+\input{k8/tables/tab-sim-pred}
+
+% results/tables/core (E4.4); Tabela 1.
+\emph{Prediction.} In the inhomogeneous and mixed cells at $n = 1000$
+(Table~\ref{tab:sim-pred}) the WAFC has the smallest error of the methods that
+do not know the structure, \numSimInhRemlGain\% and \numSimMixRemlGain\% below
+GAM (REML), and is within \numSimInhOracle\% and \numSimMixOracle\% of the
+oracle. In the smooth and uneven cells, with infinitely differentiable
+components, penalized splines are in their own setting, and the error of the
+WAFC exceeds that of GAM (REML) by \numSimSmoothLoss\% and
+\numSimUnevenLoss\%. The comparison also depends on $n$: GAM (GCV) is ahead at
+$n = 250$ and $500$ in the inhomogeneous cell, and GAM (REML) at $n = 2000$ in
+the inhomogeneous and mixed cells. The WAFC recovers the exact structure in
+every replicate of the five core cells at $n = 1000$, and in
+\numSimExactInhMid\% and \numSimExactMixMid\% of the replicates of the
+inhomogeneous and mixed cells at $n = 500$. Figure~\ref{fig:sim} shows that
+its median fit rises higher on the peaks of the bumps than that of GAM (REML).
+
+% e116-g4 (D125, D126, D168; pergunta 129).
+Against GAM (adaptive), in the inhomogeneous cell at $n = 500$, $1000$, and
+$2000$ and the mixed cell at $n = 500$ and $1000$, the ratio of the error of
+the WAFC to its own lies between \numSimAdRatioLow{} and
+\numSimAdRatioHigh. Its failures, left out of these ratios, number \numSimAdFailInhA, \numSimAdFailInhB,
+\numSimAdFailInhC, \numSimAdFailMixA, and \numSimAdFailMixB{} of 100; imputing
+them by the best or the worst error observed keeps the ratios between
+\numSimAdImputedLow{} and \numSimAdImputedHigh. However, in the mixed cell at
+$n = 500$, over the \numSimAdCleanCount{} replicates in which no candidate
+basis dimension failed, GAM (adaptive) is ahead, with ratio
+\numSimAdCleanRatio.
+
+% e116-g1 (D97, D137, D141); Tabela 2.
+\input{k8/tables/tab-sim-struct}
+
+\emph{Structure} (Table~\ref{tab:sim-struct}). In the larger model the WAFC
+recovers the structure most often
+under $t_{\rm 1se}$, but under $t_{\min}$ the B-spline group lasso is ahead,
+\numSimLargeMinExactBsgl\% against \numSimLargeMinExactWafc\%. With ratio 1,
+$t_{\rm 1se}$ drops active blocks and every method rarely recovers the
+structure, whereas under $t_{\min}$ the WAFC and the two group lassos are
+essentially tied, ahead of GAM (REML); hence our recommendation of $t_{\min}$
+for weak signals. In prediction, with $t_{\rm 1se}$ in the larger model and
+$t_{\min}$ at ratio 1, the WAFC has the smallest error of the four in all
+three cells, with ratios to the others from \numSimThrRatioLow{} to
+\numSimThrRatioHigh.
+% results/tables/arms (E4.4).
+Without any threshold, GAM (REML) predicts better than the WAFC with
+$t_{\rm 1se}$ at ratio 1, by about \numSimWeakLoss\%, and worse than with
+$t_{\min}$, while GAM (GCV), run in the inhomogeneous cell, is ahead of both.
+Correlated modulators and dependent covariates leave the ratios of the WAFC to
+GAM (REML) between \numSimArmLow{} and \numSimArmHigh.
+
+% e116-g2 (D124, D154, D161); Tabela 3.
+\input{k8/tables/tab-sim-trend}
+
+\emph{Trends and cost.} Table~\ref{tab:sim-trend} shows what periodization
+costs. With $d_P = 0$ the error of the WAFC on pure trends is more than
+\numSimTrendZeroTimes{} times that of GAM (REML); the polynomial term of
+Section~\ref{sec:estimator} with $d_P = 2$ removes most of the gap, although
+GAM (REML) stays ahead. When the trends are added to inhomogeneous components,
+the WAFC with $d_P = 1$ or $2$ does better than GAM (REML), and GAM (GCV)
+better still.
+% E4.4, time_median; D152 deixa os tempos da E11.6 de fora.
+At $n = 1000$ a tuned fit of the WAFC takes a median of
+\numSimTimeWafcLow{} to \numSimTimeWafcHigh~s; GAM (REML) takes
+\numSimTimeRemlLow{} to \numSimTimeRemlHigh~s with $(p,q) = (3,2)$, but
+\numSimTimeRemlMixed~s and \numSimTimeRemlLarge~s in the mixed and larger
+models (one core of an Intel Core i9-10900KF, ten fits at a time).
