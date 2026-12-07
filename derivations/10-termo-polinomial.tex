@@ -1,0 +1,1084 @@
+% E11.1b -- o termo polinomial nao penalizado (poly = d), remedio do G2
+% (D124) na Rota A (D129). Vai ao suplemento.
+%
+% O que tem: o polinomio que fecha as emendas e a constante da emenda (Lemas
+% 18 e 19), o desenho com poly = d, a identificabilidade e a Gram do bloco
+% (Proposicao 9), o lema de aproximacao com a ordem min(s', d + 1/2) e a ordem
+% exata (Lema 20), o efeito no oraculo e nas taxas (Proposicao 10, Corolario
+% 17), o que custa, a conferencia e o que nao cobre.
+%
+% Numeracao global (docs/numeracao-resultados.md): continua de Proposicao 8,
+% Lema 17, Teorema 5 e Corolario 16, e imprime o numero global via
+% \setcounter, como 04 a 09. Usa Lemas 18 a 20, Proposicoes 9 e 10 e
+% Corolario 17; o registro no mapa e do chat principal (proposta no handoff).
+%
+% Conferencia numerica: derivations/check/10-fronteira.R (E9.2a) para o
+% Lema 20; a do Lema 19 e da Proposicao 9 e proposta no handoff de E11.1b.
+% Notacao: docs/notacao.md. Macros: derivations/macros.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+\input{macros}
+
+% --- atalhos locais deste arquivo (macros.tex e o unico lugar das macros do
+% --- projeto; estes simbolos existem so aqui, como em 04 e 07; os novos vao
+% --- como proposta a docs/notacao.md no handoff)
+\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\Amat}{\mathbf{A}}
+\newcommand{\Bmat}{\mathbf{B}}
+\newcommand{\Btil}{\widetilde{\Bmat}}
+\newcommand{\PA}{\Pi_{\Amat}}
+\newcommand{\bveps}{\boldsymbol{\varepsilon}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\gtil}{\widetilde{\gamma}}
+\newcommand{\GBA}{\Gramhat_{\Bmat\mid\Amat}}
+\newcommand{\GBApop}{\Gram_{\Bmat\mid\Amat}}
+\newcommand{\bPsi}{\boldsymbol{\Psi}}
+\newcommand{\Pz}{\mathcal{P}^{0}_{d}}          % polinomios de grau <= d e integral zero
+\newcommand{\Leg}[1]{\mathsf{P}_{#1}}          % Legendre deslocado, ortonormal
+\newcommand{\Ber}[1]{\mathsf{B}_{#1}}          % polinomio de Bernoulli
+\newcommand{\QJ}{Q_{J}}                        % I - Pi_J
+\newcommand{\jmp}[2]{\delta_{#1}(#2)}          % salto da derivada #1 na emenda
+\newcommand{\seffd}{s'_{d}}                    % ordem efetiva com poly = d
+\newcommand{\vt}[1]{\widetilde{v}_{#1}}        % vetor da emenda, em todos os niveis
+\newcommand{\Gd}{G_{J,d}}                      % Gram do bloco [P | Psi] em L2[0,1]
+\newcommand{\emd}{\mathrm{em}}
+
+% A numeracao global comeca depois de Proposicao 8, Lema 17, Teorema 5,
+% Corolario 16 (docs/numeracao-resultados.md).
+\setcounter{proposition}{8}
+\setcounter{lemma}{17}
+\setcounter{theorem}{5}
+\setcounter{corollary}{16}
+
+\title{E11.1b. O termo polinomial não penalizado: a emenda de ordem $d$, a
+colinearidade com as wavelets e as taxas}
+\author{wafc-draft, \texttt{derivations/10-termo-polinomial.tex}}
+\date{2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section*{Onde este arquivo entra}
+
+Na base periodizada de D2, com $\varepsilon = 0$ (D35), uma componente
+$\gcomp{\cv}{\md}$ suave em $[0,1]$ mas não periódica é vista pela base
+através da sua extensão $1$-periódica, que salta na emenda $0 \equiv 1$. Pelo
+Lema~12 (ordem) de \texttt{07-rota-intervalo.tex} com $r = 0$, a regularidade
+efetiva cai a $\seff = 1/2$; pela Proposição~2 de E1.3 o viés cai como
+$2^{-J}$, e a taxa de predição como $n^{-1/2}$. O G2 mediu isso nas células
+de tendência, e D124 adotou como remédio, em opção e não como padrão, o termo
+polinomial: com \texttt{poly = d}, cada bloco $(\cv,\md)$ ganha $d$ colunas
+livres, os polinômios de Legendre de grau $1$ a $d$ em $U_{\md}$. D128 deixou a
+base do intervalo como a outra opção documentada, e D129 fixou a Rota~A, que
+põe a teoria da opção no suplemento. Este arquivo é essa teoria, no molde de
+\texttt{07-rota-intervalo.tex}.
+
+O veredito, antes das provas:
+
+\begin{itemize}[leftmargin=*]
+  \item \emph{A conjectura do cartão vale para a peneira.} Subtraindo o
+    polinômio certo, $g - \pi_{g}$ emenda nas derivadas de ordem $0$ a
+    $d - 1$, o expoente da emenda passa de $r = 0$ a $r = d$, e o erro de
+    aproximação cai como $2^{-J(2d+1)}$, com ordem
+    $\min(\seff, d + 1/2)$ (Lema~\ref{lem:aprox}); a ordem é exata, com uma
+    constante que não se anula para nenhuma wavelet ortonormal de suporte
+    compacto com $N \ge 2$ (Lema~\ref{lem:emenda}).
+  \item \emph{O que não transfere de graça é a constante de desenho.} Os
+    polinômios livres ficam quase colineares com as wavelets: o menor
+    autovalor do complemento de Schur das wavelets dados os polinômios é
+    $\mu_{J} \asymp 2^{-J(2d-1)}$ (Proposição~\ref{prop:gram}). O cartão não
+    previa isso. O oráculo ganha o termo $\sigma^{2}pqd/n$ esperado, sem
+    $\log$, e perde constante de desenho.
+  \item \emph{As taxas.} A taxa do Teorema~2 de E1.6 com
+    $\seffd = \min(\seff, 3/2)$ no lugar de $1/2$ está provada para $d = 1$
+    (Corolário~\ref{cor:taxa-poly}(ii)). Para $d \ge 2$ a taxa provada é
+    \emph{pior} que a de $d = 1$, e a conjectura (Observação~\ref{rem:conj})
+    é que o estimador $\ell_{1}$ com todos os níveis penalizados não ganha taxa
+    com $d \ge 2$, e perde no caso periódico suave.
+\end{itemize}
+
+\section*{Convenções}
+
+A notação é a de \texttt{docs/notacao.md}. Como no Lema~12 de
+\texttt{07}, $\operatorname{supp}\psi = [0, L-1]$; a convenção
+$[1 - L/2, L/2]$ de 07, §1, difere dela por uma translação inteira, que nada
+abaixo enxerga. $N$ é o número de momentos nulos, $L = 2N$ para Daublets e
+Symmlets, e supomos $N \ge 2$. Como em E1.2, $\WJ =
+\operatorname{span}\{\wav{\lev}{\tsl} : 0 \le \lev < J\}$ (periodizadas),
+$\VJ = \operatorname{span}\{\mathbf{1}\} \oplus \WJ$, $\PiJ$ é a projeção
+ortogonal de $L_{2}[0,1]$ sobre $\VJ$, e $\QJ = I - \PiJ$.
+
+\emph{Polinômios.} $\mathcal{P}_{d}$ são os polinômios de grau $\le d$ e
+$\Pz = \{\rho \in \mathcal{P}_{d} : \int_{0}^{1}\rho = 0\}$, de dimensão $d$.
+Os de Legendre deslocados, $\Leg{k}(u) = \sqrt{2k+1}\,\mathrm{Le}_{k}(2u-1)$,
+com $\mathrm{Le}_{k}$ o de grau $k$ em $[-1,1]$, são o que
+\texttt{wafc\_legendre()} avalia (\texttt{wafc/R/design.R}); $\Leg{0} = 1$
+e $\{\Leg{1},\dots,\Leg{d}\}$ é base ortonormal de $\Pz$ em $L_{2}[0,1]$, com
+$\norm{\Leg{k}}_{\infty} = \sqrt{2k+1}$. Os de Bernoulli são definidos por
+$\Ber{0} = 1$, $\Ber{k}' = k\Ber{k-1}$ e $\int_{0}^{1}\Ber{k} = 0$ para
+$k \ge 1$; assim $\Ber{1} = u - 1/2$, $\Ber{2} = u^{2} - u + 1/6$, e
+$\{\Ber{1},\dots,\Ber{d}\}$ é outra base de $\Pz$, com $\Leg{1} =
+2\sqrt{3}\,\Ber{1}$ e $\Leg{2} = 6\sqrt{5}\,\Ber{2}$.
+
+\emph{Saltos na emenda.} Para $g$ com $a$ derivadas laterais nos extremos,
+$\jmp{a}{g} = g^{(a)}(1) - g^{(a)}(0)$. Na emenda, a extensão $1$-periódica
+$\tilde g$ tem, de cada lado, $\tilde g(y) = g(1+y)$ para $y < 0$ e
+$\tilde g(y) = g(y)$ para $y > 0$; os saltos dela são
+$-\jmp{a}{g}$.
+
+\emph{A emenda vista pela base.} Com $\Lambda_{r}(\tau) =
+\int_{z>\tau}(z-\tau)^{r}\psi(z)\,dz$ do Lema~12 de 07,
+$\Lambda_{r}(\tau) = 0$ para $\tau \le 0$ (os momentos de ordem $\le r < N$
+se anulam) e para $\tau \ge L - 1$ (suporte). Escrevemos
+$a_{r} = (\Lambda_{r}(\tau))_{\tau = 1}^{L-2} \in \R^{L-2}$,
+$K_{r} = \norm{a_{r}}_{2}^{2}$ e
+$\vt{r} = (2^{-i(r+1/2)}a_{r})_{i \ge 0}$, elemento de
+$\ell_{2}(\mathbb{N}_{0};\R^{L-2})$ com
+$\norm{\vt{r}}^{2} = K_{r}/(1 - 2^{-(2r+1)})$. No nível $\lev$ com
+$2^{\lev} > L - 1$, as wavelets periodizadas cujo suporte atravessa a emenda
+são exatamente as $L - 2$ de translação $\tsl \equiv -\tau \pmod{2^{\lev}}$,
+$\tau = 1,\dots,L-2$; o vetor dos coeficientes de $F$ contra elas é
+$\theta^{\emd}_{\lev}(F) \in \R^{L-2}$. As demais têm suporte contido em
+$[0,1]$ e são as \emph{interiores}.
+
+\emph{Hölder.} Para $s = m + \alpha$, $m \in \mathbb{N}_{0}$,
+$\alpha \in (0,1]$, $C^{s}[0,1]$ são as funções com $m$ derivadas contínuas
+até a borda e $\lvert g^{(m)}(x) - g^{(m)}(y)\rvert \le
+\lvert g\rvert_{s}\lvert x - y\rvert^{\alpha}$.
+
+\part*{Parte 1. O polinômio, a emenda e o desenho}
+\addcontentsline{toc}{part}{Parte 1}
+
+\section{O polinômio que fecha as emendas}
+
+\begin{lemma}[o polinômio que fecha as emendas]\label{lem:bernoulli}
+Seja $d \ge 1$. A aplicação $T_{d}:\Pz \to \R^{d}$,
+$T_{d}(\rho) = (\jmp{0}{\rho},\dots,\jmp{d-1}{\rho})$, é uma bijeção, com
+$T_{d}(\Ber{k}) = k!\,e_{k-1}$ para $k = 1,\dots,d$. Em consequência, para
+$g \in C^{d-1}[0,1]$,
+\begin{equation}
+  \label{eq:pig}
+  \pi_{g} \;=\; \sum_{k=1}^{d}\frac{\jmp{k-1}{g}}{k!}\,\Ber{k}
+\end{equation}
+é o único elemento de $\Pz$ tal que $h = g - \pi_{g}$ satisfaz
+$\jmp{a}{h} = 0$ para $a = 0,\dots,d-1$; e $\pi_{g}^{(d)} \equiv
+\jmp{d-1}{g}$ é constante, de modo que $\jmp{d}{h} = \jmp{d}{g}$ quando
+$g \in C^{d}[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Por indução, $\Ber{k}^{(a)} = \frac{k!}{(k-a)!}\Ber{k-a}$ para $a \le k$ e
+$\Ber{k}^{(a)} = 0$ para $a > k$. Da definição,
+$\jmp{0}{\Ber{1}} = \int_{0}^{1}\Ber{1}' = \int_{0}^{1}\Ber{0} = 1$, e para
+$k \ge 2$, $\jmp{0}{\Ber{k}} = k\int_{0}^{1}\Ber{k-1} = 0$; também
+$\jmp{0}{\Ber{0}} = 0$. Logo $\jmp{a}{\Ber{k}} = \frac{k!}{(k-a)!}
+\mathbf{1}\{k - a = 1\}$, que é $k!$ em $a = k-1$ e zero nos demais
+$a \le d - 1$. Como $\Ber{1},\dots,\Ber{d}$ têm graus $1,\dots,d$ e integral
+zero, formam base de $\Pz$, e $T_{d}$ leva essa base em
+$\{k!\,e_{k-1}\}$: é bijeção. Então
+$T_{d}(\pi_{g}) = (\jmp{0}{g},\dots,\jmp{d-1}{g})$, que é a primeira
+afirmação, com unicidade pela injetividade. Por fim, em
+$\pi_{g}^{(d)}$ só sobrevive o termo $k = d$, e
+$\Ber{d}^{(d)} = d!$.
+\end{proof}
+
+Os dois primeiros casos, que são os do G2:
+\[
+  d = 1:\ \pi_{g} = \jmp{0}{g}\,(u - \tfrac12), \qquad
+  d = 2:\ \pi_{g} = \jmp{0}{g}\,(u - \tfrac12)
+  + \tfrac12\jmp{1}{g}\,(u^{2} - u + \tfrac16).
+\]
+O polinômio é explícito e o estimador não precisa dele: com as colunas
+$\Leg{1},\dots,\Leg{d}$ livres, o ajuste escolhe a combinação; $\pi_{g}$ é o
+comparador da análise. Que ele exista e seja único é o que torna o nome
+``a emenda de ordem $d$'' bem definido.
+
+\section{A emenda vista pela base periodizada}
+
+\begin{lemma}[a emenda na base periodizada]\label{lem:emenda}
+Seja $(\phi,\psi)$ um par ortonormal de suporte compacto, com
+$\operatorname{supp}\psi = [0, L-1]$ e $N \ge 2$ momentos nulos, e seja
+$\lev$ com $2^{\lev} > L - 1$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=*]
+  \item \textup{(a fórmula)} Se $F \in C^{n+1}[0,1]$ com $n \le N - 1$,
+    \[
+      \theta^{\emd}_{\lev}(F) \;=\; -\sum_{a=0}^{n}
+      \frac{\jmp{a}{F}}{a!}\,2^{-\lev(a+1/2)}\,a_{a} \;+\; r_{\lev},
+    \]
+    \[
+      \norm{r_{\lev}}_{\infty} \;\le\;
+      \frac{\norm{F^{(n+1)}}_{\infty}}{(n+1)!}\,
+      \bigl((L-1)2^{-\lev}\bigr)^{n+1}\,\norm{\psi}_{1}\,2^{-\lev/2},
+    \]
+    e cada coeficiente interior obedece à mesma cota que $r_{\lev}$. Se
+    $F \in \mathcal{P}_{N-1}$, a fórmula vale com $n = N - 1$ e
+    $r_{\lev} = 0$, e os coeficientes interiores são nulos.
+  \item \textup{(a constante não se anula)} $a_{r} \ne 0$, isto é
+    $K_{r} > 0$, para todo $r = 0,\dots,N-1$.
+  \item \textup{(independência)} $\vt{0},\dots,\vt{N-1}$ são linearmente
+    independentes em $\ell_{2}$. Em particular, para $1 \le d \le N-1$,
+    \[
+      \nu_{d} := \lmin\bigl(\bigl[\inner{\vt{a}}{\vt{b}}\bigr]_{a,b<d}\bigr)
+      > 0,
+      \qquad
+      \kappa_{d} := \operatorname{dist}\bigl(\vt{d},
+      \operatorname{span}\{\vt{0},\dots,\vt{d-1}\}\bigr) > 0 ,
+    \]
+    e $\kappa_{0} := \norm{\vt{0}} = (2K_{0})^{1/2} > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Para $\tau \in \{1,\dots,L-2\}$, a wavelet não periodizada
+$\psi_{\lev,-\tau}$ tem suporte $[-\tau 2^{-\lev}, (L-1-\tau)2^{-\lev}]$,
+que contém $0$ e tem comprimento $(L-1)2^{-\lev} < 1$; por isso o coeficiente
+da periodizada é $\int_{\R}\tilde F\,\psi_{\lev,-\tau}$, e no suporte só a
+emenda $y = 0$ aparece. Sejam $T_{1}(y) = \sum_{a\le n}F^{(a)}(1)y^{a}/a!$ e
+$T_{0}(y) = \sum_{a\le n}F^{(a)}(0)y^{a}/a!$ os polinômios de Taylor de grau
+$n$ do lado esquerdo e do direito. Então $\tilde F(y) = T_{1}(y) +
+\{T_{0}(y) - T_{1}(y)\}\mathbf{1}\{y > 0\} + R(y)$, com
+$T_{0} - T_{1} = -\sum_{a\le n}\jmp{a}{F}y^{a}/a!$ e
+$\lvert R(y)\rvert \le \norm{F^{(n+1)}}_{\infty}\lvert y\rvert^{n+1}/(n+1)!$.
+O termo $T_{1}$ tem grau $n \le N-1$ e é anulado pelos $N$ momentos nulos.
+Pela mudança de variável da prova do Lema~12 de 07,
+$\int y^{a}\mathbf{1}\{y>0\}\,\psi_{\lev,-\tau}(y)\,dy =
+2^{-\lev(a+1/2)}\Lambda_{a}(\tau)$. E
+$\lvert\int R\,\psi_{\lev,-\tau}\rvert \le \sup_{\lvert y\rvert\le
+(L-1)2^{-\lev}}\lvert R\rvert\cdot\norm{\psi_{\lev,-\tau}}_{1}$, com
+$\norm{\psi_{\lev\tsl}}_{1} = 2^{-\lev/2}\norm{\psi}_{1}$. Para um
+coeficiente interior, a mesma conta com um único polinômio de Taylor,
+centrado num ponto do suporte, dá a cota de $r_{\lev}$. Para
+$F \in \mathcal{P}_{N-1}$, $R \equiv 0$, e no interior $F$ é um polinômio de
+grau $< N$.
+
+(ii) Suponha $a_{r} = 0$, isto é, $\Lambda_{r}(\tau) = 0$ para todo
+$\tau \in \mathbb{Z}$. A mesma mudança de variável dá
+$\inner{y_{+}^{r}}{\psi_{\lev\tsl}} = 2^{-\lev(r+1/2)}\Lambda_{r}(-\tsl) = 0$
+para todo $\lev, \tsl \in \mathbb{Z}$, onde $y_{+}^{r}$ é a potência truncada
+e o produto interno é a integral sobre o suporte compacto de
+$\psi_{\lev\tsl}$. Seja
+\[
+  M(y) \;=\; \frac{1}{r!}\sum_{i=0}^{r+1}(-1)^{i}\binom{r+1}{i}(y - i)_{+}^{r}.
+\]
+Por indução em $r$, $M$ é a convolução de $r + 1$ cópias de
+$\mathbf{1}_{[0,1)}$: convoluir com $\mathbf{1}_{[0,1)}$ é
+$f \mapsto \int_{y-1}^{y}f$, isto é, aplicar a primitiva e depois a
+diferença $f(y) - f(y-1)$, e a primitiva de $y_{+}^{a}/a!$ é
+$y_{+}^{a+1}/(a+1)!$. Logo $M$ é limitada, tem suporte $[0, r+1]$,
+$\widehat M(\xi) = \{(1 - e^{-i\xi})/(i\xi)\}^{r+1}$ e, como
+$\mathbf{1}_{[0,1)}(y) = \mathbf{1}_{[0,1)}(2y) + \mathbf{1}_{[0,1)}(2y-1)$,
+\[
+  \widehat M(\xi) \;=\; \Bigl(\frac{1 + e^{-i\xi/2}}{2}\Bigr)^{r+1}
+  \widehat M(\xi/2).
+\]
+Para $\lev \ge 0$, $\inner{(y - i)_{+}^{r}}{\psi_{\lev\tsl}} =
+\inner{y_{+}^{r}}{\psi_{\lev,\tsl - 2^{\lev}i}} = 0$, logo $M$ é ortogonal a
+toda wavelet de nível $\lev \ge 0$ em $L_{2}(\R)$, e portanto $M \in V_{0}$:
+$M = \sum_{\tsl}c_{\tsl}\phi(\cdot - \tsl)$, com um número finito de
+$c_{\tsl} = \inner{M}{\phi_{0\tsl}}$ não nulos, por serem $M$ e $\phi$ de
+suporte compacto. Seja $C(z) = \sum_{\tsl}c_{\tsl}z^{\tsl}$, polinômio de
+Laurent não nulo; então $\widehat M(\xi) = C(e^{-i\xi})\widehat\phi(\xi)$.
+Do outro lado, $\widehat\phi(\xi) = m_{0}(\xi/2)\widehat\phi(\xi/2)$, com
+$m_{0}(\omega) = \{(1 + e^{-i\omega})/2\}^{N}\mathcal{L}(\omega)$,
+$\mathcal{L}$ polinômio trigonométrico (os $N$ momentos nulos), e
+$\lvert m_{0}(\omega)\rvert^{2} + \lvert m_{0}(\omega+\pi)\rvert^{2} = 1$ (a
+ortonormalidade); Daubechies (1992), cap.~5 e~6 [VERIFICAR as seções].
+Igualando as duas expressões de $\widehat M(2\omega)$,
+\[
+  C(e^{-2i\omega})\,m_{0}(\omega)\,\widehat\phi(\omega)
+  \;=\; \Bigl(\frac{1 + e^{-i\omega}}{2}\Bigr)^{r+1}C(e^{-i\omega})\,
+  \widehat\phi(\omega).
+\]
+Como $\phi$ tem suporte compacto, $\widehat\phi$ é inteira, e
+$\widehat\phi(0) = 1$; os seus zeros são isolados e podem ser cancelados.
+Com $z = e^{-i\omega}$ e $r + 1 \le N$, sobra a identidade de polinômios de
+Laurent
+\[
+  C(z^{2})\,\Bigl(\frac{1+z}{2}\Bigr)^{N-r-1}\mathcal{L}(z) \;=\; C(z).
+\]
+Se os expoentes de $C$ ocupam $[\alpha,\beta]$ e os de $\mathcal{L}$ ocupam
+$[\alpha',\beta']$, com coeficientes extremos não nulos, os do lado esquerdo
+ocupam exatamente $[2\alpha + \alpha',\, 2\beta + \beta' + N - r - 1]$, porque
+os coeficientes extremos se multiplicam. Daí $\alpha = -\alpha'$ e
+$\beta = -\beta' - (N - r - 1)$, e $\beta \ge \alpha$ obriga
+$\beta' - \alpha' + N - r - 1 \le 0$: $r = N - 1$ e $\mathcal{L}$ é um
+monômio $c\,z^{q}$. Mas então $\lvert m_{0}(\omega)\rvert^{2} =
+\lvert c\rvert^{2}\cos^{2N}(\omega/2)$, $m_{0}(0) = 1$ dá
+$\lvert c\rvert = 1$, e a identidade de ortonormalidade em $\omega = \pi/2$
+dá $2\cdot 2^{-N} = 1$, falso para $N \ge 2$.
+
+(iii) Se $\sum_{r\le n}x_{r}\vt{r} = 0$, então, para cada $\tau$ e todo
+$i \ge 0$, $\sum_{r}x_{r}\Lambda_{r}(\tau)\,q_{r}^{\,i} = 0$ com
+$q_{r} = 2^{-(r+1/2)}$ distintos; o determinante de Vandermonde nos
+$i = 0,\dots,n$ dá $x_{r}\Lambda_{r}(\tau) = 0$ para todo $r$ e $\tau$, e por
+(ii) $x_{r} = 0$. O valor de $\kappa_{0}$ é
+$\norm{\vt{0}}^{2} = K_{0}/(1 - 2^{-1})$.
+\end{proof}
+
+\begin{remark}[o que o Lema~\ref{lem:emenda} acrescenta a 07 e a
+02]\label{rem:fase}
+O Lema~12 de 07 registra que a ordem exata é ``a menos da fase diádica'':
+numa singularidade em ponto diádico, $\Lambda_{r}(2^{\lev}t - \tsl)$ pode ser
+anomalamente pequeno. A emenda é diádica em todo nível, e a fase é a mesma,
+inteira, em todos eles; o fator que decide a ordem é um só, $K_{r}$, e o
+item~(ii) prova que ele não se anula. O mesmo item fecha, com $r = 0$, o
+passo da ordem exata da Proposição~2 de E1.3 (``essa integral parcial é não
+nula para algum $\tsl$''), que lá era argumentado sem prova. A hipótese
+$N \ge 2$ é necessária: a Haar reproduz um salto em ponto diádico, e para ela
+$a_{0}$ é vazio.
+\end{remark}
+
+\section{O desenho com \texttt{poly = d} e a identificabilidade}
+
+Com \texttt{poly = d}, o bloco $(\cv,\md)$ passa a ter as colunas
+\begin{equation}
+  \label{eq:bloco-poly}
+  \bigl[\,X_{\cv}\Leg{1}(U_{\md}),\dots,X_{\cv}\Leg{d}(U_{\md})
+  \;\bigm|\; X_{\cv}\,\bPsi(U_{\md})\T\,\bigr],
+\end{equation}
+com as $d$ primeiras \emph{livres} (fator de penalidade zero, e as primeiras
+do bloco no código) e as $\NJ = 2^{J}-1$ wavelets penalizadas, como antes.
+Na partição do Lema~4 de E1.5, $\Amat^{(d)}$ reúne os $p$ níveis e as $pqd$
+colunas polinomiais, de posto $p(1+qd)$, e $\Bmat$ é o mesmo de antes, com
+$pq\NJ$ colunas. O comparador da análise é o de E1.5 com a componente
+trocada por $h_{\cv\md} = \gcomp{\cv}{\md} - \pi_{\gcomp{\cv}{\md}}$: os
+coeficientes livres de $\pi_{\gcomp{\cv}{\md}}$ na base de Legendre, e
+$\thetastar$ formado pelos coeficientes de wavelet de $\PiJ h_{\cv\md}$.
+
+\begin{proposition}[identificabilidade e a Gram do bloco]\label{prop:gram}
+Seja a base da Hipótese~1 de E1.3 com $N \ge 2$, e $1 \le d \le N - 1$.
+Seja $\Gd = \int_{0}^{1}b(u)b(u)\T du$, com
+$b = (\Leg{1},\dots,\Leg{d},\bPsi\T)\T$, a Gram do bloco em $L_{2}[0,1]$;
+seja $M = (\inner{\Leg{k}}{\wav{\lev}{\tsl}})$, de dimensão
+$d\times\NJ$; e seja
+\[
+  \mu_{J} \;=\; \min\bigl\{\norm{\QJ\rho}_{L_{2}[0,1]}^{2} :
+  \rho \in \Pz,\ \norm{\rho}_{L_{2}[0,1]} = 1\bigr\}.
+\]
+Então:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=*]
+  \item \textup{(a restrição de D2 segue valendo)} toda coluna do bloco tem
+    integral zero, de modo que todo elemento de $\Pz \oplus \WJ$ satisfaz
+    $\int_{0}^{1}\gcomp{\cv}{\md} = 0$ sem restrição sobre os coeficientes;
+  \item \textup{(independência)} $\Pz \cap \WJ = \{0\}$ para todo $J$; logo
+    $\Gd$ é definida positiva, e o Lema~1(ii) de E1.2 vale com o bloco
+    \eqref{eq:bloco-poly}: a aplicação dos coeficientes (níveis,
+    polinomiais, wavelets) na função de regressão é injetiva em
+    $L_{2}(P)$, e a Gram populacional $\Gram$ é definida positiva;
+  \item \textup{(a Gram e o complemento de Schur)}
+    $\lmin(I - M\T M) = \mu_{J}$, $\lmin(\Gd) = 1 - (1 - \mu_{J})^{1/2} \in
+    [\mu_{J}/2,\ \mu_{J}]$ e $\lmax(\Gd) \le 2$;
+  \item \textup{(a ordem de $\mu_{J}$)} se $2^{J} > L - 1$,
+    \[
+      \nu_{d}\,t_{d}^{2}\;2^{-J(2d-1)} \;\le\; \mu_{J} \;\le\;
+      \frac{d^{2}K_{d-1}}{(1 - 2^{-(2d-1)})\norm{\Ber{d}}^{2}}\;2^{-J(2d-1)},
+    \]
+    com $\nu_{d}$ do Lema~\ref{lem:emenda}(iii) e
+    $t_{d} = \min\{\norm{c(\rho)}_{2} : \rho\in\Pz,\ \norm{\rho} = 1\} > 0$,
+    $c(\rho) = (\jmp{a}{\rho}/a!)_{a<d}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\int_{0}^{1}\Leg{k} = \inner{\Leg{k}}{\Leg{0}} = 0$ para $k \ge 1$, e
+$\int_{0}^{1}\wav{\lev}{\tsl} = 0$ pelo Lema~1(i) de E1.2.
+
+(ii) Se $\rho + w = 0$ com $\rho\in\Pz$ e $w\in\WJ$, então
+$\rho \in \WJ \subseteq W_{J'}$ para todo $J' \ge J$, e $Q_{J'}\rho = 0$.
+Tome $J'$ com $2^{J'} > L-1$. Pelo Lema~\ref{lem:emenda}(i) com
+$F = \rho$, os coeficientes de $\rho$ nos níveis $\lev \ge J'$ são
+$-\sum_{a<d}c_{a}(\rho)2^{-\lev(a+1/2)}a_{a}$ na emenda e zero no interior,
+pois $\jmp{d}{\rho} = 0$ ($\rho^{(d)}$ é constante). Anular todos eles é
+$\sum_{a<d}c_{a}(\rho)2^{-J'(a+1/2)}\vt{a} = 0$, e o
+Lema~\ref{lem:emenda}(iii) dá $c(\rho) = 0$, isto é $T_{d}(\rho) = 0$, logo
+$\rho = 0$ pelo Lema~\ref{lem:bernoulli}, e $w = 0$. A prova do Lema~1(ii)
+de E1.2 usa a ortonormalidade das $\wav{\lev}{\tsl}$ num único passo,
+$\sum(\theta - \tilde\theta)_{\lev\tsl}\wav{\lev}{\tsl} = 0 \Rightarrow
+\theta = \tilde\theta$, que é independência linear; com o bloco
+\eqref{eq:bloco-poly}, o mesmo passo é o que acabamos de provar, e a
+Proposição~1(b) de E1.2 se aplica por (i).
+
+(iii) Como $\{\Leg{k}\}$ e $\{\wav{\lev}{\tsl}\}$ são ortonormais,
+$\Gd = \bigl[\begin{smallmatrix} I_{d} & M\\ M\T & I\end{smallmatrix}\bigr]$,
+cujos autovalores são $1 \pm \sigma_{i}(M)$ e $1$. Para
+$\rho = \sum_{k}\beta_{k}\Leg{k}$, $M\T\beta$ é o vetor de
+coeficientes de $\PiJ\rho \in \WJ$ (pois $\rho\perp\mathbf{1}$), e
+$\norm{\PiJ\rho}^{2} = \norm{\rho}^{2} - \norm{\QJ\rho}^{2}$; logo
+$\sigma_{\max}(M)^{2} = 1 - \mu_{J}$. Os autovalores de $I - M\T M$ são
+$1 - \sigma_{i}^{2}$ e $1$, o que dá a primeira identidade, e
+$\lmin(\Gd) = 1 - \sigma_{\max}$. Para $x \in [0,1]$,
+$x/2 \le 1 - \sqrt{1-x} \le x$.
+
+(iv) Pelo Lema~\ref{lem:emenda}(i) com $F = \rho$, nos níveis
+$\lev \ge J$ e na coordenada $i = \lev - J$,
+$\QJ\rho$ tem coeficientes $-\sum_{a<d}c_{a}(\rho)2^{-J(a+1/2)}
+(2^{-i(a+1/2)}a_{a})$, de modo que
+\[
+  \norm{\QJ\rho}^{2} \;=\; \Bigl\lVert\sum_{a<d}c_{a}(\rho)\,2^{-J(a+1/2)}\,
+  \vt{a}\Bigr\rVert^{2}
+  \;\ge\; \nu_{d}\sum_{a<d}c_{a}(\rho)^{2}2^{-J(2a+1)}
+  \;\ge\; \nu_{d}\,2^{-J(2d-1)}\norm{c(\rho)}^{2},
+\]
+e $\norm{c(\rho)} \ge t_{d}\norm{\rho}$, com $t_{d} > 0$ porque $c$ é
+linear e injetiva (Lema~\ref{lem:bernoulli}) num espaço de dimensão finita.
+Para a cota superior, $c(\Ber{d}) = d\,e_{d-1}$ pelo
+Lema~\ref{lem:bernoulli}, e
+$\norm{\QJ\Ber{d}}^{2} = d^{2}2^{-J(2d-1)}\norm{\vt{d-1}}^{2}$.
+\end{proof}
+
+\begin{remark}[o que a Proposição~\ref{prop:gram} quer dizer]\label{rem:colin}
+Para cada $J$ o bloco é identificável, e a restrição de D2 sai de graça como
+antes. Mas a Gram do bloco degenera quando $J$ cresce: $\Leg{1}$
+periodizado é um dente de serra, com salto de valor $2\sqrt{3}$ na emenda, e
+fica a distância $\asymp 2^{-J/2}$ de $\WJ$; $\Ber{2}$ periodizado é
+contínuo, com uma quina na emenda, e fica a $\asymp 2^{-3J/2}$. Em geral o
+ângulo entre $\Pz$ e $\WJ$ é $\asymp 2^{-J(d-1/2)}$, ditado pelo polinômio
+que só salta na derivada de ordem $d - 1$. Pela mesma conta da parte~(i) da
+Proposição~3 de E1.4, que usa a ortonormalidade do bloco apenas para
+escrever $\int h_{a}^{2}\,du = \norm{a}^{2}$, a constante de desenho passa a
+ser
+\[
+  \kappa_{1}c_{U}\lmin(\Gd) \;\le\; \lmin(\Gram), \qquad
+  \lmax(\Gram) \;\le\; 2\kappa_{2}C_{U},
+\]
+e $\lmin(\Gd) \asymp 2^{-J(2d-1)}$. Os $d$ autovalores de $I - M\T M$
+abaixo de $1$ são, um a um, de ordens $2^{-J}, 2^{-3J},\dots,2^{-J(2d-1)}$:
+é a forma quadrática do item~(iv),
+$c\T D_{J}\Gamma D_{J}c$ com $D_{J} = \operatorname{diag}(2^{-J(a+1/2)})$ e
+$\Gamma$ a Gram dos $\vt{a}$, cujos autovalores ficam entre
+$\lmin(\Gamma)$ e $\lmax(\Gamma)$ vezes os de $D_{J}^{2}$, pelo teorema de
+Ostrowski (Horn e Johnson, 2013, Thm.~4.5.9) [VERIFICAR]; a mudança de
+coordenadas $\rho\mapsto c(\rho)$, fixa em $J$, só muda as constantes, pelo
+mesmo teorema.
+\end{remark}
+
+\part*{Parte 2. O lema de aproximação}
+\addcontentsline{toc}{part}{Parte 2}
+
+\section{A ordem $\min(\seff, d + 1/2)$}
+
+Escrevemos $E_{J,d}(g) = \inf\{\norm{g - F}_{L_{2}[0,1]} : F \in
+\Pz \oplus \WJ\}$, o erro da projeção de $g$ no espaço do bloco. Para
+$\int g = 0$, é também o erro da projeção em $\mathcal{P}_{d} + \VJ$, porque
+os dois espaços diferem pela constante.
+
+\begin{lemma}[aproximação com o termo polinomial]\label{lem:aprox}
+Base da Hipótese~1 de E1.3, $N \ge 2$, $0 \le d \le N-1$, $g:[0,1]\to\R$ com
+$\int_{0}^{1}g = 0$, e $J$ com $2^{J} > L - 1$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=*]
+  \item \textup{(Hölder, $s > d$)} Se $g \in C^{s}[0,1]$ com
+    $d < s \le N$,
+    \[
+      E_{J,d}(g)^{2} \;\le\; C_{\mathrm{int}}\,2^{-2Js}
+      \;+\; C_{\emd}\,2^{-J(2d+1)},
+    \]
+    \[
+      C_{\mathrm{int}} = \frac{(L-1)^{2s}\norm{\psi}_{1}^{2}\,
+      \lvert g\rvert_{s}^{2}}{(m!)^{2}(1 - 2^{-2s})},
+      \quad
+      C_{\emd} = \frac{(L-1)^{2d+1}\norm{\psi}_{1}^{2}\,\omega_{d}^{2}}
+      {(d!)^{2}(1 - 2^{-(2d+1)})},
+    \]
+    com $\omega_{d}$ o supremo de
+    $\lvert g^{(d)} - \int_{0}^{1}g^{(d)}\rvert$, de modo que
+    $\omega_{d} \le 2\norm{g^{(d)}}_{\infty}$ e
+    $\omega_{0} = \norm{g}_{\infty}$. Logo
+    $E_{J,d}(g)^{2} = O(2^{-2J\min(s,\,d+1/2)})$.
+  \item \textup{(Hölder, $s \le d$)} Se $g \in C^{s}[0,1]$ com $0 < s \le d$,
+    \[
+      E_{J,d}(g)^{2} \;\le\; \frac{4(L-1)^{2s}\norm{\psi}_{1}^{2}\,
+      \lvert g\rvert_{s}^{2}}{(m!)^{2}(1 - 2^{-2s})}\;2^{-2Js}:
+    \]
+    a emenda deixa de contar, e só os $\lceil s\rceil$ primeiros polinômios
+    trabalham.
+  \item \textup{(Besov, $s > d + 1/\pi$)} Se $g \in \Besov{s}{\pi}{r}[0,1]$,
+    o espaço do intervalo sem condição de periodicidade, com
+    $1 \le \pi, r \le \infty$ e $d + 1/\pi < s < N$,
+    \[
+      E_{J,d}(g)^{2} \;\le\; C\,2^{-2J\seff} \;+\; C_{\emd}\,2^{-J(2d+1)},
+      \qquad \seff = s - (1/\pi - 1/2)_{+},
+    \]
+    com $C$ o da Proposição~2 de E1.3 e $C_{\emd}$ de (i), finito pela
+    imersão $\Besov{s}{\pi}{r}[0,1] \subset C^{d}[0,1]$, válida para
+    $s - 1/\pi > d$ (Triebel, 1983, cap.~3) [VERIFICAR a seção]. A ordem é
+    $\min(\seff, d + 1/2)$, e é $d + 1/2$ sempre que $\pi \le 2$, pois então
+    $\seff = s - 1/\pi + 1/2 > d + 1/2$.
+  \item \textup{(a ordem é exata)} Se $g \in C^{d+1}[0,1]$, $d + 1 \le N$, e
+    $\jmp{d}{g} \ne 0$,
+    \[
+      \lim_{J\to\infty}2^{J(2d+1)}\,E_{J,d}(g)^{2}
+      \;=\; \Bigl(\frac{\jmp{d}{g}}{d!}\Bigr)^{2}\kappa_{d}^{2} \;>\; 0,
+    \]
+    com $\kappa_{d}$ do Lema~\ref{lem:emenda}(iii). Com $d = 0$ é a ordem
+    exata da Proposição~2 de E1.3, com a constante $2\jmp{0}{g}^{2}K_{0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Em todos os itens, para qualquer $\rho\in\Pz$,
+$E_{J,d}(g) \le \norm{\QJ(g - \rho)}$, porque
+$\rho + \PiJ(g - \rho) \in \Pz\oplus\WJ$ (a integral de $g - \rho$ é zero,
+logo $\PiJ(g-\rho)\in\WJ$); e $\norm{\QJ F}^{2} = \sum_{\lev\ge J}
+\sum_{\tsl}\inner{F}{\wav{\lev}{\tsl}}^{2}$ pela completude da base
+periodizada.
+
+(i) Tome $\rho = \pi_{g}$ de \eqref{eq:pig} e $h = g - \pi_{g}$; como
+$s > d$, $m \ge d$ e $g \in C^{d}[0,1]$. \emph{Interiores:} $\pi_{g}$ tem
+grau $\le d \le N - 1$, logo os coeficientes interiores de $h$ são os de
+$g$; com o polinômio de Taylor de $g$ de grau $m \le N - 1$ centrado num
+ponto do suporte, $\lvert g(y) - T(y)\rvert \le \lvert g\rvert_{s}
+\lvert y - y_{0}\rvert^{s}/m!$, e cada um é $\le (\lvert g\rvert_{s}/m!)
+((L-1)2^{-\lev})^{s}\norm{\psi}_{1}2^{-\lev/2}$; com no máximo $2^{\lev}$
+deles por nível, a soma da cauda é $\le C_{\mathrm{int}}2^{-2Js}$.
+\emph{Emenda:} pelo Lema~\ref{lem:bernoulli}, $\jmp{a}{h} = 0$ para
+$a < d$, e $h^{(d)} = g^{(d)} - \jmp{d-1}{g} = g^{(d)} - \int_{0}^{1}g^{(d)}$;
+o Lema~\ref{lem:emenda}(i) com $F = h$ e $n = d - 1$ (para $d = 0$, a cota
+direta $\lvert\theta\rvert \le \norm{g}_{\infty}\norm{\psi}_{1}2^{-\lev/2}$
+da Proposição~2) dá
+$\norm{\theta^{\emd}_{\lev}(h)}_{\infty} \le (\omega_{d}/d!)
+((L-1)2^{-\lev})^{d}\norm{\psi}_{1}2^{-\lev/2}$, e com no máximo $L-1$
+coeficientes por nível a cauda é $\le C_{\emd}2^{-J(2d+1)}$.
+
+(ii) Seja $m + 1 = \lceil s\rceil \le d$ e $\pi' = \sum_{k=1}^{m+1}
+\jmp{k-1}{g}\Ber{k}/k! \in \mathcal{P}^{0}_{m+1}\subseteq\Pz$, o
+polinômio do Lema~\ref{lem:bernoulli} com $m+1$ no lugar de $d$, que só
+usa as derivadas até a ordem $m$. Então $h = g - \pi'$ tem
+$\jmp{a}{h} = 0$ para $a \le m$, e $h^{(m)} = g^{(m)} - \jmp{m}{g}\Ber{1} -
+\text{const}$ é $\alpha$-Hölder em $[0,1]$ com constante
+$\le \lvert g\rvert_{s} + \lvert\jmp{m}{g}\rvert \le 2\lvert g\rvert_{s}$,
+porque $\lvert x - y\rvert \le \lvert x - y\rvert^{\alpha}$ em $[0,1]$. Na
+emenda, os polinômios de Taylor de grau $m$ dos dois lados coincidem, e o
+resto, de cada lado, é $\le 2\lvert g\rvert_{s}\lvert y\rvert^{s}/m!$;
+no interior, a conta de (i). Todo coeficiente de nível $\lev$ é então
+$\le (2\lvert g\rvert_{s}/m!)((L-1)2^{-\lev})^{s}\norm{\psi}_{1}2^{-\lev/2}$,
+com no máximo $2^{\lev}$ por nível.
+
+(iii) A emenda é a de (i), com $\omega_{d} \le 2\norm{g^{(d)}}_{\infty} <
+\infty$ pela imersão. Os coeficientes interiores de $h$ são os de $g$, e o
+passo ``Interiores'' da prova da Proposição~2 de E1.3 (operador de extensão
+e caracterização de $\Besov{s}{\pi}{r}(\R)$, que exige só $N > s$) dá a
+cota $C2^{-2J\seff}$; este item herda o estado daquele passo, que E1.3
+marcou como o passo a verificar.
+
+(iv) $E_{J,d}(g)^{2} = \min_{\rho\in\Pz}\norm{\QJ(h + \pi_{g} - \rho)}^{2}$,
+e $\pi_{g} - \rho$ percorre $\Pz$. Pelo Lema~\ref{lem:emenda}(i) com
+$F = h \in C^{d+1}$, $n = d$, $\jmp{a}{h} = 0$ para $a < d$ e
+$\jmp{d}{h} = \jmp{d}{g}$: na coordenada $i = \lev - J$, a parte de emenda
+de $\QJ h$ é $-(\jmp{d}{g}/d!)2^{-J(d+1/2)}\vt{d} + e_{J}$, com
+$\norm{e_{J}} = O(2^{-J(d+3/2)})$, e a parte interior tem norma
+$O(2^{-J(d+1)})$, ambas pela cota de $r_{\lev}$. Pelo mesmo lema com
+$F = \rho' \in \Pz$, $\QJ\rho'$ é \emph{exatamente}
+$-\sum_{a<d}c_{a}(\rho')2^{-J(a+1/2)}\vt{a}$ na emenda e zero no interior.
+Multiplicando por $2^{J(d+1/2)}$,
+\[
+  2^{J(2d+1)}E_{J,d}(g)^{2} \;=\; \min_{y\in\R^{d}}
+  \Bigl\lVert\frac{\jmp{d}{g}}{d!}\vt{d} + \sum_{a<d}y_{a}\vt{a}
+  + O(2^{-J})\Bigr\rVert^{2} + O(2^{-J}),
+\]
+pois $y_{a} = c_{a}(\rho')2^{J(d-a)}$ percorre $\R^{d}$ quando $\rho'$
+percorre $\Pz$ (Lema~\ref{lem:bernoulli}). A distância a um subespaço fixo
+de dimensão finita é $1$-Lipschitz, e o limite é
+$(\jmp{d}{g}/d!)^{2}\kappa_{d}^{2}$, positivo pelo
+Lema~\ref{lem:emenda}(iii).
+\end{proof}
+
+\begin{remark}[o caso periódico]\label{rem:periodico}
+Se $g \in C^{s}[0,1]$ é periódica até a ordem da sua regularidade,
+$\jmp{a}{g} = 0$ para $a \le m$, então $\pi_{g} = 0$ (ou $\pi' = 0$), e a
+prova de (ii) se aplica com $h = g$ qualquer que seja $d$: a emenda não é
+singularidade, e $E_{J,d}(g)^{2} = O(2^{-2Js})$. Daí a ordem efetiva que o
+resto do arquivo usa,
+\[
+  \seffd \;=\;
+  \begin{cases}
+    \seff, & \text{se as componentes emendam (o caso de D2)},\\
+    \min(\seff,\ d + 1/2), & \text{caso contrário,}
+  \end{cases}
+\]
+com $\seff = s$ no caso Hölder e $\seff = s - (1/\pi-1/2)_{+}$ no caso (iii).
+Com $d = 0$ e componentes que não emendam, $\seffd = 1/2$: é a
+Proposição~2 de E1.3. O termo polinomial não altera o viés de uma componente
+periódica.
+\end{remark}
+
+\begin{remark}[o que a conjectura do cartão dizia, e o que ficou]
+\label{rem:cartao}
+O cartão previa: expoente da emenda de $r = 0$ a $r = d$, ordem efetiva de
+$1/2$ a $d + 1/2$ e erro quadrático da peneira $2^{-J(2d+1)}$. Os itens (i),
+(iii) e (iv) do Lema~\ref{lem:aprox} provam as três afirmações, com duas
+precisões: a ordem é $\min(\seff, d + 1/2)$, e não $d + 1/2$, quando a
+componente é menos regular que $d + 1/2$ no interior; e a cota superior não
+precisa do Lema~12 de 07 (basta Taylor de ordem $d$ com os saltos
+casados), enquanto a ordem exata precisa dele e da constante do
+Lema~\ref{lem:emenda}(ii).
+\end{remark}
+
+\part*{Parte 3. O oráculo e as taxas}
+\addcontentsline{toc}{part}{Parte 3}
+
+\section{O que muda no Teorema~1}
+
+\begin{proposition}[o oráculo com \texttt{poly = d}]\label{prop:oraculo}
+Valham as Hipóteses~1 e~2 de E1.5, as de E1.4 e as Hipóteses~3 e~4 de E1.3,
+e suponha que cada $\gcomp{\cv}{\md}$ satisfaz o Lema~\ref{lem:aprox}(i) ou
+(iii) com os mesmos $(s, d)$, $1 \le d \le N-1$, e constantes uniformemente
+limitadas. Considere o desenho \eqref{eq:bloco-poly} e o comparador
+descrito acima. Então:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=*]
+  \item \textup{(viés)} com $f_{J}^{(d)} = \sum_{\cv}X_{\cv}\{\lvl{\cv} +
+    \sum_{\md}(\pi_{\gcomp{\cv}{\md}} + \PiJ h_{\cv\md})(U_{\md})\}$,
+    \[
+      \norm{f - f_{J}^{(d)}}_{L_{2}(P)}^{2} \;\le\; \mathcal{B}_{J,d}^{2}
+      := (pq)^{2}C_{X}^{2}C_{U}\max_{\cv,\md}\bigl\{C_{\mathrm{int}}
+      2^{-2J\seff} + C_{\emd}2^{-J(2d+1)}\bigr\},
+    \]
+    pela prova do Corolário~1 de E1.3 com $h_{\cv\md}$ no lugar de
+    $\gcomp{\cv}{\md}$;
+  \item \textup{(Teorema~1(i) e (iii))} valem como estão, com o posto de
+    $\Amat^{(d)}$ no lugar de $p$:
+    \[
+      \E\bigl[\normn{\PA\bveps}^{2}\bigm|\bX,\bU\bigr]
+      \;\le\; \frac{\sigma^{2}p(1 + qd)}{n},
+    \]
+    isto é, as $pqd$ colunas livres somam $\sigma^{2}pqd/n$, sem $\log$; e o
+    $\norm{\thetastar}_{1}$ da taxa lenta é o do Lema~7 de E1.5 aplicado aos
+    coeficientes interiores, mais
+    $pq(L-1)^{d+1}\norm{\psi}_{1}(\omega_{d}/d!)/(1 - 2^{-(d+1/2)})$ da
+    emenda;
+  \item \textup{(Teorema~1(ii) pelo autovalor)} vale como está, com
+    $\gtil \ge \lmin(\Gramhat)$ (Lema~4(iii) de E1.5),
+    $\lmin(\Gram) \ge \gamma_{J,d} := \kappa_{1}c_{U}\lmin(\Gd) \ge
+    \kappa_{1}c_{U}\mu_{J}/2$, e a Proposição~3(iv) de E1.4 com
+    $\gamma_{J,d}$ no lugar de $\gamma$ e
+    $R_{J}^{(d)} = pB_{X}^{2}\{1 + q(C_{\psi}2^{J} + d(d+2))\}$ no lugar de
+    $R_{J}$;
+  \item \textup{(Teorema~1(ii) pela compatibilidade)} a cota de predição e a
+    de $\norm{v}_{1}$ do Teorema~1(ii) valem com
+    \[
+      \widehat\phi^{2}(S) \;=\; \inf\Bigl\{\frac{s_{0}\,v\T\GBA v}
+      {\norm{v_{S}}_{1}^{2}} :\ \norm{v_{S^{c}}}_{1} \le
+      4\norm{v_{S}}_{1},\ v_{S}\ne 0\Bigr\}
+    \]
+    no lugar de $\gtil$, e, na população,
+    \[
+      \phi^{2}(S) \;\ge\; \kappa_{1}c_{U}\,\min\Bigl\{\frac12,\
+      \frac{s_{0}\,\mu_{J}}{2A_{d}^{2}\,pqd}\Bigr\},
+      \qquad
+      A_{d} = \sup_{J}\ \sup_{\rho\in\Pz\setminus\{0\}}
+      \frac{\norm{\text{coef. de }\PiJ\rho}_{1}}{\norm{\PiJ\rho}} < \infty ;
+    \]
+  \item \textup{(da população à amostra)} se
+    $\lVert\Gramhat - \Gram\rVert_{\max} \le \epsilon \le
+    \kappa_{1}c_{U}/\{2p(1+qd)\}$, então
+    $\lVert\GBA - \GBApop\rVert_{\max} \le C_{A}\epsilon$, com $C_{A}$ que
+    depende só de $p$, $q$, $d$, $B_{X}$, $C_{U}$, $\norm{\psi}_{1}$ e
+    $\kappa_{1}c_{U}$; e $\widehat\phi^{2}(S) \ge \phi^{2}(S)/2$ sempre que
+    $50\,C_{A}\,s_{0}\,\epsilon \le \phi^{2}(S)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) é a prova do Corolário~1 de E1.3: $f - f_{J}^{(d)} = \sum_{\cv,\md}
+X_{\cv}(\QJ h_{\cv\md})(U_{\md})$, Cauchy--Schwarz nos $pq$ termos e a
+densidade limitada, com o Lema~\ref{lem:aprox} no lugar do Lema~2.
+
+(ii) A prova do Teorema~1 usa o número de colunas de $\Amat$ só no posto
+(Lema~4) e em $\E[\normn{\PA\bveps}^{2}\mid\bX,\bU] =
+\sigma^{2}\operatorname{rank}(\Amat)/n$ (07, prova da
+Proposição~5(iii)). O posto populacional de $\Amat^{(d)}$ é cheio porque
+$\{1\}\cup\{\Leg{k}(u_{\md})\}_{k,\md}$ é ortonormal em
+$L_{2}([0,1]^{q},du)$ (integral zero entre coordenadas), e a conta da
+Proposição~3(i) dá $\lmin(\Gram_{\Amat\Amat}) \ge \kappa_{1}c_{U}$. Os
+Lemas~5 e~6 só veem as colunas penalizadas, que não mudaram. A cota de
+$\norm{\thetastar}_{1}$: os interiores pelo Lema~7, e na emenda no máximo
+$L-1$ coeficientes por nível, cada um
+$\le (\omega_{d}/d!)(L-1)^{d}\norm{\psi}_{1}2^{-\lev(d+1/2)}$ nos níveis
+com $2^{\lev} > L - 1$; os finitos níveis restantes somam uma constante que
+não depende de $J$.
+
+(iii) Pela Observação~\ref{rem:colin} e pela Proposição~\ref{prop:gram}(iii).
+Em $R_{J}^{(d)}$ entra $\sum_{k\le d}\norm{\Leg{k}}_{\infty}^{2} =
+\sum_{k\le d}(2k+1) = d(d+2)$.
+
+(iv) No Passo~5, Caso~1, da prova do Teorema~1 de E1.5, $\gtil$ entra
+apenas por $\norm{v_{S}}_{1} \le \sqrt{s_{0}}\,\normn{\Btil v}/\sqrt{\gtil}$,
+no cone $\norm{v_{S^{c}}}_{1}\le 4\norm{v_{S}}_{1}$ que o próprio caso
+produz; a definição de $\widehat\phi^{2}(S)$ dá exatamente essa
+desigualdade com $\widehat\phi$ no lugar de $\sqrt{\gtil}$. O Caso~2 não
+usa $\gtil$ para a predição. (A cota de $\norm{v}_{2}$ usa o autovalor e não
+se transfere.) Para a população: a forma quadrática de $\GBApop$ é
+$v\T\GBApop v = \min_{b}\E[(\Bmat v - \Amat b)^{2}]$, e
+$\Bmat v - \Amat b = \sum_{\cv}X_{\cv}\varphi_{\cv}(\bU)$ com
+$\varphi_{\cv} = -b_{\cv0} + \sum_{\md}(w_{\cv\md} - \rho_{\cv\md})(u_{\md})$,
+$w_{\cv\md}\in\WJ$ a função de $v_{\cv\md}$ e $\rho_{\cv\md}\in\Pz$. A conta
+da Proposição~3(i) dá $\E[(\cdot)^{2}] \ge \kappa_{1}c_{U}\sum_{\cv}\int
+\varphi_{\cv}^{2}du$, e, como os termos de coordenadas diferentes são
+ortogonais (integral zero),
+$\int\varphi_{\cv}^{2}du \ge \sum_{\md}\norm{w_{\cv\md} - \rho_{\cv\md}}^{2}$.
+Minimizar em $\rho_{\cv\md}$ dá $v_{\cv\md}\T(I - M\T M)v_{\cv\md}$, logo
+$\GBApop \succeq \kappa_{1}c_{U}H$, $H = \operatorname{diag}_{\cv\md}(I -
+M\T M)$. Seja $\mathcal{D}$ a soma, sobre os $pq$ blocos, das imagens de
+$M\T$ (dimensão $pqd$), e $v = v_{\parallel} + v_{\perp}$ a decomposição
+ortogonal correspondente. Pela Proposição~\ref{prop:gram}(iii), $H$ vale $1$
+em $\mathcal{D}^{\perp}$ e é $\succeq\mu_{J}$ em $\mathcal{D}$, de modo que
+$v\T Hv \ge \norm{v_{\perp}}^{2} + \mu_{J}\norm{v_{\parallel}}^{2}$. Uma base
+ortonormal de $\mathcal{D}$ é formada pelos vetores de coeficientes de
+$\PiJ\rho_{i}/\norm{\PiJ\rho_{i}}$, com $\rho_{i}$ os vetores singulares de
+$M$, de norma $\ell_{1}$ no máximo $A_{d}$; logo
+$\norm{v_{\parallel}}_{1} \le A_{d}\sqrt{pqd}\,\norm{v_{\parallel}}$ e
+\[
+  \norm{v_{S}}_{1}^{2} \;\le\; 2s_{0}\norm{v_{\perp}}^{2}
+  + 2A_{d}^{2}pqd\,\norm{v_{\parallel}}^{2}
+  \;\le\; \max\Bigl\{2s_{0},\ \frac{2A_{d}^{2}pqd}{\mu_{J}}\Bigr\}\,v\T Hv,
+\]
+que é a cota de $\phi^{2}(S)$, sem uso do cone. Em $A_{d}$, o supremo é
+sobre $J \ge 1$ e sobre os $\rho$ com $\PiJ\rho \ne 0$, que são os que geram
+$\mathcal{D}$. $A_{d} < \infty$: pelo Lema~\ref{lem:emenda}(i), nos níveis
+com $2^{\lev} > L - 1$ os coeficientes de $\rho$ são os $L-2$ da emenda, de
+norma $\ell_{1}$ $\le C\norm{c(\rho)}2^{-\lev/2}$, somável; nos finitos
+níveis restantes, cada coeficiente é $\le\norm{\rho}$; e
+$\norm{\PiJ\rho}^{2} = \norm{\rho}^{2} - \norm{\QJ\rho}^{2} \ge
+\norm{\rho}^{2}/2$ para $J \ge J_{1}$, pela Proposição~\ref{prop:gram}(iv).
+Para cada um dos finitos $J < J_{1}$, a razão é limitada por
+$\sqrt{\NJ}$, porque $\norm{x}_{1}\le\sqrt{\NJ}\,\norm{x}_{2}$ em
+$\R^{\NJ}$.
+
+(v) Com $\Delta = \Gramhat - \Gram$, $\lVert\Delta\rVert_{\max}\le\epsilon$
+e $m_{A} = p(1+qd)$: $\lVert\Delta_{\Amat\Amat}\rVert_{\mathrm{op}} \le
+m_{A}\epsilon \le \kappa_{1}c_{U}/2$, logo
+$\lVert\Gramhat_{\Amat\Amat}^{-1}\rVert_{\mathrm{op}} \le 2/(\kappa_{1}c_{U})$
+e $\lVert\Gramhat_{\Amat\Amat}^{-1} - \Gram_{\Amat\Amat}^{-1}
+\rVert_{\mathrm{op}} \le 2m_{A}\epsilon/(\kappa_{1}c_{U})^{2}$. As entradas
+de $\Gram_{\Bmat\Amat}$ são $\le c_{\times} := B_{X}^{2}\sqrt{2d+1}\,
+C_{U}\norm{\psi}_{1}$, porque $\norm{\wav{\lev}{\tsl}}_{L_{1}} \le
+\norm{\psi}_{1}$ e $\lvert\Leg{k}\rvert\le\sqrt{2k+1}$; cada linha tem norma
+euclidiana $\le\sqrt{m_{A}}\,c_{\times}$ e a sua perturbação
+$\le\sqrt{m_{A}}\,\epsilon$. Expandindo
+$\Gramhat_{a\Amat}\Gramhat_{\Amat\Amat}^{-1}\Gramhat_{\Amat b} -
+\Gram_{a\Amat}\Gram_{\Amat\Amat}^{-1}\Gram_{\Amat b}$ em três diferenças
+e somando $\lvert\Delta_{ab}\rvert\le\epsilon$, sai $C_{A} = 1 +
+m_{A}\{(3c_{\times} + 2\epsilon)/(\kappa_{1}c_{U}) +
+2c_{\times}(c_{\times} + \epsilon)/(\kappa_{1}c_{U})^{2}\}$. No cone,
+$\norm{v}_{1}\le 5\norm{v_{S}}_{1}$, logo
+$\lvert v\T(\GBA - \GBApop)v\rvert \le 25\,C_{A}\epsilon\norm{v_{S}}_{1}^{2}$
+e $\widehat\phi^{2}(S) \ge \phi^{2}(S) - 25\,C_{A}\,s_{0}\epsilon$.
+\end{proof}
+
+A concentração de $\lVert\Gramhat - \Gram\rVert_{\max}$ é a desigualdade de
+Bernstein entrada a entrada mais a cota da união: cada produto
+$Z_{a}Z_{b}$ é limitado por $M_{J} = B_{X}^{2}\max\{\norm{\psi}_{\infty}^{2}
+2^{J-1},\,2d+1\}$ e tem variância $\le M_{J}B_{X}^{2}C_{U}$, de modo que,
+com probabilidade pelo menos $1 - \alpha$,
+\begin{equation}
+  \label{eq:eps-n}
+  \lVert\Gramhat - \Gram\rVert_{\max} \;\le\; \epsilon_{n}
+  \;\asymp\; B_{X}^{2}\norm{\psi}_{\infty}
+  \sqrt{\frac{C_{U}\,2^{J}\log(D/\alpha)}{n}},
+  \qquad D = p(1+qd) + pq\NJ,
+\end{equation}
+sempre que $2^{J}\log D/n \to 0$.
+
+\section{As taxas}
+
+\begin{corollary}[as taxas com \texttt{poly = d}]\label{cor:taxa-poly}
+Nas condições da Proposição~\ref{prop:oraculo}, sob a Hipótese de regime
+assintótico de E1.6 com $\penn$ de lá, tome $s_{0} = d_{n} = pq(2^{J_{n}}-1)$
+e $\seffd$ da Observação~\ref{rem:periodico}. Então, para $d \ge 1$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=*]
+  \item \textup{(pelo autovalor)} se $\seffd > d - 1/2$ e
+    $2^{J_{n}} \asymp (n/\log n)^{1/(2\seffd + 2d)}$,
+    \[
+      \normn{\widehat f - f}^{2} \;=\;
+      O_{p}\Bigl(\bigl(\tfrac{\log n}{n}\bigr)^{2\seffd/(2\seffd + 2d)}\Bigr);
+    \]
+  \item \textup{(pela compatibilidade)} se $\seffd > d$ e
+    $2^{J_{n}} \asymp (n/\log n)^{1/(2\seffd + 2d - 1)}$,
+    \[
+      \normn{\widehat f - f}^{2} \;=\;
+      O_{p}\Bigl(\bigl(\tfrac{\log n}{n}\bigr)^{2\seffd/(2\seffd + 2d - 1)}\Bigr).
+    \]
+    Com $d = 1$ é a taxa do Teorema~2 de E1.6,
+    $(\log n/n)^{2\seffd/(2\seffd+1)}$, com $\seffd = \min(\seff, 3/2)$ no
+    lugar do $1/2$ das componentes que não emendam, desde que $\seff > 1$;
+  \item em (i) e (ii), o termo dos níveis $\sigma^{2}p(1+qd)/n$ é de ordem
+    estritamente menor.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Em ambos, $\normn{\widehat f - f}^{2} \le 3(\normn{\Btil v}^{2} +
+4\normn{\bb}^{2} + \normn{\PA\bveps}^{2})$ (Teorema~1(iii)),
+$\normn{\bb}^{2} = O_{p}(\mathcal{B}_{J,d}^{2}) = O_{p}(2^{-2J\seffd})$ por
+Markov e pela Proposição~\ref{prop:oraculo}(i), e
+$\penn^{2} \asymp J_{n}/n$.
+
+(i) Pela Proposição~\ref{prop:oraculo}(iii), vale $\gtil \ge
+\gamma_{J,d}/2$ com probabilidade que tende a $1$ assim que
+$n\gamma_{J,d}^{2}/(R_{J}^{(d)}\log D)$ tende a infinito; com
+$\gamma_{J,d}\asymp 2^{-J(2d-1)}$ e $R_{J}^{(d)}\asymp 2^{J}$, isso é
+$2^{J(4d-1)}\log n/n \to 0$, que ao longo de $J_{n}$ vale se e só se
+$4d - 1 < 2\seffd + 2d$, isto é $\seffd > d - 1/2$. O termo de estimação é
+\[
+  \penn^{2}d_{n}/\gtil \;\asymp\; (J_{n}/n)\,2^{J_{n}}\,2^{J_{n}(2d-1)}
+  \;=\; (J_{n}/n)\,2^{2dJ_{n}},
+\]
+e o balanço com $2^{-2J_{n}\seffd}$ dá a escolha de $J_{n}$ e a taxa.
+
+(ii) Pela Proposição~\ref{prop:oraculo}(iv) com $S$ cheio,
+$d_{n}\mu_{J}/(2A_{d}^{2}pqd) \ge \nu_{d}t_{d}^{2}2^{-J(2d-2)}/(4A_{d}^{2}d)$
+para $2^{J} > L - 1$, pela Proposição~\ref{prop:gram}(iv), logo $\phi^{2} \gtrsim 2^{-J(2d-2)}$, constante quando
+$d = 1$. Por (v) e \eqref{eq:eps-n}, $\widehat\phi^{2}\ge\phi^{2}/2$ com
+probabilidade que tende a $1$ assim que
+$s_{0}\epsilon_{n}/\phi^{2} \asymp 2^{J}2^{J/2}(J/n)^{1/2}2^{J(2d-2)} \to 0$,
+isto é, de novo, $2^{J(4d-1)}\log n/n \to 0$; ao longo de $J_{n}$ isso é
+$4d - 1 < 2\seffd + 2d - 1$, isto é $\seffd > d$. O termo de estimação é
+$\penn^{2}d_{n}/\widehat\phi^{2} \asymp (J_{n}/n)2^{J_{n}(2d-1)}$, e o balanço
+com $2^{-2J_{n}\seffd}$ dá a escolha e a taxa. Para $d = 1$,
+$\seffd > 1$ é $\seff > 1$, e o expoente é $2\seffd/(2\seffd + 1)$.
+
+(iii) $2\seffd/(2\seffd + 2d - 1) < 1$ e $p(1+qd)$ não depende de $n$.
+\end{proof}
+
+O quadro dos expoentes $\eta$ de $(\log n/n)^{\eta}$, para uma componente
+analítica não periódica (a \texttt{expo} do G2) e para uma periódica suave,
+com $N = 4$ (D15):
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+  \toprule
+  & $d = 0$ & \texttt{poly = 1} & \texttt{poly = 2} & intervalo (Cor.~6) \\
+  \midrule
+  não periódica, analítica & $1/2$ & $3/4$ & $\ge 5/8$; conj.\ $3/4$ & $8/9$ \\
+  periódica, $\seff = N$ & $8/9$ & $8/9$ & $\ge 8/11$; conj.\ $3/4$ & $8/9$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Os valores sem ``conj.'' são do Corolário~\ref{cor:taxa-poly}(ii)
+e, na primeira coluna, do Teorema~2 de E1.6 com $\seff = 1/2$ e $\seff = 4$;
+os ``$\ge$'' são o que a prova entrega, e a conjectura é a da observação
+abaixo.
+
+\begin{remark}[conjectura: com $d \ge 2$ o estimador $\ell_{1}$ não ganha
+taxa]\label{rem:conj}
+O Corolário~\ref{cor:taxa-poly}(ii) não é justo para $d \ge 2$ por um
+motivo que parece ser do estimador e não da prova. Sejam $e_{a}$,
+$a = 0,\dots,d-1$, os vetores unitários de $\mathcal{D}$ num bloco, com
+$e_{a}\T He_{a} = \mu^{(a)}\asymp 2^{-J(2a+1)}$
+(Observação~\ref{rem:colin}), e $z$ o subgradiente de
+$\norm{\cdot}_{1}$ em $\widehat\btheta$. A condição de KKT na direção
+$e_{a}$ obriga o resíduo perfilado a ter correlação $\penn\inner{z}{e_{a}}$
+com $\Btil e_{a}$, cuja norma ao quadrado é $\asymp\mu^{(a)}$; no regime
+linear isso desloca $\widehat\btheta$ de $\penn\inner{z}{e_{a}}/\mu^{(a)}$
+nessa direção, a um custo de predição
+$\penn^{2}\inner{z}{e_{a}}^{2}/\mu^{(a)}$; se o deslocamento passa da
+componente $\inner{\thetastar}{e_{a}}$, a direção é descartada, a um custo
+$\mu^{(a)}\inner{\thetastar}{e_{a}}^{2}$. Como $e_{a}$ vive nos
+coeficientes da emenda dos níveis baixos, com norma $\ell_{1}$ limitada,
+$\inner{z}{e_{a}}$ e $\inner{\thetastar}{e_{a}}$ são de ordem $1$ para uma
+componente genérica. O erro de predição seria então, a menos de constantes,
+\[
+  \frac{J}{n}2^{J} \;+\; \sum_{a=1}^{d-1}\min\Bigl\{\frac{J}{n}2^{J(2a+1)},\
+  2^{-J(2a+1)}\Bigr\} \;+\; 2^{-2J\seffd},
+\]
+e, com $2^{J} = (n/J)^{x}$, o termo $a = 1$ limita o expoente a
+$\max_{x}\min\{1 - x,\ \max(1 - 3x,\ 3x)\} = 3/4$, atingido em $x = 1/4$,
+quer a componente emende ou não, desde que $\seffd \ge 3/2$ (para que o viés
+$2^{-2J\seffd}$ não seja o que limita em $x = 1/4$). A conjectura é: para $d \ge 2$, com o
+$\ell_{1}$ em todos os níveis, o expoente é $3/4$ tanto para componentes
+não periódicas quanto para periódicas suaves; isto é, \texttt{poly = 2}
+não ganha taxa sobre \texttt{poly = 1} e, no caso periódico suave, perde
+($8/9 \to 3/4$). O que falta para prová-la: (a) uma cota \emph{inferior}
+para o LASSO ao longo de direções quase nulas do desenho perfilado, pela
+KKT; (b) que $\inner{z}{e_{1}}$ e $\inner{\thetastar}{e_{1}}$ não se anulem
+(uma componente com simetria pode anulá-los: $\sin(2\pi u)$ é ortogonal a
+$\Ber{2}$); (c) para a cota superior $3/4$ com $d = 2$, um comparador que
+descarte $e_{1}$ e uma condição de desenho que não veja essa direção, o que
+a compatibilidade, sendo um pior caso sobre o cone, não faz. Nada disso
+afeta o Lema~\ref{lem:aprox}: a peneira por mínimos quadrados, sem
+penalidade, tem o viés $2^{-J(2d+1)}$ e a variância $(2^{J} + d)/n$, e a
+sua taxa não depende da base escolhida para o mesmo espaço.
+\end{remark}
+
+\part*{Parte 4. O que custa}
+\addcontentsline{toc}{part}{Parte 4}
+
+\section{No caso periódico, e contra a base do intervalo}
+
+\paragraph{No caso periódico.} Se as componentes emendam, $\pi_{g} = 0$, o
+comparador e o viés são os de antes (Observação~\ref{rem:periodico}), e o
+termo polinomial só pode custar variância. Ela tem duas partes. A primeira é
+paramétrica e está provada: $\sigma^{2}pqd/n$ a mais no termo dos níveis
+(Proposição~\ref{prop:oraculo}(ii)), exata em média, como a Observação do
+Teorema~1 já dizia e como 07 mediu para o termo análogo da base do intervalo.
+A segunda vem da colinearidade da Proposição~\ref{prop:gram}: a constante de
+desenho cai de $\kappa_{1}c_{U}$ para
+$\kappa_{1}c_{U}\min\{1/2,\ s_{0}\mu_{J}/(2A_{d}^{2}pqd)\}$. Com $d = 1$ e o
+suporte cheio do Teorema~2, $s_{0}\mu_{J}$ é de ordem $1$, e a taxa do caso
+periódico não muda (Corolário~\ref{cor:taxa-poly}(ii) com $\seffd = \seff$);
+com oráculo esparso (o Corolário~5 de E1.6, que troca $d_{n}$ por $M^{\star}
+\ll 2^{J}$) a constante cai com $M^{\star}\mu_{J}$, e o custo deixa de ser
+de constante. Com $d \ge 2$ a segunda parte é, pela conjectura, de taxa.
+Os $+6{,}2\%$ que o G2 mediu na célula \texttt{smooth} com o
+\texttt{poly2} (D124) somam as duas partes e a mudança do $J$ escolhido pela
+validação cruzada; separá-las pede a conferência (P3) proposta no handoff.
+
+\paragraph{Contra a base do intervalo (D128).} As duas opções tiram a
+emenda por caminhos opostos. A do intervalo não tem emenda, ao preço de
+$2^{\jzero} - 1 = 15$ colunas de escala livres por bloco ($\jzero = 4$ do
+Daublet 8), que são ortonormais e ortogonais às wavelets: sem colinearidade,
+com $\lmin$ inteiro. A polinomial mantém a base periodizada e casa a emenda
+com $d$ colunas por bloco, que são poucas mas quase colineares com as
+wavelets. As colunas livres são $p$, $p(1+qd)$ e
+$p\{1+q(2^{\jzero}-1)\}$; com $p = 3$ e $q = 2$, os números de 07
+completados, e a constante pontual da polinomial acrescida do termo
+$d(d+2)$ de $R_{J}^{(d)}$:
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+  \toprule
+  & periódica (D2) & \texttt{poly = 1} & \texttt{poly = 2} & intervalo (CDV) \\
+  \midrule
+  colunas livres & $3$ & $9$ & $15$ & $93$ \\
+  $\sigma^{2}\times$livres$/n$, $n = 1000$ & $0{,}003$ & $0{,}009$ & $0{,}015$ & $0{,}093$ \\
+  \quad $n = 250$ & $0{,}012$ & $0{,}036$ & $0{,}060$ & $0{,}372$ \\
+  colinearidade $\mu_{J}$ & --- & $\asymp 2^{-J}$ & $\asymp 2^{-3J}$ & --- \\
+  constante pontual & $1{,}30$ a $1{,}36$ & idem & idem & $\approx 7{,}55$ \\
+  $J$ acessíveis & todos & todos & todos & $J > \jzero$ \\
+  ordem do viés, não periódica & $1/2$ & $\min(\seff, 3/2)$ & $\min(\seff, 5/2)$ & $\seff$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Nos $n$ do projeto o termo paramétrico favorece a polinomial por
+um fator de $6$ a $10$, e é por isso que D124 e D128 a escolheram como
+remédio. Assintoticamente a do intervalo é a melhor das duas para uma
+componente suave não periódica ($8/9$ contra $3/4$), e a polinomial com
+$d = 1$ já captura o ganho que a teoria sustenta sobre a periódica
+($1/2 \to 3/4$).
+
+\part*{Parte 5. Conferência e limites}
+\addcontentsline{toc}{part}{Parte 5}
+
+\section{Conferência numérica}
+
+\texttt{derivations/check/10-fronteira.R} (E9.2a; log em
+\texttt{wafc/cache/e92a/10-fronteira.log}) ajusta, sem ruído e por mínimos
+quadrados em todas as colunas do desenho, a componente \texttt{expo}
+($\exp(2u)$ centrada e normalizada, analítica, com $\jmp{0}{g}$,
+$\jmp{1}{g}$ e $\jmp{2}{g}$ não nulos), em $J = 5,\dots,9$ com
+$n = 2^{J+4}$, e mede a inclinação de $\log_{2}$ do erro quadrático médio
+numa grade fina contra $J$. Mediu $-2{,}99$ com \texttt{poly = 1} e
+$-4{,}94$ com \texttt{poly = 2}.
+
+O Lema~\ref{lem:aprox} prevê exatamente essas inclinações: pelo item (i) o
+erro é $O(2^{-J(2d+1)})$, porque o termo interior de uma função analítica cai
+como $2^{-2JN} = 2^{-8J}$; pelo item (iv) a ordem é exata, com constante
+$(\jmp{d}{g}/d!)^{2}\kappa_{d}^{2} > 0$. A inclinação prevista é
+$-(2d+1)$, isto é $-3$ e $-5$, e as medidas diferem em $0{,}01$ e
+$0{,}06$. Duas ressalvas. O script mede a projeção empírica de mínimos
+quadrados com $16$ pontos por coluna, e não a projeção de $L_{2}[0,1]$ do
+lema; as duas diferem por uma constante de concentração da Gram empírica
+(Proposição~3(iv) de E1.4), que não muda a inclinação. E a medida confirma a
+parte não trivial do item (iv): se $\kappa_{d}$ fosse nulo para o Daublet 8,
+a inclinação seria $-(2d+3)$ ou mais íngreme, porque o que sobra na prova
+de (iv) é o resto da emenda, $O(2^{-J(2d+3)})$, e o interior, $O(2^{-8J})$
+para esta $g$ analítica. O lema também prevê, na faixa de
+fronteira de largura $2^{-J}$ que o script lê à parte, uma inclinação uma
+unidade menor, $-2d$, porque a parte da emenda de $\QJ h$ vive a distância
+$\le (L-1)2^{-J}$ da emenda e é autossemelhante em $J$.
+
+O que a Proposição~\ref{prop:gram} e o Lema~\ref{lem:emenda} pedem, e que
+nenhum script versionado mede ainda, vai como proposta no handoff: (P1)
+$\Lambda_{r}$ nos inteiros e $K_{r}$ para o Daublet 8, $r = 0,\dots,3$;
+(P2) $\mu_{J}$ e $\lmin(\Gd)$ contra $J$, com inclinações previstas $-1$
+($d = 1$) e $-3$ ($d = 2$); (P3) o LASSO com ruído, \texttt{poly} em
+$0, 1, 2$, numa componente não periódica e numa periódica, para testar o
+Corolário~\ref{cor:taxa-poly}(ii) e a Observação~\ref{rem:conj}.
+
+\section{O que isto não cobre}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{O LASSO em blocos.} O enunciado principal do artigo é o
+    Corolário~11 de \texttt{08-blocos.tex} (D47), do LASSO em blocos na
+    forma balanceada (D44); aqui a análise é a do $\ell_{1}$ coordenado do
+    Teorema~1. A colinearidade da Proposição~\ref{prop:gram} é do desenho
+    (o espaço livre contra as colunas penalizadas), não da penalidade, e
+    chega à versão em blocos; quanto ela custa ali depende de como os
+    pedaços agrupam os coeficientes da emenda dos níveis baixos, onde as
+    direções quase nulas vivem, e D44 põe esses níveis num pedaço só.
+  \item \textbf{A taxa com $d \ge 2$} é conjectura
+    (Observação~\ref{rem:conj}); o provado é o
+    Corolário~\ref{cor:taxa-poly}(ii), pior que o de $d = 1$.
+  \item \textbf{Besov com $s \le d + 1/\pi$ e $\pi < \infty$.} O caso
+    Hölder está inteiro (Lema~\ref{lem:aprox}(i) e (ii)); em Besov com
+    $s \le d + 1/\pi$ a colagem dos dois lados da emenda pede o teorema de
+    traços, e não está feita. A conjectura é que a ordem seja $\seff$.
+  \item \textbf{$d \ge N$.} Um polinômio de grau $\ge N$ não é anulado pelos
+    momentos nulos, e o passo interior do Lema~\ref{lem:aprox} falha para
+    $\pi_{g}$. Como o erro de aproximação é monótono em $d$, a ordem fica
+    presa em $N - 1/2$ e as colunas além de $d = N - 1$ são só custo. O
+    código aceita qualquer \texttt{poly} $\ge 0$ (\texttt{wafc\_check\_poly}).
+  \item \textbf{A margem $\varepsilon > 0$ junto com \texttt{poly = d}} não
+    é tratada; D35 fixou $\varepsilon = 0$.
+  \item \textbf{O caminho da compressibilidade} (Corolário~5 de E1.6, a taxa
+    em $s$) usa oráculo esparso, e a cota de $\phi^{2}$ da
+    Proposição~\ref{prop:oraculo}(iv) cai com $s_{0}\mu_{J}$; não está
+    feito.
+  \item \textbf{A cota inferior} de \texttt{09-cota-inferior.tex} não foi
+    refeita para a classe não periódica; o item (iv) do
+    Lema~\ref{lem:aprox} é exatidão da peneira, não do minimax.
+  \item \textbf{As constantes.} $C_{\emd}$ cresce como
+    $(L-1)^{2d}/(d!)^{2}$ e é grosseira; a constante que se mede é
+    $(\jmp{d}{g}/d!)^{2}\kappa_{d}^{2}$. As condições $\seff > d$ e
+    $\seffd > d - 1/2$ do Corolário~\ref{cor:taxa-poly} vêm da transferência
+    pela norma do máximo e podem ser artefato.
+  \item \textbf{O condicionamento numérico.} Com \texttt{poly = 2} e $J$
+    moderado, $\lmin(\Gd)$ já é pequeno (P2 medirá); o efeito sobre o
+    \texttt{glmnet} com colunas livres não foi analisado.
+  \item \textbf{A escolha de $d$} não tem regra adaptativa aqui.
+\end{itemize}
+
+\section*{Referências}
+\sloppy
+
+\begin{itemize}[nosep]
+  \item Cohen, A., Daubechies, I. e Vial, P. (1993). Wavelets on the interval
+    and fast wavelet transforms. \emph{Applied and Computational Harmonic
+    Analysis} 1, 54--81. (\texttt{cohen1993wavelets}.) A base do
+    intervalo, contra a qual a Parte~4 compara.
+  \item Daubechies, I. (1992). \emph{Ten Lectures on Wavelets}. CBMS-NSF
+    Regional Conference Series in Applied Mathematics 61. SIAM.
+    (\texttt{Daubechies-1992}.) A fatoração de $m_{0}$ pelos momentos nulos
+    e a identidade de ortonormalidade usadas no
+    Lema~\ref{lem:emenda}(ii) [VERIFICAR as seções, cap.~5 e~6].
+  \item Horn, R. A. e Johnson, C. R. (2013). \emph{Matrix Analysis}, 2.\ ed.
+    Cambridge University Press. O teorema de Ostrowski da
+    Observação~\ref{rem:colin} [VERIFICAR: obra não está em
+    \texttt{docs/referencias-verificadas.bib}; número do teorema de memória].
+  \item Triebel, H. (1983). \emph{Theory of Function Spaces}. Monographs in
+    Mathematics 78. Birkhäuser. (\texttt{Triebel-1983}.) A imersão de
+    $\Besov{s}{\pi}{r}[0,1]$ em $C^{d}[0,1]$ do Lema~\ref{lem:aprox}(iii)
+    [VERIFICAR a seção].
+\end{itemize}
+
+Arquivos do próprio projeto citados sem repetir a prova:
+\texttt{01-identificabilidade.md} (Lema~1, Proposição~1),
+\texttt{02-aproximacao-besov.tex} (Hipóteses 1, 3 e 4, Lema~2, Corolário~1,
+Proposição~2), \texttt{03-desenho-produtos.tex} (Proposição~3),
+\texttt{04-oraculo.tex} (Lemas 4 a 7, Teorema~1),
+\texttt{05-taxas.tex} (Hipótese de regime, Teorema~2, Corolário~5) e
+\texttt{07-rota-intervalo.tex} (Lema~12, Proposição~5, Corolário~6). A
+conferência é a de \texttt{derivations/check/10-fronteira.R} (E9.2a).
+
+\end{document}

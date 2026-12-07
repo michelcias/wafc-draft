@@ -170,6 +170,28 @@ wafc_rescale <- function(u, eps = 0, location = NULL, scale = NULL,
 #'   them. The default \code{0} is the design without them. Only with
 #'   \code{boundary = "periodic"}: the interval basis already reproduces the
 #'   polynomials of degree below \eqn{L/2}.
+#'
+#'   When to use it: a periodized wavelet sees \eqn{[0,1]} as a circle, so a
+#'   component that trends, or whose values at the two ends of the range of
+#'   \eqn{U_m} differ, has a jump where 1 joins 0, and the wavelet
+#'   coefficients pay for it at every level. The polynomial term takes the
+#'   trend out of the wavelet part, which is then left with a function whose
+#'   ends nearly agree (see the supplement). In the gate G2 of the
+#'   simulation study (decision D124), the ratio of the error with
+#'   \code{poly = 2} to that of \code{mgcv::gam} with REML was 1.09 and
+#'   1.14 (\eqn{n = 500} and 1000) in the cell with monotone trends, within
+#'   the ratio the WAFC has on smooth periodic components plus 0.05, and
+#'   0.95 and 0.94 in the cell with trends added to inhomogeneous
+#'   components, while on periodic components the term cost up to 6\% of
+#'   the error of the default. The default stays \code{0} for that reason; \code{poly = 2}
+#'   is the choice when the components are expected to trend.
+#'
+#'   With \eqn{d > 0} the penalty never sets a block to zero, since its
+#'   polynomial columns are not penalized: the selection of the structure is
+#'   then made by the threshold of \code{\link{wafc_threshold}} (the default
+#'   of \code{\link{cv.wafc}}), which reads the norm of all the coefficients
+#'   of the block, the polynomial ones included, and sets the whole block to
+#'   zero.
 #' @param rescale Logical. If \code{TRUE} (default), each modulating
 #'   covariate is mapped to \eqn{[\epsilon, 1-\epsilon]} by
 #'   \code{\link{wafc_rescale}} before the basis is evaluated, and the

@@ -109,7 +109,7 @@ plot.wafc <- function(x, which = "components", s = NULL, truth = NULL,
       fn <- wafc_functions(x, s = s, grid = grid, n_grid = n_grid)
       th <- x[["threshold"]]
       if (is.null(th)) {
-        zero <- fn[["nonzero"]] == 0L
+        zero <- fn[["norm"]] == 0
         note <- "shaded: zero block"
       } else {
         ## the thresholded fit of a "cv.wafc" read as a "wafc" object
@@ -245,7 +245,7 @@ plot.cv.wafc <- function(x, which = NULL, s = "lambda.min",
         note <- sprintf("shaded: set to zero by the threshold \"%s\"",
                         th[["rule"]])
       } else {
-        zero <- fn[["nonzero"]] == 0L
+        zero <- fn[["norm"]] == 0
         norm <- fn[["norm"]]
         note <- "shaded: zero block"
       }

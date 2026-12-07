@@ -168,7 +168,13 @@
 #'   zero penalty factor; the sparse group LASSO, which penalizes each block
 #'   as a group, does not take them. They are not counted in \code{npen} nor
 #'   in \code{nzero}, and the defaults (\code{"periodic"}, \code{0}) are the
-#'   design without them.
+#'   design without them. The polynomial term, \code{poly = 2}, is the
+#'   option for components that trend or whose values at the two ends of
+#'   the range of the modulating covariate differ, which the periodized
+#'   basis reads as a jump; on periodic components it costs up to 6\% of
+#'   the error of the default (the gate G2 of the simulation study). Its
+#'   rate is in the supplement. See the argument \code{poly} of
+#'   \code{\link{wafc_design}}.
 #'
 #' @return An object of class \code{"wafc"}: a list with the fitted
 #'   \code{design}, the response \code{y}, the \code{penalty}, the path

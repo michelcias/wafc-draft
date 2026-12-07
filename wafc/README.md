@@ -271,6 +271,47 @@ plot(cvfit$wafc.fit, which = "path", s = cvfit$lambda.min)
 dev.off()
 ```
 
+## Componentes com tendência: `poly = 2` (E11.1a, D124)
+
+A base periodizada lê `[0, 1]` como círculo: uma componente com tendência,
+ou com valores diferentes nas duas pontas da amplitude de `U_m`, tem um
+salto onde o 1 encontra o 0. A opção `poly = d` (padrão `0`) põe em cada
+bloco `(ℓ, m)` as colunas `X_ℓ P_k(U_m)`, `k = 1, …, d`, com `P_k` o
+Legendre deslocado, ortonormal e centrado em `[0, 1]`, sem penalidade; a
+componente `ĝ_{ℓm}` devolvida por `wafc_functions()`, `predict(type =
+"beta")` e `plot()` é a soma do polinômio e das ondaletas, e a predição em
+dados novos reconstrói o polinômio na escala do treino. Como as colunas do
+polinômio não são penalizadas, nenhum bloco zera no caminho: a estrutura
+sai só do limiar, que lê a norma de todos os coeficientes do bloco,
+polinômio incluído, e zera o bloco inteiro. No G2, o `poly = 2` deu
+razão ao `gam.reml` de 1,09 e 1,14 na `trend` e 0,95 e 0,94 na
+`trend.inhom` (`n = 500` e 1000), ao custo de até 6% nas componentes
+periódicas do núcleo; por isso é opção, não padrão.
+
+```r
+source("wafc/R/load.R")
+d <- simulate_wafc(500, p = 3, q = 2, scenario = "trend", seed = 2026)
+novo <- simulate_wafc(1000, p = 3, q = 2, scenario = "trend", seed = 7)
+set.seed(1); per <- cv.wafc(d$x, d$u, d$y)            # periódica
+set.seed(1); pol <- cv.wafc(d$x, d$u, d$y, poly = 2)  # com o polinômio
+rmse <- function(f) sqrt(mean((predict(f, novo$x, novo$u) - novo$f)^2))
+c(periodica = rmse(per), poly2 = rmse(pol))
+pol$threshold$kept
+```
+
+Conferido em 2026-12-07 com `Rscript --vanilla`, em 49 s:
+
+```
+periodica     poly2 
+0.4728157 0.1816694 
+      u1    u2
+x1  TRUE  TRUE
+x2  TRUE FALSE
+x3 FALSE FALSE
+```
+
+O limiar mantém exatamente os três blocos ativos do cenário.
+
 | Arquivo | Etapa | O que tem |
 |---|---|---|
 | `R/load.R` ✓ | E2.1 | `wafc_depends`, `wafc_attach()`, `wafc_check_suggests()` e o `source()` de `R/*.R`; carrega com `source("wafc/R/load.R")` da raiz |

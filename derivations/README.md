@@ -5,7 +5,8 @@ Um resultado por arquivo, numerado na ordem de dependência do plano (E1):
 E1.3b), `03-desenho-produtos.tex`, `04-oraculo.tex`, `05-taxas.tex`,
 `06-selecao-limiar.tex` (E1.7c, com o adendo de E1.12), `07-rota-intervalo.tex` (E1.8),
 `08-blocos.tex` (E1.12: a teoria do block LASSO balanceado de D44),
-`09-cota-inferior.tex` (E1.9: a cota inferior minimax no nível da taxa), mais as
+`09-cota-inferior.tex` (E1.9: a cota inferior minimax no nível da taxa),
+`10-termo-polinomial.tex` (E11.1b: a teoria do termo polinomial não penalizado, `poly = d`, de D124), mais as
 sondagens `06a-sondagem-irrepresentabilidade.md` (E1.7a) e
 `08a-sondagem-blocos.md` (E1.11), que são veredito e não resultado. Cada um com
 enunciado, hipóteses, prova, "o que isso não cobre" e o parágrafo da

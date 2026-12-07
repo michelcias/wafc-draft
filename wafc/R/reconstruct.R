@@ -104,9 +104,17 @@ wafc_functions <- function(object, s = NULL, grid = NULL, n_grid = 512L,
 
 #' Structure selected by a WAFC fit, block by block
 #'
-#' The number of non-zero wavelet coefficients and the Euclidean norm of
-#' \eqn{\hat\theta_{\ell m}} in each block \eqn{(\ell, m)}. A block that is
-#' entirely zero says that the fit left \eqn{\hat\beta_\ell} free of the
+#' The number of non-zero penalized coefficients and the Euclidean norm of
+#' \eqn{\hat\theta_{\ell m}} in each block \eqn{(\ell, m)}. The count
+#' \code{nonzero} is of the penalized (wavelet) coefficients only: the
+#' unpenalized columns of a block (the polynomial term of \code{poly > 0},
+#' the coarse scaling functions of the interval basis), which the penalty
+#' never sets to zero, are left out. The norm is that of the whole block,
+#' unpenalized columns included. A block with \code{nonzero = 0} and
+#' \code{norm > 0} is therefore one whose component is carried by its
+#' unpenalized columns alone; \code{\link{plot.wafc}} does not shade it
+#' as a zero block. A block that is
+#' entirely zero (\code{norm = 0}) says that the fit left \eqn{\hat\beta_\ell} free of the
 #' modulating covariate \eqn{U_m}, which is the selection of structure the
 #' sparse group LASSO variant is meant to do. A \code{"cv.wafc"} object is
 #' read at its selected pair, after its threshold when it has one (decision
@@ -147,12 +155,14 @@ wafc_blocks <- function(object, s = NULL, thresholded = NULL) {
   if (is.null(s)) s <- min(object[["lambda"]])
   cf <- wafc_raw_coef(object, s = s)[-1L, , drop = FALSE]
   dn <- list(design[["xnames"]], design[["unames"]])
+  free <- wafc_free(design)
   nz <- array(0L, c(p, q, ncol(cf)))
   nm <- array(0, c(p, q, ncol(cf)))
   for (l in seq_len(p)) {
     for (m in seq_len(q)) {
       idx <- design[["blocks"]][[wafc_block_name(design, l, m)]]
-      nz[l, m, ] <- as.integer(colSums(cf[idx, , drop = FALSE] != 0))
+      pen <- setdiff(idx, free)
+      nz[l, m, ] <- as.integer(colSums(cf[pen, , drop = FALSE] != 0))
       nm[l, m, ] <- sqrt(colSums(cf[idx, , drop = FALSE]^2))
     }
   }

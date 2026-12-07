@@ -121,7 +121,16 @@
 #'   averaged over the held-out observations.
 #' @param trace If \code{TRUE}, prints one line per candidate \eqn{J}.
 #' @param ... Further arguments passed to \code{\link{wafc}} and through it
-#'   to \code{\link{wafc_design}}.
+#'   to \code{\link{wafc_design}}. Every candidate \eqn{J} is built with
+#'   them. \code{poly = 2} adds to each block an unpenalized polynomial
+#'   term of degree 2, the option for components that trend or whose values
+#'   at the two ends of the range of the modulating covariate differ; on
+#'   periodic components it costs up to 6\% of the error of the default
+#'   (the gate G2 of the simulation study; its rate is in the supplement).
+#'   With it the penalty never sets a block to zero, so the structure is
+#'   selected by the threshold alone, which reads the norm of the whole
+#'   block, polynomial included. See the argument \code{poly} of
+#'   \code{\link{wafc_design}}.
 #' @param threshold The rule that chooses the threshold \eqn{t} of the
 #'   blocks at the selected pair: \code{"cv1se"} (the default, decision
 #'   D45: the largest \eqn{t} whose cross-validated error is within one
