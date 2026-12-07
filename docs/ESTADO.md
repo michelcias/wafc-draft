@@ -102,7 +102,7 @@ aberta e ainda sem cartão.
 | ~~E11.2c~~, a aplicação com nove blocos, desenho congelado antes do ajuste (D144) | **fechada** em 2026-12-07: estrutura diferente da do GAM com o mesmo limiar (`nox:doy`); 3,6% a 4,6% melhor que o de 4 blocos; vai ao corpo (D149) | opus/high | |
 | ~~E11.2d~~, limiar sobre o `gam.cv`, `seed_from`, `knots` (D148, D150) | **fechada** em 2026-12-07: com `cv1se` o `gam.cv` limiarizado difere do WAFC, com `cv` coincide; a D149 fica com o relato inteiro (D153) | sonnet/medium | |
 | E11.6, 100 réplicas no escopo da D141 e D151, a linha `poly` com Legendre (D154) | **aberta** na Reserva 13: rodada lançada às 8h14 (`wafc-studies/outputs/e116-*/done`), fim previsto às 18h-19h | sonnet/high | |
-| E12.1, o esqueleto do `k = 8` e o orçamento de páginas | | opus/high; autor aprova | E11 |
+| E12.1, o esqueleto do `k = 8` e o orçamento de páginas (RV1 §4.4) | **aberta** em 2026-12-07 na Reserva 14; a aprovação segue pela RV1 | opus/high | |
 | E12.2, as seções (resumo, §1, §3, §6 opus/high; §2, §4, §5, supp sonnet/high; §7 opus/medium) | | ver plano | E12.1 |
 | E12.3, números em macros e conferência texto × tabela | | sonnet/medium | E11.6 |
 | E12.4, compilação, páginas, passada de coerência | | haiku/low; opus/medium | E12.2, E12.3 |
@@ -124,7 +124,7 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
   primeiro; o nome do coautor e a data. Recomendação: sim, nome e data agora.
 ## 5. Próximo passo
 
-1. **Em curso:** E11.6 (Reserva 13), E11.1f (Reserva 14), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.1 (com a aplicação de nove blocos, D149 e D153).
+1. **Em curso:** E11.6 (Reserva 13, rodada até ~18h), E12.1 (Reserva 14), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.2 por seção, no modo da RV1 R1.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
