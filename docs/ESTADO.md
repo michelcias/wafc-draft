@@ -105,8 +105,9 @@ aberta e ainda sem cartão.
 | ~~E12.1~~, o esqueleto do `k = 8` e o orçamento de páginas (RV1 §4.4) | **fechada** em 2026-12-07: 38 páginas na classe da SS, folga de 2; a SS fica (D142); D156 a D158 | opus/high | |
 | ~~E12.2b~~, o §3 (Teoria), rascunho | **fechada** em 2026-12-07: 9,31 páginas (8,43 com o Corolário 2 ao supp, D159); total 38,4 de 40 | opus/high | |
 | ~~E12.2a~~, o §2 (Modelo), rascunho | **fechada** em 2026-12-07: 4,00 páginas; total 39,1 de 40 com a D159; D160 | sonnet/high | |
-| E12.2c, o §4 (Computação), rascunho | **aberta** em 2026-12-07 na Reserva 14 | sonnet/high | |
-| E12.2d, e, f, g, h, i: §6 e fecho; §5; supp S1-S8; supp S9-S10; resumo e §1; §7 (`docs/esqueleto-k8.md` §7) | | ver o esqueleto | E12.1; d: E11.3c; e: E11.6; f: E12.2b; g: d, e; h: a-e; i: todas |
+| ~~E12.2c~~, o §4 (Computação), rascunho | **fechada** em 2026-12-07: 2,40 páginas; total 39,42 de 40 com a D159; D161 | sonnet/high | |
+| E12.2f, o supp S1 a S8, rascunho (S8 pela D157 e D160; a D159 no §3) | **aberta** em 2026-12-07 na Reserva 14 | sonnet/high | |
+| E12.2d, e, g, h, i: §6 e fecho; §5; supp S9-S10; resumo e §1; §7 (`docs/esqueleto-k8.md` §7) | | ver o esqueleto | E12.1; d: E11.3c; e: E11.6; f: E12.2b; g: d, e; h: a-e; i: todas |
 | E12.3, números em macros e conferência texto × tabela | | sonnet/medium | E11.6 |
 | E12.4, compilação, páginas, passada de coerência | | haiku/low; opus/medium | E12.2, E12.3 |
 | E12.5, leitura das provas | | autor e coautor | E12.2 |
@@ -116,7 +117,7 @@ aberta e ainda sem cartão.
 
 As de 114 e 115 viraram D132 e D133; as de 109 a 113, D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 129; a próxima decisão, D161.
+A próxima pergunta nova é a 129; a próxima decisão, D162.
 
 A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (2026-12-07).
 
@@ -131,7 +132,7 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 
 ## 5. Próximo passo
 
-1. **Em curso:** E12.2c (Reserva 14), E11.6 (Reserva 13, rodada até ~18h), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.2f, d (com a E11.3c), e (com a E11.6), g, h, i.
+1. **Em curso:** E12.2f (Reserva 14), E11.6 (Reserva 13, rodada até ~18h), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.2d (com a E11.3c), e (com a E11.6), g, h, i.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem

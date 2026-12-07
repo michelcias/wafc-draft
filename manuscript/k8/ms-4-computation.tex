@@ -1,0 +1,72 @@
+% RASCUNHO E12.2c (k = 8, Secao 4). Texto final do autor (D158). Sem marcacao de cor.
+% Base: k7/ms-4-computation.tex (D139: sem o lasso coordenado), wafc/R/, D89, D137, D138, D145.
+\section{Computation and Tuning}
+\label{sec:computation}
+
+\subsection{The convex program and its solvers}
+\label{sec:solver}
+
+% wafc/R/design.R (wafc_design: sparse, cap.J).
+The design \eqref{eq:design} is built with the \texttt{WaveBased} package
+\citep{Montoril-WaveBased-2026}, and the
+resolution of a modulator is capped at the integer part of the binary logarithm
+of its number of distinct values. We solve
+\eqref{eq:estimator} by group descent \citep{Breheny-Huang-2015} with the
+\texttt{grpreg} package \citep{Breheny-Miller-grpreg-2026} of R
+\citep{RCoreTeam-2026}, which fits an intercept (the constant term of the constant covariate, if any),
+standardizes the columns, and orthonormalizes each chunk, so that what it minimizes is
+\[
+  (2n)^{-1}\norm{\bY - \Amat\bc - \Bmat\btheta}_{2}^{2}
+  + \pen\sum_{G\in\Gcal}w_{G}\norm{Q_{G}^{1/2}\btheta_{G}}_{2} ,
+\]
+with $Q_{G}$ the Gram matrix of the centered columns of chunk $G$. The level
+$\pen$ is that of \eqref{eq:estimator}; for the factor $Q_{G}^{1/2}$, see
+Remark~S5.2 of the Supplementary Material.
+
+% wafc/R/fit-gram.R; docs/desenho-E11.3.md; D89, D133, D145.
+Group descent reads the data only through inner products. When $n \ge 5000$ and
+$n$ is at least ten times the number of columns of $\bZ$, the software runs the
+same iterations on the Gram matrix, so that their cost does not depend on $n$,
+and obtains that of each training set by subtracting from $\bZ\T\bZ$ the one of
+the held-out rows. On the four-block model of Section~\ref{sec:application},
+this engine and \texttt{grpreg} selected the same resolution, penalty,
+threshold, and blocks in all 20 training and test partitions, with relative
+differences below $10^{-13}$.
+
+% wafc/R/design.R (wafc_rescale; eps = 0, D35; boundary = "interval").
+Each modulator is mapped linearly from its observed range onto $[0,1]$. Against
+the boundary effect of periodization, the software offers a fixed margin, which
+keeps the data away from the ends at the price of a worse conditioned design,
+and the interval basis \citep{cohen1993wavelets}, which characterizes Besov
+regularity without periodicity \citep[Section~3.9]{Cohen-2003} but adds
+unpenalized coordinates. Neither is the default (Section~S9).
+
+\subsection{Resolution, penalty, and threshold}
+\label{sec:tuning}
+\label{sec:threshold}
+
+% wafc/R/tune.R (cv.wafc: J = 2:8, nfolds = 10); wafc/R/threshold.R (cv, cv1se; D45, D48, D137).
+The pair $(J,\pen)$ minimizes the $K$-fold cross-validated error (by default
+$K = 10$ and $2 \le J \le 8$). The threshold $t$ of
+Section~\ref{sec:selection} is chosen on the same folds, refitting each training
+set at the selected pair. Since a thresholded fit changes only at block
+norms, the search over $t$ is exact. With $\mathrm{CV}(t)$ the
+mean error over the folds and $\mathrm{se}(t)$ its standard error, the two
+rules are
+\[
+  t_{\min} \in \mathop{\rm arg\,min}_{t}\,\mathrm{CV}(t), \qquad
+  t_{\rm 1se} = \max\{t : \mathrm{CV}(t) \le
+  \mathrm{CV}(t_{\min}) + \mathrm{se}(t_{\min})\} .
+\]
+The default is $t_{\rm 1se}$, which favors a smaller structure; we recommend
+$t_{\min}$, which is aimed at prediction, when the signal is weak. There is no
+refit after thresholding, and neither rule is covered by a theorem.
+
+% Opcao poly (D124, D138, D154); numeros do G2 (30 replicas), wafc/cache/e92c/g2.csv.
+For components that trend, we recommend the polynomial term of
+Section~\ref{sec:estimator} with $d_P = 2$. In 30 replicates with monotone components, at $n = 500$ and
+$1000$, the root mean squared error relative to that of a generalized additive
+model fitted by restricted maximum likelihood averaged $4.2$ and $4.1$ with
+$d_P = 0$, $1.30$ and $1.34$ with $d_P = 1$, and $1.09$ and $1.14$ with
+$d_P = 2$. On periodic components, $d_P = 2$ raised the error by up to $6\%$, so
+the default remains $d_P = 0$.
