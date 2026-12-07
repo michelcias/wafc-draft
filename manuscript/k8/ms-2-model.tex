@@ -1,0 +1,139 @@
+% RASCUNHO E12.2a (2026-12-07): o §2 (Model and Wavelet Approximation Space) da k = 8,
+% pelo esqueleto (docs/esqueleto-k8.md §1, §2; D156, D158, D159). Pela RV1 R1 o texto
+% final e do autor. Os enunciados sao os da k = 7 (manuscript/k7/ms-2-model.tex); as
+% mudancas e a lista de conferencia estao em docs/handoff-E12.2a.md.
+% Sem marcacao de cor (D158): a revisao contra a k = 7 sai do latexdiff da E12.4.
+\section{Model and Wavelet Approximation Space}
+\label{sec:model}
+
+\subsection{The additive functional coefficient model}
+\label{sec:model-def}
+
+Let $Y$ be a scalar response, $\bX = (X_1,\dots,X_p)\T$ the linear covariates
+and $\bU = (U_1,\dots,U_q)\T$ the modulating covariates, mapped to $[0,1]^q$ by
+a monotone transformation of each coordinate. The model, with coefficients
+additive in the modulators, is
+\begin{align}
+  \label{eq:model}
+  Y &= \sum_{\cv=1}^{p} \fcoef{\cv}(\bU)\,X_{\cv} + \varepsilon,
+  \qquad \E(\varepsilon \mid \bX, \bU) = 0, \\
+  \label{eq:additive}
+  \fcoef{\cv}(u) &= \lvl{\cv} + \sum_{\md=1}^{q}\gcomp{\cv}{\md}(u_{\md}),
+  \qquad \int_{0}^{1}\gcomp{\cv}{\md}(v)\,dv = 0 .
+\end{align}
+This additive coefficient model \citep{Xue-Yang-2006,Xue-Liang-2010} avoids
+the curse of dimensionality of a coefficient
+\citep{Hastie-Tibshirani-1993,Fan-Zhang-2008} left free in $q$ variables, and
+each $\gcomp{\cv}{\md}$ can be read, and set to zero, on its own. Let
+$f(x,u) = \sum_{\cv} x_{\cv}\fcoef{\cv}(u)$.
+
+% derivations/01-identificabilidade.md, Proposicao 1 (numeracao global).
+\begin{proposition}[Identification]
+\label{prop:identif}
+Suppose that $\E\norm{\bX}_2^2 < \infty$, that $\E(\bX\bX\T \mid \bU)$ is
+nonsingular almost surely, and that $\bU$ has a Lebesgue density on $[0,1]^q$
+that is positive almost everywhere. Then, among the parametrizations that
+satisfy \eqref{eq:additive}, the constant terms $\lvl{1},\dots,\lvl{p}$ and the
+components $\gcomp{\cv}{\md} \in L_2[0,1]$ are determined by $f$: the constant terms
+uniquely, and each component up to a Lebesgue null set.
+\end{proposition}
+
+Dependence between $\bX$ and $\bU$ is allowed (proofs in Section~S2).
+
+\subsection{The wavelet \texorpdfstring{approximation space}{approximation space}}
+\label{sec:sieve}
+
+Let $\phi$ and $\psi$ be the scaling function and mother wavelet of a compactly
+supported orthonormal multiresolution analysis, with $\psi$ bounded, $N$
+vanishing moments and filter length $L$
+\citep[Chapter~7]{hardle1998wavelets}, and let
+\begin{equation}
+  \label{eq:periodized}
+  \wav{\lev}{\tsl}(u) \;=\; \sum_{\iota \in \mathbb{Z}}
+  2^{\lev/2}\psi\{2^{\lev}(u+\iota) - \tsl\},
+  \qquad \lev \ge 0, \quad \tsl = 0,\dots,2^{\lev}-1,
+\end{equation}
+be the periodized wavelets. With the constant function they form an
+orthonormal basis of $L_2[0,1]$, and each integrates to zero
+\citep[Section~9.3]{Daubechies-1992}. We take the coarsest level to be
+$\jzero = 0$, so that the only scaling function is the constant
+$\phi_{00}\equiv 1$, carried by $\lvl{\cv}$. The
+approximation space $\WJ$ of resolution $J$ is spanned by the
+$\wav{\lev}{\tsl}$ with $\lev < J$; it has dimension $\NJ = 2^{J}-1$, and
+$\PiJ$ is the orthogonal projection onto it. The constraint of
+\eqref{eq:additive} holds by construction.
+
+% derivations/01-identificabilidade.md, Lema 1 (numeracao global).
+\begin{lemma}[The basis carries the constraint]
+\label{lem:basis}
+Under the conditions of Proposition~\ref{prop:identif}, for every $J$ the map
+\[
+  (\bc, \btheta) \;\longmapsto\;
+  \sum_{\cv=1}^{p} x_{\cv}\Bigl\{\lvl{\cv} + \sum_{\md=1}^{q}
+  \sum_{\lev<J}\sum_{\tsl} \coef{\cv}{\md}{\lev}{\tsl}
+  \wav{\lev}{\tsl}(u_{\md})\Bigr\}
+\]
+is injective on $\R^{p}\times\R^{d}$, $d = pq\NJ$; equivalently, the
+population Gram matrix of the design defined in \eqref{eq:design} is positive
+definite. If instead the column $X_{\cv}\phi_{00}(U_{\md})$ is retained in
+each block, that matrix is singular with nullity exactly $pq$.
+\end{lemma}
+
+If a component differs at the two ends of $[0,1]$, its projection error
+stalls at order $2^{-J/2}$ in $L_2$ (Proposition~S3.1); the remedies are a
+rescaling of $\bU$, the interval basis of \citet*{cohen1993wavelets}
+(Section~\ref{sec:computation}), and the polynomial term below.
+
+\subsection{The estimator}
+\label{sec:estimator}
+
+Let $(Y_i,\bX_i,\bU_i)$, $i \le n$, be independent copies of $(Y,\bX,\bU)$,
+$\bY = (Y_1,\dots,Y_n)\T$ and $\normn{h}^{2} = n^{-1}\sum_{i \le n}h_i^{2}$ for
+$h \in \R^{n}$. The design has the $p$ linear covariates and their
+$d = pq\NJ$ products with the wavelets of the modulators,
+\begin{equation}
+  \label{eq:design}
+  \bZ = [\,\Amat \;\; \Bmat\,], \qquad
+  \Amat_{i\cv} = X_{i\cv}, \qquad
+  \Bmat_{i,(\cv\md,\lev\tsl)} = X_{i\cv}\,\wav{\lev}{\tsl}(U_{i\md}),
+\end{equation}
+with the blocks $(\cv,\md)$ in lexicographic order; $\btheta \in \R^{d}$
+collects the coefficients of $\Bmat$, and
+$\btheta_{\cv\md,\cdot} \in \R^{\NJ}$ those of block $(\cv,\md)$.
+
+The penalty acts on chunks of consecutive coefficients inside a block. Given an
+integer $b \ge 2$, let $\jst$ be the finest level with $2^{\jst} < b$. The
+levels $\lev \le \jst$ of a block form one chunk, and each finer level is cut
+into $\lfloor 2^{\lev}/b\rfloor$ chunks of consecutive translations, of $b$
+coefficients except the last, which takes the remainder. Write $\Gcal$ for this
+partition, $\btheta_{G}$ and $|G|$ for the subvector and the size of a chunk,
+and $\nGw{\btheta} = \sum_{G\in\Gcal}w_{G}\norm{\btheta_{G}}_{2}$ for positive
+weights $w_{G}$. The WAFC estimator is
+% derivations/08-blocos.tex, eq. (est-blocos) e a forma balanceada (D44).
+\begin{equation}
+  \label{eq:estimator}
+  (\chat,\thetahat) \;\in\; \mathop{\rm arg\,min}_{(\bc,\btheta)\in
+  \R^{p}\times\R^{d}}
+  \Bigl\{\normn{\bY - \Amat\bc - \Bmat\btheta}^{2}
+  \;+\; 2\pen\nGw{\btheta}\Bigr\} ,
+\end{equation}
+with $\pen > 0$, $b = \bn = \lceil\log n\rceil$ and $w_{G} = |G|^{1/2}$. The ratio
+$\varrho$ of the largest to the smallest weight then has $\varrho^{2} \le 3$
+(Proposition~S5.1), and the constant terms are not penalized. The fitted
+components are
+$\widehat{g}_{\cv\md} = \sum_{\lev,\tsl}
+\widehat{\theta}_{\cv\md,\lev\tsl}\wav{\lev}{\tsl}$, and
+\eqref{eq:additive} gives the fitted coefficients $\widehat{\beta}_{\cv}$.
+
+Problem \eqref{eq:estimator} is a group lasso \citep{Yuan-Lin-2006} with
+unpenalized coordinates: a single convex program, with a unique solution when
+$\bZ\T\bZ$ is nonsingular. It differs from the block lasso of
+\citet{Klopp-Pensky-2015}, whose chunks run across resolution levels, with
+equal weights and penalized constant terms.
+
+% derivations/10-termo-polinomial.tex, eq. (bloco-poly); d_P de notacao.md §12 (D136, D138, D147, D154).
+For components that trend, each block may gain the unpenalized columns
+$X_{\cv}P_{k}(U_{\md})$, $k = 1,\dots,d_P \le N-1$, with $P_{k}$ the orthonormal
+Legendre polynomial of degree $k$ on $[0,1]$. They are part of the component,
+and the threshold of Section~\ref{sec:selection} removes them with it. The
+theory below is for the default, $d_P = 0$.
