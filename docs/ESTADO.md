@@ -97,10 +97,11 @@ aberta e ainda sem cartão.
 | ~~S1~~, o limiar do G1 (`gam.reml.thr`) na aplicação periódica (D143) | **fechada** em 2026-12-07: o GAM com o mesmo limiar guarda a mesma estrutura (amostra inteira idêntica; 15 de 20 partições); abre a E11.2c (D144); D148 | sonnet/medium | |
 | ~~S2~~, o `gam.ad` em 3 réplicas com teto (D143) | **fechada** em 2026-12-07: 3,5 a 9,7 min por ajuste, nenhuma falha; razão WAFC/`gam.ad` 0,90 a 0,97; as três células entram na E11.6 (D151) | sonnet/medium | |
 | E11.3c, o resto do D89 (núcleo `n = 2000`, braço de ~60 mil), D146, D136, D134 | **aberta** na Reserva 15: arremates e braço `big` feitos (60 mil abaixo de 83 s); o `core` rodando (`wafc/cache/e113b/core/done`) | sonnet/high | |
-| E11.1e, sonda das colunas livres ortogonalizadas (pergunta 127) | **aberta** em 2026-12-07 na Reserva 14 | opus/high | E11.1c |
+| ~~E11.1e~~, sonda das colunas livres ortogonalizadas (pergunta 127) | **fechada** em 2026-12-07: constante de desenho livre de `J`, mas MSE 6% a 32% pior; ficam as de Legendre (D154) | opus/high | |
+| E11.1f, a edição do `10-termo-polinomial.tex`: correções da auditoria E11.1c, notação D147, frase da D154 | **aberta** em 2026-12-07 na Reserva 14 | opus/high | |
 | ~~E11.2c~~, a aplicação com nove blocos, desenho congelado antes do ajuste (D144) | **fechada** em 2026-12-07: estrutura diferente da do GAM com o mesmo limiar (`nox:doy`); 3,6% a 4,6% melhor que o de 4 blocos; vai ao corpo (D149) | opus/high | |
 | ~~E11.2d~~, limiar sobre o `gam.cv`, `seed_from`, `knots` (D148, D150) | **fechada** em 2026-12-07: com `cv1se` o `gam.cv` limiarizado difere do WAFC, com `cv` coincide; a D149 fica com o relato inteiro (D153) | sonnet/medium | |
-| E11.6, 100 réplicas no escopo da D141 e D151 (as linhas `poly` esperam a 127) | **aberta** em 2026-12-07 na Reserva 13 | sonnet/high | |
+| E11.6, 100 réplicas no escopo da D141 e D151, a linha `poly` com Legendre (D154) | **aberta** em 2026-12-07 na Reserva 13 | sonnet/high | |
 | E12.1, o esqueleto do `k = 8` e o orçamento de páginas | | opus/high; autor aprova | E11 |
 | E12.2, as seções (resumo, §1, §3, §6 opus/high; §2, §4, §5, supp sonnet/high; §7 opus/medium) | | ver plano | E12.1 |
 | E12.3, números em macros e conferência texto × tabela | | sonnet/medium | E11.6 |
@@ -112,25 +113,18 @@ aberta e ainda sem cartão.
 
 As de 114 e 115 viraram D132 e D133; as de 109 a 113, D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 128; a próxima decisão, D154.
+A próxima pergunta nova é a 128; a próxima decisão, D155.
 
-As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (2026-12-07).
+A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (2026-12-07).
 
 - **117 (RV1 R1), a política de IA da *Statistica Sinica*.** Perguntar agora à revista se e como aceita
   texto redigido com IA; até a resposta, a E12.2 se desenha como "o autor escreve, os modelos rascunham e
   conferem". Reverte o "sem consulta prévia" da D95. Só o autor envia. Recomendação: sim.
 - **118 (RV1 R3), a E12.5 e o coautor.** Começar já a leitura humana do `supp_7` S4 a S7, o reparo do `α`
   primeiro; o nome do coautor e a data. Recomendação: sim, nome e data agora.
-- **127 (E11.1c), colunas livres ortogonalizadas.** Trocar as colunas `poly` de Legendre por
-  `q_k = Q_J B_k/‖Q_J B_k‖` (Bernoulli ortogonalizados contra `W_J`): pelo esboço da auditoria (d.3), a taxa
-  `2s'_d/(2s'_d + 1)` vale para todo `d ≤ N − 1`, com constante de desenho livre de `J`. Muda o desenho em
-  `wafc/`, o Corolário 17, a Observação 5 e a Parte 4 do `10`. Recomendação do orquestrador: a sonda barata
-  E11.1e primeiro (mesmo ajuste nos dois desenhos, `trend` e periódico, 3 réplicas); se não perder em amostra
-  finita, adotar e reescrever o `10` numa só edição com as correções da auditoria.
-
 ## 5. Próximo passo
 
-1. **Em curso:** E11.6 (Reserva 13), E11.1e (Reserva 14), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.1 (com a aplicação de nove blocos, D149 e D153); a linha `poly` da E11.6 e a reescrita do `10` depois da 127.
+1. **Em curso:** E11.6 (Reserva 13), E11.1f (Reserva 14), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.1 (com a aplicação de nove blocos, D149 e D153).
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
