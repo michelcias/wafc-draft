@@ -1,0 +1,30 @@
+% copiado de manuscript/k7/ms-3-theory.tex, linhas 694 a 722 (make-skel.sh)
+\begin{corollary}[Risk of the thresholded estimator]
+\label{cor:thrisk}
+Let $(\chat,\thetahat)$ be either the fit of Theorem~\ref{thm:sieve}, with
+$r_n = \rhoG$, or the lasso at the resolution of Theorem~S8.2 in the
+Supplementary Material, with $r_n = (\log n/n)^{\seff/(2\seff+1)}$, and let
+$t_n \ge 0$.
+\begin{enumerate}
+\item[(i)] With no further assumption,
+$\sum_{\cv,\md}\lVert\widehat{g}^{(t_n)}_{\cv\md}-\gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2}
+= O_p(r_n^{2} + t_n^{2})$ and
+$\normn{\widehat{f}^{(t_n)}-f}^{2} = O_p(r_n^{2} + t_n^{2})$.
+\item[(ii)] If Assumption~\ref{ass:sep} holds with $r_n$ in place of $\rhoG$
+and $\limsup_n t_n/\nu_{\min,n} < 1$, then with probability tending to one
+$\mathcal{S} \subseteq \widehat{\mathcal{S}}(t_n)$,
+\[
+  \sum_{\cv,\md}\lVert\widehat{g}^{(t_n)}_{\cv\md}-\gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2}
+  \;\le\; \sum_{\cv,\md}\lVert\widehat{g}_{\cv\md}-\gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2}
+\]
+and
+\[
+  \normn{\widehat{f}^{(t_n)}-f}^{2} \;\le\;
+  \frac{4\Lambda}{\gamma}\normn{\widehat{f}-f_{J_n}}^{2} + 2\normn{\bb}^{2},
+\]
+so that the thresholded estimator keeps the rate $r_n^{2}$ of the fit. If
+moreover $t_n/r_n \to \infty$, then
+$\widehat{\mathcal{S}}(t_n) = \mathcal{S}$ with probability tending to one,
+and the null blocks no longer contribute to the error of the components.
+\end{enumerate}
+\end{corollary}

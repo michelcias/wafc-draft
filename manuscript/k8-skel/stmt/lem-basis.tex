@@ -1,0 +1,15 @@
+% copiado de manuscript/k7/ms-2-model.tex, linhas 95 a 108 (make-skel.sh)
+\begin{lemma}[The basis carries the constraint]
+\label{lem:basis}
+Under the conditions of Proposition~\ref{prop:identif}, for every $J$ the map
+\[
+  (\bc, \btheta) \;\longmapsto\;
+  \sum_{\cv=1}^{p} x_{\cv}\Bigl\{\lvl{\cv} + \sum_{\md=1}^{q}
+  \sum_{\lev<J}\sum_{\tsl} \coef{\cv}{\md}{\lev}{\tsl}
+  \wav{\lev}{\tsl}(u_{\md})\Bigr\}
+\]
+is injective on $\R^{p}\times\R^{d}$, $d = pq\NJ$; equivalently, the
+population Gram matrix of the design defined in \eqref{eq:design} is positive
+definite. If instead the column $X_{\cv}\phi_{00}(U_{\md})$ is retained in
+each block, that matrix is singular with nullity exactly $pq$.
+\end{lemma}

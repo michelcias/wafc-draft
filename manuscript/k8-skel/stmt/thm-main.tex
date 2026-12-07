@@ -1,0 +1,24 @@
+% copiado de manuscript/k7/ms-3-theory.tex, linhas 93 a 115 (make-skel.sh)
+\begin{theorem}[Rate of nonlinear approximation]
+\label{thm:main}
+Let Assumptions~\ref{ass:sample} to \ref{ass:besov} hold with $p$, $q$ and all
+the constants fixed as $n$ grows, and let the weights have ratio
+$\varrho \le \bar\varrho$ for a constant $\bar\varrho$ fixed as $n$ grows
+($\bar\varrho^{2} = 3$ for the weights of Section~\ref{sec:estimator}). Suppose
+$\seff > s/(2s+1)$ and take $J_n = \lceil c \log_2 n\rceil$ with
+\begin{equation}
+  \label{eq:window}
+  \frac{s}{(2s+1)\seff} \;\le\; c \;<\; 1 ,
+\end{equation}
+a window that is nonempty precisely under that condition. Then, with
+$\pen = \lamG$ as in \eqref{eq:lambda} and
+$r_n = n^{-2s/(2s+1)}(\log n)^{(2/\pi-1)_{+}/(2s+1)}$,
+\[
+  \normn{\widehat{f}-f}^{2} \;=\; O_p(r_n),
+  \qquad
+  \sum_{\cv,\md}\bigl\lVert \widehat{g}_{\cv\md}-\gcomp{\cv}{\md}
+  \bigr\rVert_{L_2[0,1]}^{2} \;=\; O_p(r_n) .
+\]
+In particular, when $\pi \ge 2$ the rate is $n^{-2s/(2s+1)}$, with no
+logarithmic factor.
+\end{theorem}

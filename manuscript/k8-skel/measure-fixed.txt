@@ -1,0 +1,13 @@
+modo fixed: 22 paginas no PDF; erros 0; avisos com undefined 11
+marca      pagina  posicao ate a prox.
+sec-1           2     1.17     0.08
+sec-2           2     1.24     1.00
+sec-3           3     2.24     9.36
+sec-4          12    11.60     0.26
+sec-5          12    11.86     0.27
+sec-6          12    12.13     0.32
+end-body       12    12.46     0.00
+sec-7          12    12.46     0.08
+sec-back       12    12.53     3.85
+sec-refs       17    16.38     5.57
+sec-end        22    21.94     0.06

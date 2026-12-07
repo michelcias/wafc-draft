@@ -1,0 +1,46 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: Getting log file 'skel-full.log'
+Latexmk: Run number 1 of rule 'bibtex skel-full'
+Latexmk: Run number 1 of rule 'pdflatex'
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+Latexmk: Getting log file 'skel-full.log'
+Latexmk: Run number 2 of rule 'pdflatex'
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+Latexmk: Getting log file 'skel-full.log'
+Latexmk: ====Undefined refs and citations with line #s in .tex file:
+  Reference `eq:additive' on page 5 undefined on input line 7
+  Reference `eq:design' on page 7 undefined on input line 12
+  Reference `eq:model' on page 8 undefined on input line 5
+  Reference `eq:periodized' on page 8 undefined on input line 4
+  Reference `eq:lambda' on page 9 undefined on input line 14
+  Reference `prop:slow' on page 13 undefined on input line 4
+  Reference `eq:lambda' on page 13 undefined on input line 4
+ And 3 more --- see log file 'skel-full.log'
+Latexmk: Summary of warnings from last run of *latex:
+  Latex failed to resolve 10 reference(s)
+
+Rc files read:
+  /etc/LatexMk
+Latexmk: Run number 1 of rule 'bibtex skel-full'
+Latexmk: Run number 1 of rule 'pdflatex'
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+Latexmk: Getting log file 'skel-full.log'
+Latexmk: ====Undefined refs and citations with line #s in .tex file:
+  Reference `eq:additive' on page 5 undefined on input line 7
+  Reference `eq:design' on page 7 undefined on input line 12
+  Reference `eq:model' on page 8 undefined on input line 5
+  Reference `eq:periodized' on page 8 undefined on input line 4
+  Reference `eq:lambda' on page 9 undefined on input line 14
+  Reference `prop:slow' on page 13 undefined on input line 4
+  Reference `eq:lambda' on page 13 undefined on input line 4
+ And 3 more --- see log file 'skel-full.log'
+Latexmk: Summary of warnings from last run of *latex:
+  Latex failed to resolve 10 reference(s)
+

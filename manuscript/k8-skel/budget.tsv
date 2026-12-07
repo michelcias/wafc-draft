@@ -1,0 +1,24 @@
+# id   palavras  exibicoes   (E12.1; preenchimento a 234 palavras por pagina medidas no modo calib;
+#                             as palavras de cada secao ajustadas ate a secao medir o alvo no modo full)
+calib  3000 0
+abstract 200 0
+supp   120 0
+s1     670 0
+s2a    150 2
+s2b    120 2
+s2c    120 3
+s3a     40 0
+s3b    110 1
+s3c     80 1
+s3d    100 2
+s3e     75 1
+s4a    170 2
+s4b    200 1
+s5a    300 1
+s5b    200 0
+s5c    200 0
+s5d    190 0
+s6a    230 1
+s6c    100 0
+s6d     80 0
+s7     300 0

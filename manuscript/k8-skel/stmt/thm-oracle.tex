@@ -1,0 +1,31 @@
+% copiado de manuscript/k7/ms-3-theory.tex, linhas 277 a 306 (make-skel.sh)
+\begin{theorem}[Oracle inequality]
+\label{thm:oracle}
+Let Assumption~\ref{ass:sample} hold, suppose $\Amat$ has rank $p$, let the
+weights not depend on the responses, and, for $\alpha \in (0,1)$, let
+\[
+  \lamz{G} \;=\; \frac{\sigma}{\sqrt{n}}\Bigl[
+  \{\mathrm{tr}(\Psitil_{G})\}^{1/2}
+  + \bigl\{2\opnorm{\Psitil_{G}}\log(|\Gcal|/\alpha)\bigr\}^{1/2}\Bigr]
+\]
+and $\pen_{w} = 2\max_{G\in\Gcal}\lamz{G}/w_{G}$, and take $\pen \ge \pen_{w}$. On the event
+$\Tw = \{\max_{G}\norm{(\Btil\T\bveps/n)_{G}}_{2}/w_{G} \le \pen/2\}$, which
+has probability at least $1 - \alpha$, the following hold simultaneously for
+every comparator $\bar\bbeta$:
+\begin{enumerate}
+\item[(i)] with no condition on the design,
+$\tfrac12\normn{\Btil\vbar}^{2} + \pen\nGw{\thetahat} \le
+3\pen\nGw{\thbar} + 2\normn{\bbar}^{2}$;
+\item[(ii)] if $\gtil > 0$,
+\[
+  \normn{\Btil\vbar}^{2} \le \frac{64\pen^{2}\bar\Wcal}{\gtil} + 16\normn{\bbar}^{2},
+  \qquad
+  \norm{\vbar}_{2}^{2} \le \frac{64\pen^{2}\bar\Wcal}{\gtil^{2}}
+  + \frac{16\normn{\bbar}^{2}}{\gtil} ;
+\]
+\item[(iii)] in either regime,
+$\normn{\widehat{f}-f} \le \normn{\Btil\vbar} + 2\normn{\bbar}
++ \normn{\PA\bveps}$, and
+$\E(\normn{\PA\bveps}^{2}\mid\bX,\bU) \le \sigma^{2}p/n$.
+\end{enumerate}
+\end{theorem}

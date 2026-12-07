@@ -1,0 +1,22 @@
+% copiado de manuscript/k7/ms-3-theory.tex, linhas 204 a 224 (make-skel.sh)
+\begin{proposition}[Gram matrix of the product design]
+\label{prop:gram}
+Let Assumptions~\ref{ass:X} to \ref{ass:basis} hold and write $D = p + d$ and
+$\gamma = \kappa_1 c_U$.
+\begin{enumerate}
+\item[(i)] $c_U \le \lmin(\Gram_{\bPsi}) \le \lmaxx(\Gram_{\bPsi}) \le C_U$
+for every $J$, and consequently
+$\gamma \le \lmin(\Gram) \le \lmaxx(\Gram) \le \kappa_2 C_U$. If $\bX$ and
+$\bU$ are independent, $\Gram$ is, up to the permutation of columns, the
+Kronecker product $\E(\bX\bX\T)\otimes\Gram_{\bPsi}$, and the two bounds are
+attained as products of eigenvalues.
+\item[(ii)] With $R_J = pB_X^{2}(1 + qC_\psi 2^{J})$, where $C_\psi$ depends
+only on the wavelet family, $\norm{\bZ_i}_2^{2} \le R_J$ almost surely and
+\[
+  \Prob\Bigl(\lmin(\Gramhat) \ge \frac{\gamma}{2}\Bigr)
+  \;\ge\; 1 - 2D\exp\Bigl\{-\frac{n\gamma^{2}}
+  {8R_J(\kappa_2C_U + \gamma/3)}\Bigr\},
+\]
+which tends to one whenever $pq2^{J}\log(pq2^{J})/n \to 0$.
+\end{enumerate}
+\end{proposition}

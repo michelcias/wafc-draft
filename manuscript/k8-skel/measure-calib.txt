@@ -1,0 +1,4 @@
+modo calib: 13 paginas no PDF; erros 0; avisos com undefined 0
+marca      pagina  posicao ate a prox.
+sec-calib       1     0.04    12.84
+end-calib      13    12.88     0.12

@@ -1,0 +1,52 @@
+% E12.1 (2026-12-07): o esqueleto compilavel da k = 8, na classe da Statistica Sinica
+% (o preambulo do ms_7.tex, que segue manuscript/ss-template/SS-template-bib.tex).
+% So cabecalhos, os enunciados que ficam no corpo (stmt/, copiados da k = 7 por
+% make-skel.sh), os floats com o tamanho real (floats/) e preenchimento medido em
+% palavras (fill/, do budget.tsv). Nao e texto do artigo: e a medida do orcamento.
+% Tres modos, pelo \skelmode passado na linha de comando (measure.sh):
+%   fixed  so o custo fixo (rosto, resumo, enunciados, exibicoes, floats, fecho, referencias)
+%   calib  so preenchimento corrido (fill/calib), para medir palavras por pagina
+%   calibk7 as secoes 1, 4 e 7 da k = 7 (prosa real), para a densidade da prosa com matematica e citacoes
+%   floats a altura de cada float (tabela ou figura com a legenda), no log
+%   full   tudo (o padrao)
+\input{preamble}
+\usepackage{graphicx}
+\usepackage{zref-savepos,zref-abspage,zref-user}
+\definecolor{colR2}{RGB}{0,0,0}
+% as remocoes da k = 7 em cinza saem do esqueleto: o \sout engole o argumento
+\renewcommand{\sout}[1]{}
+\ifdefined\skelmode\else\def\skelmode{full}\fi
+\def\skelfixed{fixed}\def\skelcalib{calib}\def\skelcalibk{calibk7}\def\skelfloats{floats}
+\newcommand{\skelfill}[1]{\ifx\skelmode\skelfixed\else\input{fill/#1}\fi}
+\newcommand{\skelmark}[1]{\zsavepos{#1}\zlabel{#1-pg}}
+\begin{document}
+\typeout{SKEL-TOP=\number\dimexpr\paperheight-1in-\topmargin-\headheight-\headsep\relax}
+\typeout{SKEL-TEXTHEIGHT=\the\numexpr\textheight\relax}
+\ifx\skelmode\skelfloats
+  \renewcommand{\baselinestretch}{2}\fontsize{12}{14pt plus.8pt minus .6pt}\selectfont
+  \makeatletter
+  \renewenvironment{table}[1][]{\def\@captype{table}\setbox0\vbox\bgroup\hsize\textwidth\linewidth\textwidth}{\egroup\typeout{SKEL-FLOAT=\the\dimexpr\ht0+\dp0\relax}}
+  \renewenvironment{figure}[1][]{\def\@captype{figure}\setbox0\vbox\bgroup\hsize\textwidth\linewidth\textwidth}{\egroup\typeout{SKEL-FLOAT=\the\dimexpr\ht0+\dp0\relax}}
+  \makeatother
+  \typeout{SKEL-FLOATSEP=\the\floatsep, \the\textfloatsep}
+  \input{floats/tab-sim-pred}\input{floats/fig-sim}\input{floats/tab-sim-struct}\input{floats/tab-sim-trend}\input{floats/tab-app-struct}\input{floats/tab-app-pred}\input{floats/fig-app}
+  \mbox{}
+\else\ifx\skelmode\skelcalibk
+  \renewcommand{\baselinestretch}{2}\fontsize{12}{14pt plus.8pt minus .6pt}\selectfont
+  \skelmark{k7-1}\input{../k7/ms-1-introduction}\par\skelmark{k7-4}\input{../k7/ms-4-computation}\par\skelmark{k7-7}\input{../k7/ms-7-discussion}\par\skelmark{k7-end}
+\else\ifx\skelmode\skelcalib
+  \renewcommand{\baselinestretch}{2}\fontsize{12}{14pt plus.8pt minus .6pt}\selectfont
+  \section{Calibration}\skelmark{sec-calib}\input{fill/calib}\par\skelmark{end-calib}
+\else
+\input{front}
+\input{sections/s1}
+\input{sections/s2}
+\input{sections/s3}
+\input{sections/s4}
+\input{sections/s5}
+\input{sections/s6}
+\input{sections/s7}
+\par\skelmark{end-body}
+\input{sections/back}
+\fi\fi\fi
+\end{document}

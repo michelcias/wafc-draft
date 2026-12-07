@@ -1,0 +1,17 @@
+% Tabela 2 da k = 8 (reserva; E12.1): estrutura, o G1 com as duas regras (D137, RV1 R7), n = 1000.
+\begin{table}[tp]
+\caption{Simulation at $n = 1000$, the structure under the same threshold: frequency of the exact structure and mean number of null blocks kept, for the one-standard-error rule (cv1se) and the minimum rule (cv); without threshold the WAFC never recovers the exact structure.}
+\label{tab:sim-struct}\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{llcccccc}\hline
+ & & \multicolumn{2}{c}{Scale} & \multicolumn{2}{c}{Inhom., low SNR} & \multicolumn{2}{c}{Mixed, low SNR} \\
+Method & Rule & Exact & Null & Exact & Null & Exact & Null \\ \hline
+WAFC & cv1se & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+ & cv & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+GAM (REML) & cv1se & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+ & cv & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+B-spline group lasso & cv1se & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+ & cv & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Block lasso (KP) & cv1se & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+ & cv & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+WAFC, no threshold & -- & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\hline\end{tabular}\end{table}

@@ -1,0 +1,9 @@
+modo floats: 1 paginas no PDF; erros 0; avisos com undefined 0
+marca      pagina  posicao ate a prox.
+T1    491.2 pt  0.88 p
+F1    295.3 pt  0.53 p
+T2    406.7 pt  0.73 p
+T3    188.5 pt  0.34 p
+T4    409.1 pt  0.73 p
+T5    380.1 pt  0.68 p
+F2    455.1 pt  0.82 p

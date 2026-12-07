@@ -102,8 +102,9 @@ aberta e ainda sem cartão.
 | ~~E11.2c~~, a aplicação com nove blocos, desenho congelado antes do ajuste (D144) | **fechada** em 2026-12-07: estrutura diferente da do GAM com o mesmo limiar (`nox:doy`); 3,6% a 4,6% melhor que o de 4 blocos; vai ao corpo (D149) | opus/high | |
 | ~~E11.2d~~, limiar sobre o `gam.cv`, `seed_from`, `knots` (D148, D150) | **fechada** em 2026-12-07: com `cv1se` o `gam.cv` limiarizado difere do WAFC, com `cv` coincide; a D149 fica com o relato inteiro (D153) | sonnet/medium | |
 | E11.6, 100 réplicas no escopo da D141 e D151, a linha `poly` com Legendre (D154) | **aberta** na Reserva 13: rodada lançada às 8h14 (`wafc-studies/outputs/e116-*/done`), fim previsto às 18h-19h | sonnet/high | |
-| E12.1, o esqueleto do `k = 8` e o orçamento de páginas (RV1 §4.4) | **aberta** em 2026-12-07 na Reserva 14; a aprovação segue pela RV1 | opus/high | |
-| E12.2, as seções (resumo, §1, §3, §6 opus/high; §2, §4, §5, supp sonnet/high; §7 opus/medium) | | ver plano | E12.1 |
+| ~~E12.1~~, o esqueleto do `k = 8` e o orçamento de páginas (RV1 §4.4) | **fechada** em 2026-12-07: 38 páginas na classe da SS, folga de 2; a SS fica (D142); D156 a D158 | opus/high | |
+| E12.2b, o §3 (Teoria), rascunho | **aberta** em 2026-12-07 na Reserva 14 | opus/high | |
+| E12.2a, c, d, e, f, g, h, i: §2; §4; §6 e fecho; §5; supp S1-S8; supp S9-S10; resumo e §1; §7 (`docs/esqueleto-k8.md` §7) | | ver o esqueleto | E12.1; d: E11.3c; e: E11.6; f: E12.2b; g: d, e; h: a-e; i: todas |
 | E12.3, números em macros e conferência texto × tabela | | sonnet/medium | E11.6 |
 | E12.4, compilação, páginas, passada de coerência | | haiku/low; opus/medium | E12.2, E12.3 |
 | E12.5, leitura das provas | | autor e coautor | E12.2 |
@@ -113,7 +114,7 @@ aberta e ainda sem cartão.
 
 As de 114 e 115 viraram D132 e D133; as de 109 a 113, D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 128; a próxima decisão, D156.
+A próxima pergunta nova é a 129; a próxima decisão, D159.
 
 A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (2026-12-07).
 
@@ -122,9 +123,13 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
   conferem". Reverte o "sem consulta prévia" da D95. Só o autor envia. Recomendação: sim.
 - **118 (RV1 R3), a E12.5 e o coautor.** Começar já a leitura humana do `supp_7` S4 a S7, o reparo do `α`
   primeiro; o nome do coautor e a data. Recomendação: sim, nome e data agora.
+- **128 (D158), a marcação da `k = 8`.** A `k = 8` é reescrita por inteiro (D156), então os rascunhos da E12.2
+  não levam a marcação de cor contra a `k = 7`; a revisão sai de um `latexdiff` do `ms_7` contra o `ms_8` na
+  E12.4. Recomendação: aceitar; a marcação de cor volta da `k = 9` em diante, para as mudanças pontuais.
+
 ## 5. Próximo passo
 
-1. **Em curso:** E11.6 (Reserva 13, rodada até ~18h), E12.1 (Reserva 14), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.2 por seção, no modo da RV1 R1.
+1. **Em curso:** E12.2b (Reserva 14), E11.6 (Reserva 13, rodada até ~18h), E11.3c (Reserva 15, o braço `core` em fundo). Depois: E12.2a, c, d (com a E11.3c), e (com a E11.6), f, g, h, i.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem

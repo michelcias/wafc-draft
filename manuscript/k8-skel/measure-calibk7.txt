@@ -1,0 +1,6 @@
+modo calibk7: 13 paginas no PDF; erros 0; avisos com undefined 69
+marca      pagina  posicao ate a prox.
+k7-1            1     0.00     4.88
+k7-4            5     4.88     5.89
+k7-7           11    10.77     1.76
+k7-end         13    12.53     0.47

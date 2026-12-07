@@ -1,0 +1,13 @@
+modo full: 38 paginas no PDF; erros 0; avisos com undefined 11
+marca      pagina  posicao ate a prox.
+sec-1           2     1.17     2.88
+sec-2           5     4.05     3.36
+sec-3           8     7.41     7.82
+sec-4          16    15.23     2.20
+sec-5          18    17.43     7.23
+sec-6          25    24.65     3.17
+sec-7          28    27.82     3.30
+end-body       32    31.12     0.11
+sec-back       32    31.23     1.15
+sec-refs       33    32.38     5.57
+sec-end        38    37.94     0.06
