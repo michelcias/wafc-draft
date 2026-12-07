@@ -92,13 +92,13 @@ aberta e ainda sem cartão.
 | ~~E11.2~~, o Marylebone periódico no compêndio | **fechada** em 2026-12-07 (sem commit): reproduz o E9.3b a 1e-13; tabelas e figura em `wafc-studies/results/application/`; falta o `--check` de ponta a ponta (pergunta 114) | sonnet/high | |
 | ~~E11.3a~~, velocidade em `n` grande: perfil e desenho (reabre D37, D89) | **fechada** em 2026-12-07: 90% a 96% do tempo no `grpreg`; a Gram reproduz a 1e-13 e é 55 a 168 vezes mais rápida; desenho em `docs/desenho-E11.3.md` (pergunta 115) | opus/high | |
 | ~~RV1~~, revisão independente do caminho (parecer, plano, fase 2) | **fechada** em 2026-12-07: SS de 20% a 30% no caminho atual; R1 a R9 em `docs/revisao-RV1.md`; D137 a D145 pela RV1, mandato do autor | opus/max | |
-| ~~E11.3b~~, o código do desenho aprovado (`fit-gram.R`, D133) | **fechada** em 2026-12-07: igual ao `grpreg` a 2e-11 e 11,8 vezes mais rápido; suíte 0 falhas; as 20 partições do D89 rodando (`wafc/cache/e113b/d89/done`); D146 | sonnet/high | |
+| ~~E11.3b~~, o código do desenho aprovado (`fit-gram.R`, D133) | **fechada** em 2026-12-07: igual ao `grpreg` a 2e-11 e 11,8 vezes mais rápido; suíte 0 falhas; D89 passa em 20 de 20 partições (3,4 s contra 67,8 s por ajuste); D146 | sonnet/high | |
 | ~~E11.4a, E11.4b~~, bandas | **saem** (D140): a lacuna na Discussão | | |
-| S1, o limiar do G1 (`gam.reml.thr`) na aplicação periódica (D143) | **aberta** em 2026-12-07 na Reserva 13 | sonnet/medium | |
+| ~~S1~~, o limiar do G1 (`gam.reml.thr`) na aplicação periódica (D143) | **fechada** em 2026-12-07: o GAM com o mesmo limiar guarda a mesma estrutura (amostra inteira idêntica; 15 de 20 partições); abre a E11.2c (D144); D148 | sonnet/medium | |
 | S2, o `gam.ad` em 3 réplicas na `mixed` e em `n = 2000`, com teto por ajuste (D143) | **aberta** em 2026-12-07 na Reserva 14 | sonnet/medium | |
 | E11.3c, o resto do D89 (núcleo `n = 2000`, braço de ~60 mil), D146, D136, D134 | **aberta** em 2026-12-07 na Reserva 15 | sonnet/high | E11.3b |
 | E11.1e, sonda das colunas livres ortogonalizadas (pergunta 127) | | opus/high | E11.1c |
-| E11.2c, modelo maior pré-especificado na aplicação (D144) | | opus/high | S1, se a estrutura se mantiver |
+| E11.2c, modelo maior pré-especificado na aplicação (D144), desenho congelado antes do ajuste | **aberta** em 2026-12-07 na Reserva 13 | opus/high | |
 | E11.6, 100 réplicas no escopo da D141, medido antes em 3 | | script | S2, E11.3c |
 | E12.1, o esqueleto do `k = 8` e o orçamento de páginas | | opus/high; autor aprova | E11 |
 | E12.2, as seções (resumo, §1, §3, §6 opus/high; §2, §4, §5, supp sonnet/high; §7 opus/medium) | | ver plano | E12.1 |
@@ -111,7 +111,7 @@ aberta e ainda sem cartão.
 
 As de 114 e 115 viraram D132 e D133; as de 109 a 113, D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 128; a próxima decisão, D148.
+A próxima pergunta nova é a 128; a próxima decisão, D149.
 
 As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (2026-12-07).
 
@@ -129,7 +129,7 @@ As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (20
 
 ## 5. Próximo passo
 
-1. **Em curso:** a conferência do D89 nas 20 partições (fundo; marcador `wafc/cache/e113b/d89/done`); S1 (Reserva 13), S2 (Reserva 14), E11.3c (Reserva 15). Depois: E11.1e, E11.6 (escopo D141), E12.1.
+1. **Em curso:** E11.2c (Reserva 13), S2 (Reserva 14, rodada em fundo), E11.3c (Reserva 15). Depois: E11.1e, E11.6 (escopo D141), E12.1.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem

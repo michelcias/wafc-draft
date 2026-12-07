@@ -171,4 +171,4 @@ L2f continua em aberto e é a única que muda o escopo do artigo.
 2026-09-18, foram ratificadas em 2026-09-19 e estão na tabela acima.
 
 ---
-
+| D148 | 12-07 | **Os `knots` no limiar genérico do GAM (S1):** o `wafc_gthr_base_gam()` (`wafc/R/threshold-competitors.R:273`) passa a repassar os `knots` do ajuste aos reajustes por fold, na próxima tarefa de código do pacote; sem efeito na simulação (bases não cíclicas), necessário em qualquer aplicação com `bs = "cc"` | decisão do orquestrador (mandato do autor) |
