@@ -12,7 +12,8 @@
 marylebone:
   dir: marylebone
   title: Marylebone Road (London), hourly NOx, NO2 and O3, 1998-2005, with
-    the hourly 10 m wind of ERA5 at the nearest grid point
+    the hourly 10 m wind speed and direction of ERA5 at the nearest grid
+    point
   licence: |
     The pollutant files are published by Defra on UK-AIR under the Open
     Government Licence. Attribution: "(c) Crown 2026 copyright Defra via
@@ -26,7 +27,10 @@ marylebone:
     retrieved through the Open-Meteo historical weather API (Zippenfenig,
     2024; https://open-meteo.com/), licensed under CC BY 4.0
     (https://creativecommons.org/licenses/by/4.0/); the instantaneous
-    values were linearly interpolated to the middle of each hour."
+    values were linearly interpolated to the middle of each hour (the
+    direction, through its sine and cosine)."
+    The file holds meteorological reanalysis values at a grid point and no
+    personal data.
   files:
     - file: MY1_1998.RData
       url: https://uk-air.defra.gov.uk/openair/R_data/MY1_1998.RData
@@ -56,6 +60,11 @@ marylebone:
       url: "https://archive-api.open-meteo.com/v1/archive?latitude=51.5225&longitude=-0.1546&start_date=1998-01-01&end_date=2005-12-31&hourly=wind_speed_10m,wind_direction_10m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv"
       sha256: e026ea3fa1ca311e599e87b52b9415499f419d7f87d05983974d5f9d64f25641
       volatile: true
+      # columns: time (GMT), wind_speed_10m (m/s), wind_direction_10m
+      # (degrees, the direction the wind comes from); the speed enters the
+      # date and wind-speed application, the direction the periodic one
+      accessed: "2026-12-06"
+      provider: Open-Meteo historical weather API (ERA5), CC BY 4.0
 
 beijing:
   dir: beijing

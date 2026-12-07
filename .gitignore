@@ -24,6 +24,7 @@ texput.log
 .RData
 .Rproj.user/
 *.rds
+!wafc-studies/data/*.rds
 wafc/cache/
 
 # Editors and OS

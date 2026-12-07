@@ -77,15 +77,42 @@ application_config <- function(path = file.path("config", "application.yaml"),
     stop("application(s) not in seeds$keys: ", paste(bad, collapse = ", "),
          "; append them there.", call. = FALSE)
   }
-  bad <- setdiff(cfg[["methods"]], names(application_methods))
+  bad <- setdiff(unlist(c(list(cfg[["methods"]]),
+                          lapply(cfg[["base_settings"]], `[[`, "methods"))),
+                 names(application_methods))
+  bad <- c(bad, setdiff(names(cfg[["base_settings"]]), cfg[["bases"]]))
   if (length(bad) > 0L) {
-    stop("unknown method(s): ", paste(bad, collapse = ", "), ". Known: ",
+    stop("unknown method(s) or application(s) in base_settings: ",
+         paste(bad, collapse = ", "), ". Known methods: ",
          paste(names(application_methods), collapse = ", "), ".",
          call. = FALSE)
   }
   if (cfg[["partitions"]] + 1L >= as.integer(cfg[["seeds"]][["rep_radix"]])) {
     stop("more partitions than seeds$rep_radix allows.", call. = FALSE)
   }
+  cfg
+}
+
+#' The configuration of one application
+#'
+#' The entries of `base_settings` for the application replace those of the
+#' same name in the configuration: `methods`, `method_options` (method by
+#' method), `report` (entry by entry), and `tuning` (entry by entry; a grid
+#' of levels J is an integer vector).
+#'
+#' @return The configuration, with the settings of `base` in place.
+application_for <- function(cfg, base) {
+  s <- cfg[["base_settings"]][[base]]
+  if (is.null(s)) return(cfg)
+  if (!is.null(s[["methods"]])) cfg[["methods"]] <- unlist(s[["methods"]])
+  for (k in names(s[["tuning"]])) {
+    cfg[["tuning"]][[k]] <- if (k %in% c("J", "k", "nfolds"))
+      as.integer(unlist(s[["tuning"]][[k]])) else s[["tuning"]][[k]]
+  }
+  for (m in names(s[["method_options"]])) {
+    cfg[["method_options"]][[m]] <- s[["method_options"]][[m]]
+  }
+  for (k in names(s[["report"]])) cfg[["report"]][[k]] <- s[["report"]][[k]]
   cfg
 }
 
@@ -142,7 +169,8 @@ application_context <- function(cfg, data, split, table) {
   te <- sp[["test"]]
   part <- function(i) list(x = data[["x"]][i, , drop = FALSE],
                            u = data[["u"]][i, , drop = FALSE],
-                           y = data[["y"]][i])
+                           y = data[["y"]][i], block = data[["block"]][i],
+                           time = data[["time"]][i])
   list(base = data[["base"]], split = split, train = part(tr),
        test = if (length(te) > 0L) part(te) else NULL,
        grid = data[["grid"]], foldid = sp[["foldid"]], table = table,
@@ -288,6 +316,53 @@ application_fit_competitor <- function(ctx, tuning, options, label, engine,
                        else rd), label)
 }
 
+#' The spline with AR(1) errors
+#'
+#' The basis dimensions k of the REML spline of the same split (the fit of
+#' `gam.reml` with these `options`); rho, the first autocorrelation of the
+#' residuals of the fit at that k without the AR term, taken over the pairs
+#' of consecutive hours of the same block; and the refit at k with that rho
+#' (bam, AR.start at the first hour of every run of consecutive hours). The
+#' time of the row is that of the two fits at k and of rho, not of the search
+#' over k.
+application_fit_ar1 <- function(ctx, tuning, options) {
+  fail <- function(msg) list(gam.ar1 = list(error = gsub("\\s+", " ", msg)))
+  reml <- application_fit_competitor(ctx, tuning, options, "gam.reml", "gam",
+                                     list(k = tuning[["k"]]))[["gam.reml"]]
+  if (!is.null(reml[["error"]]) || is.null(reml[["k"]])) {
+    return(fail(paste("gam.reml failed, so k is not available:",
+                      reml[["error"]])))
+  }
+  trn <- ctx[["train"]]
+  stopifnot(!is.null(trn[["time"]]), !is.null(trn[["block"]]))
+  t0 <- elapsed()
+  opt <- options
+  opt[["k.select"]] <- "none"
+  fit <- function(...) {
+    restore_stream(ctx)
+    do.call(wafc_competitor,
+            c(list(method = "gam", trn[["x"]], trn[["u"]], trn[["y"]],
+                   active = NULL, wavelet.table = ctx[["table"]],
+                   k = reml[["k"]]), opt, list(...)))
+  }
+  out <- try({
+    f1 <- fit()
+    e <- trn[["y"]] - f1[["fitted"]]
+    start <- c(TRUE, diff(trn[["time"]]) > 1 + 1e-6 |
+                 diff(trn[["block"]]) != 0)
+    ok <- which(!start)
+    rho <- sum(e[ok] * e[ok - 1L]) / sqrt(sum(e[ok]^2) * sum(e[ok - 1L]^2))
+    if (!is.finite(rho) || abs(rho) >= 1) stop("rho outside (-1, 1): ", rho)
+    f2 <- withCallingHandlers(fit(rho = rho, AR.start = start),
+                              warning = function(w) invokeRestart(
+                                "muffleWarning"))
+    application_read(ctx, f2, elapsed() - t0,
+                     list(k = reml[["k"]], rho = rho,
+                          edf = f2[["extra"]][["edf"]]))
+  }, silent = TRUE)
+  list(gam.ar1 = if (inherits(out, "try-error")) application_fail(out) else out)
+}
+
 ## The methods of the applications: for each one, the rows it produces and
 ## its fit, function(ctx, tuning, options) returning a named list of rows.
 application_methods <- list(
@@ -299,6 +374,10 @@ application_methods <- list(
   gam.gcv = list(rows = "gam.gcv", fit = function(ctx, tuning, options)
     application_fit_competitor(ctx, tuning, options, "gam.gcv", "gam",
                                list(k = tuning[["k"]]))),
+  gam.cv = list(rows = "gam.cv", fit = function(ctx, tuning, options)
+    application_fit_competitor(ctx, tuning, options, "gam.cv", "gam",
+                               list(k = tuning[["k"]]))),
+  gam.ar1 = list(rows = "gam.ar1", fit = application_fit_ar1),
   linear = list(rows = "linear", fit = function(ctx, tuning, options)
     application_fit_competitor(ctx, tuning, options, "linear", "linear"))
 )
@@ -309,6 +388,7 @@ application_unit_path <- function(out, base, method, split) {
 
 #' What determines a unit
 application_settings <- function(cfg, base, split, method) {
+  cfg <- application_for(cfg, base)
   list(base = base, split = split, method = method,
        tuning = cfg[["tuning"]], options = cfg[["method_options"]][[method]],
        test_fraction = if (split == 0L) 0 else cfg[["test_fraction"]],
@@ -340,23 +420,30 @@ application_units <- function(cfg, bases = NULL, splits = NULL,
                                paste(bad, collapse = ", "), call. = FALSE)
     s <- intersect(s, splits)
   }
-  m <- cfg[["methods"]]
+  ## the methods of each application are its own (application_for())
+  mb <- lapply(stats::setNames(b, b), function(x)
+    application_for(cfg, x)[["methods"]])
   if (!is.null(methods)) {
-    bad <- setdiff(methods, m)
+    bad <- setdiff(methods, unlist(mb))
     if (length(bad) > 0L) stop("method(s) not in the configuration: ",
                                paste(bad, collapse = ", "), call. = FALSE)
-    m <- intersect(m, methods)
+    mb <- lapply(mb, intersect, methods)
   }
-  if (length(b) == 0L || length(s) == 0L || length(m) == 0L) {
+  units <- do.call(rbind, lapply(b, function(x) {
+    if (length(mb[[x]]) == 0L) return(NULL)
+    expand.grid(base = x, split = s, method = mb[[x]],
+                stringsAsFactors = FALSE, KEEP.OUT.ATTRS = FALSE)
+  }))
+  if (length(b) == 0L || length(s) == 0L || is.null(units)) {
     stop("no unit to run with these restrictions.", call. = FALSE)
   }
-  expand.grid(base = b, split = s, method = m, stringsAsFactors = FALSE,
-              KEEP.OUT.ATTRS = FALSE)
+  units
 }
 
 #' Fit one unit
 application_unit <- function(cfg, data, split, method, table, code = NULL) {
   t0 <- elapsed()
+  cfg <- application_for(cfg, data[["base"]])
   ctx <- application_context(cfg, data, split, table)
   opts <- cfg[["method_options"]][[method]]
   if (is.null(opts)) opts <- list()
@@ -397,7 +484,8 @@ run_application <- function(cfg, out, workers = 1L, refresh = FALSE, ...) {
   todo <- units[units[["status"]] != "cached", , drop = FALSE]
   ## the costliest first: the WAFC search, then GCV, which refits mgcv
   ## without discretization; the larger model first; the whole sample first
-  cost <- c(wafc = 1, gam.gcv = 2, gam.reml = 3, linear = 4)
+  cost <- c(wafc = 1, gam.gcv = 2, gam.cv = 2, gam.reml = 3, gam.ar1 = 3,
+            linear = 4)
   size <- vapply(todo[["base"]], function(b) {
     length(application_bases[[b]][["xlab"]]) *
       length(application_bases[[b]][["ulab"]])
@@ -462,6 +550,10 @@ run_application <- function(cfg, out, workers = 1L, refresh = FALSE, ...) {
 #'                    both (the default)
 application_cli <- function(args = commandArgs(trailingOnly = TRUE)) {
   key <- sub("=.*$", "", sub("^--", "", args))
+  if (any(key == "final")) {
+    stop("--final is not implemented: the rows of 2005 stay out of every ",
+         "split and every fit until the final evaluation.", call. = FALSE)
+  }
   own <- key %in% c("bases", "splits", "parts")
   cli <- parse_cli(args[!own])
   for (k in c("cells", "sizes", "reps")) {

@@ -12,15 +12,17 @@ design: application
 
 # marylebone.ukair: Marylebone Road, London, the structure of the
 # coefficients (the article); beijing.heat: Beijing, Dongsi, the
-# prediction (the supplementary material).
-bases: [marylebone.ukair, beijing.heat]
+# prediction (the supplementary material); marylebone.periodic: Marylebone
+# Road with two periodic modulators, the wind direction and the hour of the
+# day (the article; settings in `base_settings` below).
+bases: [marylebone.ukair, beijing.heat, marylebone.periodic]
 data_dir: data
 
 # Seeds: master and radix from config/study.yaml; one key per
 # application, append-only (the position enters every seed; see
 # application_seed() in R/application.R).
 seeds:
-  keys: [marylebone.ukair, beijing.heat]
+  keys: [marylebone.ukair, beijing.heat, marylebone.periodic]
 
 # The splits: split 0 is the whole sample; splits 1, ..., `partitions` are
 # random partitions by block (a week), with `test_fraction` of the blocks
@@ -51,6 +53,41 @@ tuning:
 # whole period; R/application_data.R).
 grid_size: 256
 grid_quantiles: [0.005, 0.995]
+
+# What one application sets differently from the entries above: its
+# `methods`, entries of `tuning`, the `method_options` of the methods it
+# names (replacing those above) and entries of `report`.
+#
+# marylebone.periodic: both modulators are periodic and already in [0, 1)
+# (the wind direction over 360 degrees, the hour of the day), so the WAFC
+# does not rescale them and the splines are cyclic (bs = "cc", knots at 0 and
+# 1). The hour has 24 distinct values, so the level J of the WAFC runs from 2
+# to 4 (2^J <= 16 < 24) and the grid of k of the splines is cut at 23 for it
+# (wafc_k_candidates). The rows of 2005 (from 2005-01-01) are outside every
+# split and every fit (R/application_data.R). `gam.ar1` takes the k of
+# `gam.reml` in the same split and models the errors as AR(1) over runs of
+# consecutive hours of a block.
+base_settings:
+  marylebone.periodic:
+    methods: [wafc, gam.reml, gam.gcv, gam.cv, gam.ar1]
+    tuning:
+      J: [2, 3, 4]
+    method_options:
+      wafc: {rescale: false}
+      gam.reml: {k.select: reml, engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1]}}
+      gam.gcv:  {k.select: gcv,  engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1]}}
+      gam.cv:   {k.select: cv,   engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1]}}
+      gam.ar1:  {k.select: reml, engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1]}}
+    report:
+      # the prediction table reads every row against the best of these
+      splines: [gam.reml, gam.gcv, gam.cv, gam.ar1]
+      figure:
+        labels: [wafc.cv, gam.reml]
+        band: wafc.cv
+        colours: ["#1f5fa8", "#b2182b"]
+        names:
+          wafc.cv: WAFC (cv threshold)
+          gam.reml: GAM (REML, cyclic)
 
 report:
   # the rows of the comparison: the prediction table reads every row

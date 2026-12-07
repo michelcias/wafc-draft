@@ -13,6 +13,8 @@
 ##                     coefficients (the article)
 ##   beijing.heat      Beijing, site Dongsi; the prediction (the
 ##                     supplementary material)
+##   marylebone.periodic  Marylebone Road with the wind direction and the
+##                     hour of the day, both periodic (the article)
 
 #' The applications
 #'
@@ -94,7 +96,43 @@ application_bases <- list(
            block = as.integer(d[["date"]] - as.Date("2013-03-01")) %/% 7L)
     },
     fixed_range = list(doy = c(0, 365)),
-    marks = list(doy = c(318, 73)))
+    marks = list(doy = c(318, 73))),
+
+  ## Marylebone Road with two periodic modulators, the wind direction and
+  ## the hour of the day, on the oxidant relation above. The direction is
+  ## that of ERA5 at the middle of the hour (data-raw/prepare.R), over 360
+  ## degrees; the hour is (hour GMT + 0.5)/24, with 24 distinct values. Both
+  ## lie in [0, 1) and are periodic, so neither is rescaled (config/
+  ## application.yaml) and the grid of each is the whole period. The hours
+  ## of 2005 (from 2005-01-01) are left out of every split and every fit:
+  ## they are kept for the final evaluation, which this code does not run.
+  ## `time` (hours since the epoch) and `block` let the AR(1) spline find
+  ## the runs of consecutive hours.
+  marylebone.periodic = list(
+    label = "Marylebone Road, London, by wind direction and hour",
+    file = "marylebone.rds",
+    yname = "NO2 + O3 (ppb)",
+    xlab = c(one = "Background", nox = "NOx"),
+    betalab = c(one = "Oxidant background (ppb)",
+                nox = "Slope (percent of NOx)"),
+    ulab = c(wd = "Wind direction (degrees)", hr = "Hour of the day (GMT)"),
+    build = function(d) {
+      d <- d[d[["date"]] < as.POSIXct("2005-01-01 00:00:00", tz = "GMT"), ]
+      t0 <- as.POSIXct("1998-01-01 00:00:00", tz = "GMT")
+      day <- as.numeric(difftime(d[["date"]], t0, units = "days"))
+      wd <- d[["wd"]] / 360
+      wd[wd >= 1] <- 0
+      hr <- (as.integer(format(d[["date"]], "%H", tz = "GMT")) + 0.5) / 24
+      stopifnot(!anyNA(wd), !anyNA(hr), !is.unsorted(d[["date"]]))
+      list(y = d[["no2"]] + d[["o3"]],
+           x = cbind(one = 1, nox = d[["nox"]] / 100),
+           u = cbind(wd = wd, hr = hr),
+           block = as.integer(floor(day)) %/% 7L,
+           time = as.numeric(d[["date"]]) / 3600)
+    },
+    fixed_range = list(wd = c(0, 1), hr = c(0, 1)),
+    ## the axes are printed in degrees and in hours
+    scale = list(wd = 360, hr = 24))
 )
 
 #' The data of one application

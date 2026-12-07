@@ -43,8 +43,27 @@ src <- yaml::read_yaml(file.path("data-raw", "sources.yaml"))
 ## and ppm and mgm-3"). The date of UK-AIR is the beginning of the hour of
 ## the mean. The wind of ERA5 is instantaneous, so each hour gets the speed
 ## at its middle, by linear interpolation between t and t + 1 h. The wind
-## direction is read and not used. Hours with any of the four variables
-## missing are removed.
+## direction, an angle, is taken to the middle of the hour by interpolating
+## its sine and cosine and returning by atan2, so that 359 and 1 degrees are
+## neighbours (era5_wind_direction); it is kept in degrees in [0, 360). Hours
+## with any of the four variables missing are removed; the direction does not
+## enter that rule.
+
+## The direction of the ERA5 wind (degrees in [0, 360)) at the middle of the
+## hour that begins at each of `date`, from the file of data-raw/sources.yaml.
+era5_wind_direction <- function(file, date) {
+  w <- utils::read.csv(file, skip = 3L, check.names = FALSE)
+  stopifnot(grepl("direction", names(w)[3L]))
+  wt <- as.POSIXct(w[[1L]], format = "%Y-%m-%dT%H:%M", tz = "GMT")
+  rad <- w[[3L]] * pi / 180
+  xout <- as.numeric(date) + 1800
+  sn <- stats::approx(as.numeric(wt), sin(rad), xout = xout)[["y"]]
+  cs <- stats::approx(as.numeric(wt), cos(rad), xout = xout)[["y"]]
+  wd <- (atan2(sn, cs) * 180 / pi) %% 360
+  wd[!is.na(wd) & wd >= 360] <- 0
+  wd
+}
+
 prepare_marylebone <- function(dir) {
   a <- do.call(rbind, lapply(1998:2005, function(yr) {
     e <- new.env()
@@ -57,6 +76,8 @@ prepare_marylebone <- function(dir) {
   wt <- as.POSIXct(w[[1L]], format = "%Y-%m-%dT%H:%M", tz = "GMT")
   ws <- stats::approx(as.numeric(wt), w[[2L]],
                       xout = as.numeric(a[["date"]]) + 1800)[["y"]]
+  wd <- era5_wind_direction(file.path(dir, "era5-wind-my1-1998-2005.csv"),
+                            a[["date"]])
   t0 <- as.POSIXct("1998-01-01 00:00:00", tz = "GMT")
   t1 <- as.POSIXct("2005-06-23 12:00:00", tz = "GMT")
   keep <- a[["date"]] >= t0 & a[["date"]] <= t1 &
@@ -66,10 +87,12 @@ prepare_marylebone <- function(dir) {
                     nox = a[["NOXasNO2"]] / 1.9125,
                     no2 = a[["NO2"]] / 1.9125,
                     o3 = a[["O3"]] / 1.9957,
-                    ws = ws[keep])
+                    ws = ws[keep], wd = wd[keep])
+  stopifnot(!anyNA(out[["wd"]]))
   rownames(out) <- NULL
   attr(out, "units") <- c(nox = "ppb (NOx as NO2)", no2 = "ppb", o3 = "ppb",
-                          ws = "m/s, 10 m, ERA5")
+                          ws = "m/s, 10 m, ERA5",
+                          wd = "degrees, 10 m, ERA5, direction the wind comes from")
   attr(out, "source") <- paste("data-raw/sources.yaml (marylebone); licence and",
                                "attribution in data/README.md")
   out

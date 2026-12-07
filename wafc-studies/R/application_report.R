@@ -231,7 +231,7 @@ application_choices <- function(col) {
                rmse = g("rmse"), rmse_train = g("rmse_train"),
                time = g("time"), J = g("J"), top = g("top"),
                lambda = g("lambda"), t = g("t"), t_frac = g("t_frac"),
-               nzero = g("nzero"),
+               nzero = g("nzero"), rho = g("rho"),
                k = if (is.null(row[["k"]])) NA_character_ else
                  paste(row[["k"]], collapse = ","),
                k_top = g("k_top"), kcheck_min_p = g("kcheck_min_p"),
@@ -426,6 +426,8 @@ application_figure <- function(col, data, fig, path) {
                       if (!is.null(band)) band[show, ]), na.rm = TRUE)
         o <- def[["origin"]][[un[m]]]
         xv <- if (is.null(o)) v else o + v
+        sc <- def[["scale"]][[un[m]]]
+        if (!is.null(sc)) xv <- sc * xv
         graphics::plot(xv[show], v[show], type = "n", ylim = yl,
                        xlab = def[["ulab"]][[un[m]]],
                        ylab = def[["betalab"]][[xn[l]]],
@@ -488,9 +490,6 @@ application_figure <- function(col, data, fig, path) {
 
 #' Write the tables and figures of the applications
 application_report <- function(cfg, out, bases = NULL) {
-  rp <- cfg[["report"]]
-  labels <- unlist(lapply(cfg[["methods"]], function(m)
-    application_methods[[m]][["rows"]]))
   tdir <- file.path(out, "tables")
   fdir <- file.path(out, "figures")
   dir.create(tdir, recursive = TRUE, showWarnings = FALSE)
@@ -500,6 +499,10 @@ application_report <- function(cfg, out, bases = NULL) {
                                       row.names = FALSE)
   }
   for (b in if (is.null(bases)) cfg[["bases"]] else bases) {
+    cb <- application_for(cfg, b)
+    rp <- cb[["report"]]
+    labels <- unlist(lapply(cb[["methods"]], function(m)
+      application_methods[[m]][["rows"]]))
     col <- collect_application(cfg, out, b)
     if (length(col[["rows"]]) == 0L) {
       message("[report] ", b, ": no unit yet")

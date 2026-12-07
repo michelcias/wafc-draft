@@ -16,6 +16,9 @@ renv/staging/
 # everything a run writes: unit caches, tables, session records
 outputs/
 
+# unit caches of the application; tables and figures of results/ are versioned
+results/application/units/
+
 # logs and process ids of runs in flight
 *.log
 *.pid

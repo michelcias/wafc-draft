@@ -22,7 +22,9 @@ at the nearest grid point. Columns:
   ug/m3 at 20 C and 1013 mb of UK-AIR with the factors of Defra (1 ppb of
   NO2, and of NOx as NO2, is 1.9125 ug/m3; of O3, 1.9957 ug/m3);
 - `ws`: wind speed at 10 m (m/s), the instantaneous values of ERA5
-  interpolated linearly to the middle of the hour.
+  interpolated linearly to the middle of the hour;
+- `wd`: wind direction of ERA5 (degrees), taken to the middle of the hour by
+  interpolating its sine and cosine (source in `data-raw/sources.yaml`).
 
 Hours with any of the four variables missing are left out.
 
