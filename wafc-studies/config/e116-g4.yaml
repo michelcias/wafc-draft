@@ -1,0 +1,54 @@
+# ============================================================
+# e116-g4.yaml -- E11.6: gam.ad (G4)
+# ============================================================
+# A copy of config/gate4.yaml with 100 replicates and only the cells and
+# rows that go to 100 (decisions D141 and D151); definitions, seed keys,
+# tuning and options are those of the gate, so the replicates 1 to 30 are
+# the units of the gate and are copied, not refitted.
+# Launched by ../wafc/scripts/23-e116.sh.
+# ------------------------------------------------------------
+
+design: e116-g4
+replicates: 100
+# The cell mixed is not run at n = 2000 (D151): the launch restricts it.
+sample_sizes: [500, 1000, 2000]
+
+methods: [gam.ad]
+
+# The options of gam.reml of the production, and the adaptive basis.
+method_options:
+  gam.ad: {k.select: reml, engine: bam, bs: ad, m: 5}
+
+# The grid of k of gam.reml at each sample size (study.yaml): the common
+# grid up to 80 at n = 500, and up to 160 at n = 1000 (decision D82).
+tuning:
+  "500":
+    methods:
+      gam.ad: {k: [5, 10, 20, 40, 80]}
+  "1000":
+    methods:
+      gam.ad: {k: [5, 10, 20, 40, 80, 120, 160]}
+  "2000":
+    methods:
+      gam.ad: {k: [5, 10, 20, 40, 80, 120, 160, 240]}
+
+cells:
+  inhomogeneous:
+    scenario: inhomogeneous
+    p: 3
+    q: 2
+    snr: 3
+  mixed:
+    scenario: inhomogeneous
+    p: 4
+    q: 4
+    snr: 3
+
+curves:
+  methods: [gam.ad]
+  sample_sizes: [1000]
+
+labels:
+  gam.ad: GAM (REML, adaptive)
+
+reference: gam.ad

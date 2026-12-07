@@ -1,0 +1,43 @@
+# ============================================================
+# e116-g2.yaml -- E11.6: the rows of G2 in trend and trend.inhom
+# ============================================================
+# A copy of config/gate2.yaml with 100 replicates and only the cells and
+# rows that go to 100 (decisions D141 and D151); definitions, seed keys,
+# tuning and options are those of the gate, so the replicates 1 to 30 are
+# the units of the gate and are copied, not refitted.
+# Launched by ../wafc/scripts/23-e116.sh.
+# ------------------------------------------------------------
+
+design: e116-g2
+replicates: 100
+sample_sizes: [500, 1000]
+
+seeds:
+  keys: [smooth, inhomogeneous, mixed, "null", uneven, scale, trend,
+         trend.inhom]
+
+methods: [wafc, wafc.poly, wafc.poly2, gam.reml, gam.gcv, oracle]
+
+method_options:
+  wafc.poly: {poly: 1}
+  wafc.poly2: {poly: 2}
+
+cells:
+  trend:
+    scenario: trend
+    p: 3
+    q: 2
+    snr: 4
+  trend.inhom:
+    scenario: trend.inhom
+    p: 3
+    q: 2
+    snr: 3
+
+labels:
+  wafc.poly.cv1se:  WAFC, polynomial term of degree 1
+  wafc.poly.cv:     WAFC, polynomial term of degree 1 (cv)
+  wafc.poly2.cv1se: WAFC, polynomial term of degree 2
+  wafc.poly2.cv:    WAFC, polynomial term of degree 2 (cv)
+
+reference: wafc.cv1se

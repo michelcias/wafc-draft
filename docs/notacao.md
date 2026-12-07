@@ -257,11 +257,13 @@ taxa `ρ_n` (§9) nem `\rhoG`, `\rhoGt` (S7).
 Símbolos que `derivations/10-termo-polinomial.tex` (E11.1b) define, quase
 todos como atalhos locais do arquivo. A coluna "Colide com" lista o que a
 auditoria E11.1c achou; as trocas são do chat principal, e até lá valem só
-dentro do `10`.
+dentro do `10`. A D147 (aplicada na E11.1f) trocou `μ_J` por `μ^P_J` e o grau
+`d` por `d_P` (macros locais `\muPJ` e `\dP`); os índices `d` das demais
+linhas (`𝒫⁰_d`, `ν_d`, `κ_d`, `s'_d`, `G_{J,d}`, `A^{(d)}`, ...) leem-se `d_P`.
 
 | Símbolo | O quê | Colide com |
 |---|---|---|
-| `d` | o grau do termo polinomial, `poly = d`, `1 ≤ d ≤ N − 1` | `d` = número de colunas penalizadas do E1.5 (`log(2d/α)`, `D = p + d`); o `10` escreve essa como `d_n` e `D` |
+| `d_P` (`\dP`) | o grau do termo polinomial, `poly = d_P`, `1 ≤ d_P ≤ N − 1` (era `d`; D147) | resolvida: `d` segue sendo o número de colunas penalizadas do E1.5 (`log(2d/α)`, `D = p + d`); o `10` escreve essa como `d_n` e `D` |
 | `𝒫_d`, `𝒫⁰_d` (`\Pz`) | polinômios de grau `≤ d`; os de integral zero, dimensão `d` | |
 | `P_k` (`\Leg{k}`) | Legendre deslocado ortonormal em `L_2[0,1]`, o que `wafc_legendre()` avalia | `\Prob` só na fonte |
 | `B_k` (`\Ber{k}`) | polinômio de Bernoulli, `B_k' = k B_{k−1}`, `∫B_k = 0` | `\Bmat`, `B_X` (só na fonte: o `\Ber` é sem serifa) |
@@ -272,10 +274,10 @@ dentro do `10`.
 | `ν_d`, `κ_d` | `λ_min` da Gram de `ṽ_0..ṽ_{d−1}`; `dist(ṽ_d, span{ṽ_0..ṽ_{d−1}})` (Lema 19(iii)) | `ν_{ℓm}` (§9, D40); `κ_1`, `κ_2` (§4) |
 | `θ^{em}_j(F)` | os `L − 2` coeficientes de nível `j` cujo suporte atravessa a emenda | |
 | `Q_J = I − Π_J`, `E_{J,d}(g)` | o complemento da projeção; o erro de aproximação em `𝒫⁰_d ⊕ W_J` | |
-| `G_{J,d}` (`\Gd`), `M` | a Gram do bloco `[P_1..P_d \| Ψ]` em `L_2[0,1]`; `M = (⟨P_k, ψ_{jk}⟩)`, `d × N_J` | `M = \|𝒞\|`, `M_ε`, o `M` da S8 (§10); no `10`, também a B-spline da prova do Lema 19(ii) |
-| `μ_J`, `t_d` | `min{‖Q_J ρ‖² : ρ ∈ 𝒫⁰_d, ‖ρ‖ = 1} = λ_min(I − MᵀM)`; `min ‖c(ρ)‖` na esfera | **`μ_J` já é o fator de inflação da calibração** (§10, D52): trocar |
+| `G_{J,d}` (`\Gd`), `M` | a Gram do bloco `[P_1..P_d \| Ψ]` em `L_2[0,1]`; `M = (⟨P_k, ψ_{jk}⟩)`, `d × N_J` | `M = \|𝒞\|`, `M_ε`, o `M` da S8 (§10); a B-spline da prova do Lema 19(ii) é `𝓜` (E11.1f) |
+| `μ^P_J` (`\muPJ`), `μ^P_{J,a}`, `t_d` | `min{‖Q_J ρ‖² : ρ ∈ 𝒫⁰_d, ‖ρ‖ = 1} = λ_min(I − MᵀM)` (era `μ_J`; D147); o autovalor de `H` na direção `e_a` (Observação 5, era `μ^{(a)}`); `min ‖c(ρ)‖` na esfera | resolvida: `μ_J` fica só o fator de inflação da calibração (§10, D52) |
 | `s'_d` (`\seffd`), `h_{ℓm}`, `ω_d` | a ordem efetiva com `poly = d` (Observação 3); `g_{ℓm} − π_{g_{ℓm}}`; `sup\|g^{(d)} − ∫g^{(d)}\|` | |
 | `C_int`, `C_em`, `𝓑_{J,d}`, `f_J^{(d)}` | as constantes do Lema 20(i); o viés e o comparador da Proposição 10(i) | |
 | `A^{(d)}`, `m_A`, `R_J^{(d)}`, `γ_{J,d}` | as colunas livres, `p(1 + qd)`; o seu número; o `R_J` com `d(d+2)`; `κ_1 c_U λ_min(G_{J,d})` | `\Amat` sem índice no E1.5 |
-| `φ̂²(S)`, `φ²(S)`, `A_d`, `H`, `𝒟` | a compatibilidade com a Gram perfilada, amostral e populacional; a constante `ℓ_1` de `Π_J ρ`; `diag(I − MᵀM)`; a soma das imagens de `Mᵀ` (Proposição 10(iv)) | `φ_0` (§4); no `10`, `φ̂` também é a transformada de Fourier de `φ` (Lema 19(ii)) |
+| `φ̂²(S)`, `φ²(S)`, `A_d`, `H`, `𝒟` | a compatibilidade com a Gram perfilada, amostral e populacional; a constante `ℓ_1` de `Π_J ρ`; `diag(I − MᵀM)`; a soma das imagens de `Mᵀ` (Proposição 10(iv)) | `φ_0` (§4); a transformada de Fourier da prova do Lema 19(ii) é `𝓕` (E11.1f) |
 | `C_A`, `c_×`, `M_J`, `ε_n` | a constante da transferência do complemento de Schur (Proposição 10(v)); a cota das entradas de `Σ_{BA}`; a cota de `Z_a Z_b`; a de `‖Σ̂ − Σ‖_max` | `c_A` (constante de Assouad, §10) |

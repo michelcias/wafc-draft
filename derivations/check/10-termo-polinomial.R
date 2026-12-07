@@ -8,17 +8,17 @@
 #     2^-R é exata (autovetor nos inteiros, depois a equação de dois
 #     escalões); Lambda_r é a regra do trapézio nessa grade, e o erro se lê
 #     contra R - 1 e nos tau <= 0, onde Lambda_r é um momento nulo. Imprime
-#     também a Gram Gamma dos vetores da emenda v~_a, nu_d e kappa_d.
-# P2  mu_J e lambda_min(G_{J,d}) contra J, d = 1, 2 (Proposição 9(iii) e
+#     também a Gram Gamma dos vetores da emenda v~_a, nu_{d_P} e kappa_{d_P}.
+# P2  muP_J e lambda_min(G_{J,d_P}) contra J, d_P = 1, 2 (Proposição 9(iii) e
 #     (iv)), com uma conta que não usa o Lema 19: os coeficientes de escala
 #     no nível fino K são amostras de P_k periodizado no centroide de
 #     phi_{Kk}, e a DWT periodizada dá os de wavelet dos níveis j < K. A
-#     matriz M (d x N_J) sai dos níveis j < J; mu_J = lambda_min(I - M M')
+#     matriz M (d_P x N_J) sai dos níveis j < J; muP_J = lambda_min(I - M M')
 #     (a), e de novo pelos níveis J..K-1, ||Q_J rho||^2 (b); lambda_min(G)
 #     é o autovalor da matriz (d + N_J) inteira; (a) perde por cancelamento
 #     abaixo de 5e-5, e a inclinação e o previsto se leem em (b).
-#     Previsto: inclinações -1 e -3 de log2 mu_J; lambda_min(G)/mu_J perto
-#     de 1/2; e, para 2^J > L - 1, mu_J igual ao valor que o Lema 19(i) dá
+#     Previsto: inclinações -1 e -3 de log2 muP_J; lambda_min(G)/muP_J perto
+#     de 1/2; e, para 2^J > L - 1, muP_J igual ao valor que o Lema 19(i) dá
 #     com o Gamma de P1. Roda em cerca de 15 s.
 #     Informativo (proposta da auditoria): lambda_min da Gram normalizada
 #     das colunas Q_J P_k, que não deve depender de J.
@@ -122,11 +122,11 @@ kap <- sapply(0:(N - 1), function(d) {
   G <- Gam[1:(d + 1), 1:(d + 1)]
   sqrt(G[d + 1, d + 1] - G[d + 1, 1:d] %*% solve(G[1:d, 1:d], G[1:d, d + 1]))
 })
-cat("    nu_d (d = 1..3)    =", sprintf("%.3e", nu), "\n")
-cat("    kappa_d (d = 0..3) =", sprintf("%.3e", kap), "\n")
+cat("    nu_{d_P} (d_P = 1..3)    =", sprintf("%.3e", nu), "\n")
+cat("    kappa_{d_P} (d_P = 0..3) =", sprintf("%.3e", kap), "\n")
 if (abs(kap[1]^2 - 2 * K[1]) > 1e-10) stop("P1: kappa_0^2 != 2 K_0")
-if (any(nu <= 0) || any(kap <= tol1)) stop("P1: nu_d ou kappa_d nulo")
-cat("    P1 OK: K_r > 0 para r = 0..3; nu_d, kappa_d > 0.\n\n")
+if (any(nu <= 0) || any(kap <= tol1)) stop("P1: nu_{d_P} ou kappa_{d_P} nulo")
+cat("    P1 OK: K_r > 0 para r = 0..3; nu_{d_P}, kappa_{d_P} > 0.\n\n")
 
 ## ---------------------------------------------------------------- P2 ----
 dwt_per <- function(x) {          # níveis K-1, ..., 0: lista de detalhes
@@ -171,13 +171,13 @@ for (d in 1:2) {
     pred <- min(eigen(Cm %*% Dm %*% Gam[1:d, 1:d, drop = FALSE] %*% Dm %*% Cm,
                       symmetric = TRUE)$values)
     Tn <- Tq / sqrt(outer(diag(Tq), diag(Tq)))
-    res <- rbind(res, data.frame(d = d, J = J, muA = muA, muB = muB,
+    res <- rbind(res, data.frame(dP = d, J = J, muA = muA, muB = muB,
                                  lminG = lG, ratio = lG / muA,
                                  prev = muB / pred,
                                  normQ = min(eigen(Tn, symmetric = TRUE)$values)))
   }
 }
-cat("P2  mu_J por (a) níveis < J e (b) níveis J..", Kf - 1,
+cat("P2  muP_J por (a) níveis < J e (b) níveis J..", Kf - 1,
     "; prev = (b) / Lema 19(i) com Gamma de P1;\n", sep = "")
 cat("    normQ = lambda_min da Gram normalizada de Q_J P_k (informativo)\n")
 print(transform(res, muA = signif(muA, 5), muB = signif(muB, 5),
@@ -185,22 +185,22 @@ print(transform(res, muA = signif(muA, 5), muB = signif(muB, 5),
                 prev = round(prev, 5), normQ = round(normQ, 5)),
       row.names = FALSE)
 sl <- sapply(1:2, function(d) {
-  r <- res[res$d == d & res$J >= 4, ]
+  r <- res[res$dP == d & res$J >= 4, ]
   unname(coef(lm(log2(muB) ~ J, data = r))[2])
 })
-cat(sprintf("    inclinação de log2 mu_J por (b) (J = 4..9): d = 1: %.3f; d = 2: %.3f\n",
+cat(sprintf("    inclinação de log2 muP_J por (b) (J = 4..9): d_P = 1: %.3f; d_P = 2: %.3f\n",
             sl[1], sl[2]))
 big <- res$J >= 3                       # 2^J > L - 1 = 7
 fail <- c(
-  if (abs(sl[1] + 1) > 0.05) "inclinação d = 1",
-  if (abs(sl[2] + 3) > 0.1) "inclinação d = 2",
-  if (any(abs(res$ratio - 0.5) > 0.05)) "razão lambda_min(G)/mu_J",
-  if (any(abs(res$prev[big] - 1) > 1e-2)) "mu_J contra o Lema 19(i)",
-  ## (a) perde por cancelamento quando mu_J < 5e-5 (1 - ||M'b||^2, com
+  if (abs(sl[1] + 1) > 0.05) "inclinação d_P = 1",
+  if (abs(sl[2] + 3) > 0.1) "inclinação d_P = 2",
+  if (any(abs(res$ratio - 0.5) > 0.05)) "razão lambda_min(G)/muP_J",
+  if (any(abs(res$prev[big] - 1) > 1e-2)) "muP_J contra o Lema 19(i)",
+  ## (a) perde por cancelamento quando muP_J < 5e-5 (1 - ||M'b||^2, com
   ## ||M'b||^2 ~ 1 lido com erro absoluto ~1e-8); compara-se onde vale
   if (any(abs(res$muA / res$muB - 1)[res$muB > 5e-5] > 1e-2)) "(a) contra (b)"
 )
 if (length(fail)) stop("P2 diverge em: ", paste(fail, collapse = "; "))
-cat("    P2 OK: inclinações -1 e -3, razão perto de 1/2, mu_J = o previsto.\n")
+cat("    P2 OK: inclinações -1 e -3, razão perto de 1/2, muP_J = o previsto.\n")
 cat(sprintf("\nOK: P1 e P2 conferidos (%.0f s).\n",
             as.numeric(difftime(Sys.time(), t0, units = "secs"))))

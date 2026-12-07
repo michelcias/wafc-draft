@@ -1,0 +1,70 @@
+# ============================================================
+# e116-g1.yaml -- E11.6: the structure table of G1
+# ============================================================
+# A copy of config/gate1.yaml with 100 replicates and only the cells and
+# rows that go to 100 (decisions D141 and D151); definitions, seed keys,
+# tuning and options are those of the gate, so the replicates 1 to 30 are
+# the units of the gate and are copied, not refitted.
+# Launched by ../wafc/scripts/23-e116.sh.
+# ------------------------------------------------------------
+
+design: e116-g1
+replicates: 100
+sample_sizes: [1000]
+
+methods: [wafc.g1, gam.reml.thr, bsgl.thr, klopp.thr, bsgl.mcp]
+
+# gam.reml.thr is the fit of gam.reml, with its options.
+method_options:
+  gam.reml.thr: {k.select: reml, engine: bam}
+
+# The grids of the production at n = 1000 (study.yaml): J from 2 to 8, and
+# the grid of k of gam.reml, for gam.reml.thr. The cell "scale" keeps the
+# grid of J of scale.yaml, which stops at 7.
+tuning:
+  "1000":
+    methods:
+      gam.reml.thr: {k: [5, 10, 20, 40, 80, 120, 160]}
+    cells:
+      scale: {J: [2, 3, 4, 5, 6, 7]}
+
+cells:
+  scale:
+    seed_key: scale
+    scenario: inhomogeneous
+    p: 6
+    q: 4
+    snr: 3
+    structure:
+      - [bumps, blocks, "", ""]
+      - [heavisine, "", "", ""]
+      - ["", "", bumps, blocks]
+      - ["", "", heavisine, ""]
+      - ["", "", "", ""]
+      - ["", "", "", ""]
+  inhomogeneous.snr1:
+    seed_key: inhomogeneous
+    scenario: inhomogeneous
+    p: 3
+    q: 2
+    snr: 1
+  mixed.snr1:
+    seed_key: mixed
+    scenario: inhomogeneous
+    p: 4
+    q: 4
+    snr: 1
+
+labels:
+  wafc.raw:       WAFC (no threshold)
+  wafc.g1.cv1se:  WAFC + generic threshold
+  wafc.g1.cv:     WAFC + generic threshold (cv)
+  gam.reml.cv1se: GAM (REML) + threshold
+  gam.reml.cv:    GAM (REML) + threshold (cv)
+  bsgl.cv1se:     B-spline group lasso + threshold
+  bsgl.cv:        B-spline group lasso + threshold (cv)
+  klopp.cv1se:    Block lasso (KP) + threshold
+  klopp.cv:       Block lasso (KP) + threshold (cv)
+  bsgl.mcp:       B-spline group MCP
+
+reference: wafc.g1.cv1se
