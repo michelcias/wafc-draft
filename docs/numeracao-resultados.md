@@ -26,12 +26,13 @@ pelo chat principal, com o mapa abaixo.
 | `05-taxas.tex` (E1.15) | Proposição 8 (`prop:truncada`) |
 | `08-blocos.tex` (E1.15) | Corolário 15 (`cor:truncada-blocos`) |
 | `09-cota-inferior.tex` (E1.9) | Lema 17, Teorema 5, Corolário 16 (a Proposição 9 ficou livre) |
+| `10-termo-polinomial.tex` (E11.1b; registro E11.1c, D136) | Lema 18 (`lem:bernoulli`), Lema 19 (`lem:emenda`), Proposição 9 (`prop:gram`), Lema 20 (`lem:aprox`), Proposição 10 (`prop:oraculo`), Corolário 17 (`cor:taxa-poly`); imprime o número global via `\setcounter`; as Observações 1 a 5 têm numeração local |
 
 **Este mapa é a autoridade**, e é ele que E5a usa ao montar o manuscrito. O
 `04-oraculo.tex` já imprime o número global (via `\setcounter` no
 preâmbulo), prática adotada daqui em diante; `02` e `03` ainda imprimem o
-contador local. O próximo resultado novo é **Proposição 9**, **Lema 18**, **Teorema 6**
-ou **Corolário 17**, conforme o tipo. O `06-selecao-limiar.tex` imprime `Hipótese S`, com letra
+contador local. O próximo resultado novo é **Proposição 11**, **Lema 21**, **Teorema 6**
+ou **Corolário 18**, conforme o tipo (E11.1c, 2026-12-07). O `06-selecao-limiar.tex` imprime `Hipótese S`, com letra
 em vez de número, porque é citada lado a lado com a `Hipótese 1` de E1.6;
 é desvio local e aceito.
 
