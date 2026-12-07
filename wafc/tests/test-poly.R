@@ -201,3 +201,25 @@ test_that("with poly = 0, periodic, wafc_blocks() is that of commit fc16106", {
   expect_identical(wafc_blocks(cv), ref[["cv"]])
   expect_identical(wafc_blocks(cv, thresholded = FALSE), ref[["raw"]])
 })
+
+test_that("poly must be below the number of vanishing moments (D136)", {
+  d <- function(...) wafc_design(px, pu, J = 3L, ...)
+  ## the default Daublet of size 8 has four vanishing moments
+  expect_identical(d(poly = 3L)[["poly"]], 3L)
+  expect_error(d(poly = 4L), "below 4, the number of vanishing moments")
+  expect_error(d(poly = 5L), "vanishing moments")
+  expect_error(wafc(px, pu, py, J = 3L, poly = 4L), "vanishing moments")
+  expect_error(cv.wafc(px, pu, py, J = 3L, poly = 4L), "vanishing moments")
+  ## the count follows the family: L/2 for the Symmlets, L/3 for the
+  ## Coiflets, and the moments of a filter of the user
+  expect_error(d(family = "Symmlets", filter.size = 12L, poly = 6L),
+               "below 6,")
+  expect_identical(wafc_check_poly(3L, "periodic", "Coiflets", 12L), 3L)
+  expect_error(wafc_check_poly(4L, "periodic", "Coiflets", 12L), "below 4,")
+  db2 <- c(1 + sqrt(3), 3 + sqrt(3), 3 - sqrt(3), 1 - sqrt(3)) / (4 * sqrt(2))
+  own <- function(k) wafc_check_poly(k, "periodic", "Own", 4L, db2)
+  expect_identical(own(1L), 1L)
+  expect_error(own(2L), "below 2,")
+  ## without the term there is nothing to check
+  expect_identical(wafc_check_poly(0L, "periodic", "Daublets", 2L), 0L)
+})

@@ -14,15 +14,16 @@ design: application
 # coefficients (the article); beijing.heat: Beijing, Dongsi, the
 # prediction (the supplementary material); marylebone.periodic: Marylebone
 # Road with two periodic modulators, the wind direction and the hour of the
-# day (the article; settings in `base_settings` below).
-bases: [marylebone.ukair, beijing.heat, marylebone.periodic]
+# day (the article; settings in `base_settings` below); marylebone.many: the
+# same rows with nine blocks (step E11.2c).
+bases: [marylebone.ukair, beijing.heat, marylebone.periodic, marylebone.many]
 data_dir: data
 
 # Seeds: master and radix from config/study.yaml; one key per
 # application, append-only (the position enters every seed; see
 # application_seed() in R/application.R).
 seeds:
-  keys: [marylebone.ukair, beijing.heat, marylebone.periodic]
+  keys: [marylebone.ukair, beijing.heat, marylebone.periodic, marylebone.many]
 
 # The splits: split 0 is the whole sample; splits 1, ..., `partitions` are
 # random partitions by block (a week), with `test_fraction` of the blocks
@@ -68,6 +69,14 @@ grid_quantiles: [0.005, 0.995]
 # `gam.reml` in the same split and models the errors as AR(1) over runs of
 # consecutive hours of a block.
 base_settings:
+  # The block LASSO of the other two applications is fitted by grpreg, at
+  # any sample size.
+  marylebone.ukair:
+    method_options:
+      wafc: {engine: grpreg}
+  beijing.heat:
+    method_options:
+      wafc: {engine: grpreg}
   marylebone.periodic:
     methods: [wafc, gam.reml, gam.gcv, gam.cv, gam.ar1]
     tuning:
@@ -88,6 +97,22 @@ base_settings:
         names:
           wafc.cv: WAFC (cv threshold)
           gam.reml: GAM (REML, cyclic)
+  # marylebone.many: the rows of marylebone.periodic with nine blocks,
+  # {one, nox, ws} by {wd, hr, doy} (docs/desenho-E11.2c.md), the three
+  # modulators periodic in [0, 1). wafc/scripts/21-app-many.R fits it on
+  # the partitions of marylebone.periodic (the same rows and weeks).
+  marylebone.many:
+    methods: [wafc, gam.reml, gam.gcv, gam.cv, gam.ar1]
+    tuning:
+      J: [2, 3, 4]
+    method_options:
+      wafc: {rescale: false}
+      gam.reml: {k.select: reml, engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1], doy: [0, 1]}}
+      gam.gcv:  {k.select: gcv,  engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1], doy: [0, 1]}}
+      gam.cv:   {k.select: cv,   engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1], doy: [0, 1]}}
+      gam.ar1:  {k.select: reml, engine: bam, bs: cc, knots: {wd: [0, 1], hr: [0, 1], doy: [0, 1]}}
+    report:
+      splines: [gam.reml, gam.gcv, gam.cv, gam.ar1]
 
 report:
   # the rows of the comparison: the prediction table reads every row

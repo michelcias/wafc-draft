@@ -68,13 +68,14 @@ read_competitor <- function(ctx, f) {
 }
 
 ## The reading of a "cv.wafc" object without threshold, at lambda.min of
-## the selected J.
+## the selected J. A block is selected when its function is not zero, the
+## polynomial term (if any) included.
 read_cv <- function(ctx, cv) {
   list(f_test = as.numeric(predict(cv, ctx[["test"]][["x"]],
                                    ctx[["test"]][["u"]])),
        beta_test = predict(cv, newu = ctx[["test"]][["u"]], type = "beta"),
        ghat = wafc_grid_components(cv, ctx[["grid"]]),
-       blocks = wafc_blocks(cv)[["nonzero"]] > 0L)
+       blocks = wafc_blocks(cv)[["norm"]] > 0)
 }
 
 ## Appends one row (and its components and curves) to a list of outputs.

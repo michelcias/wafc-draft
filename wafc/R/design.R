@@ -306,7 +306,8 @@ wafc_design <- function(x, u, J, j0 = 0L, family = "Daublets",
     boundary <- match.arg(tolower(boundary[1L]), c("periodic", "interval"))
     use.table <- match.arg(use.table)
     sparse <- match.arg(sparse)
-    poly <- wafc_check_poly(poly, boundary)
+    poly <- wafc_check_poly(poly, boundary, family, filter.size,
+                            wavelet.filter)
     if (missing(J)) {
       stop("The resolution level 'J' must be provided.", call. = FALSE)
     }
@@ -751,10 +752,15 @@ wafc_wbasis <- function(u, obj, J) {
 ## The free columns of a block (step E9.2a)
 ## ---------------------------------------------------------------------------
 
-## The degree of the polynomial term: a single non-negative integer, and 0
-## with the interval basis, whose V_{j0} already holds the polynomials of
-## degree below L/2 (the columns would be collinear with the block).
-wafc_check_poly <- function(poly, boundary) {
+## The degree of the polynomial term: a single non-negative integer; 0 with
+## the interval basis, whose V_{j0} already holds the polynomials of degree
+## below L/2 (the columns would be collinear with the block); and below the
+## number N of vanishing moments of the wavelet, since the degrees from N on
+## only add columns (derivations/10-termo-polinomial.tex). N is L/2 for the
+## Daublets and Symmlets, L/3 for the Coiflets, and for a filter of the user
+## the number of its leading discrete moments that vanish.
+wafc_check_poly <- function(poly, boundary, family = "Daublets",
+                            filter.size = 8L, wavelet.filter = NULL) {
   if (length(poly) != 1L || !is.numeric(poly) || !is.finite(poly) ||
       poly < 0 || poly != round(poly)) {
     stop("'poly' must be a single non-negative integer.", call. = FALSE)
@@ -764,6 +770,23 @@ wafc_check_poly <- function(poly, boundary) {
          "reproduces the polynomials of degree below L/2, so the ",
          "polynomial columns would be collinear with its block.",
          call. = FALSE)
+  }
+  if (poly > 0) {
+    if (is.null(wavelet.filter)) {
+      per <- if (identical(tolower(substr(family, 1L, 1L)), "c")) 3 else 2
+      N <- filter.size / per
+    } else {
+      k <- seq_along(wavelet.filter) - 1L
+      m <- (k - mean(k)) / max(1, mean(k))
+      moment <- vapply(k, function(r) sum((-1)^k * m^r * wavelet.filter), 0)
+      vanishes <- abs(moment) <= 1e-6 * sum(abs(wavelet.filter))
+      N <- sum(cumprod(vanishes))
+    }
+    if (poly >= N) {
+      stop("'poly' must be below ", N, ", the number of vanishing moments ",
+           "of the wavelet: the polynomial columns of degree ", N,
+           " or higher only add cost.", call. = FALSE)
+    }
   }
   as.integer(poly)
 }
