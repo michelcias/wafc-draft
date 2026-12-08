@@ -111,7 +111,7 @@ aberta e ainda sem cartão.
 | ~~E12.2f~~, o supp S1 a S8, rascunho | **fechada** em 2026-12-07: 81 páginas, 0 erros, 0 indefinidos; D159 aplicada (corpo 39,42 de 40); D162 | sonnet/high | |
 | ~~E12.2d~~, o §6 (Aplicação) e o fecho, rascunho | **fechada** em 2026-12-07: 18 de 18 números conferidos; total 39,63 de 40; o tempo espera a máquina ociosa (D152); D163 | opus/high | |
 | ~~E12.2g1~~, o supp S10 (quatro blocos e Beijing) | **fechada** em 2026-12-07: Beijing 2,2% a 2,6% atrás do `gam.cv`; supp S1-S8 e S10 em 90 páginas, 0 erros; D165 a D167 | sonnet/high | |
-| E12.2e, g2, h, i: §5; supp S9; resumo e §1; §7 (`docs/esqueleto-k8.md` §7) | e **fechada** (7,11 de 7,23 páginas, D169); g2 **fechada** (S9 com 27 páginas, supp com 119, D170); h em arremate na Reserva 03; i **aberta** na Reserva 16 | ver o esqueleto | E12.1; d: E11.3c; e: E11.6; f: E12.2b; g: d, e; h: a-e; i: todas |
+| E12.2e, g2, h, i: §5; supp S9; resumo e §1; §7 (`docs/esqueleto-k8.md` §7) | e **fechada** (7,11 de 7,23 páginas, D169); g2 **fechada** (S9 com 27 páginas, supp com 119, D170); h em arremate na Reserva 03; i **aberta** na Reserva 14 | ver o esqueleto | E12.1; d: E11.3c; e: E11.6; f: E12.2b; g: d, e; h: a-e; i: todas |
 | ~~E12.3a~~, números em macros nos rascunhos feitos | **fechada** em 2026-12-07: 30 macros, `check-numbers.R` OK, páginas iguais; D164 | sonnet/medium | |
 | E12.3b, o resto (§5, S9, S10, resumo, §1, §7) e a conferência inteira | | sonnet/medium | E11.6, E12.2e, g, h, i |
 | E12.4, compilação, páginas, passada de coerência | | haiku/low; opus/medium | E12.2, E12.3 |
@@ -141,7 +141,7 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 
 ## 5. Próximo passo
 
-1. **Em curso:** E12.2h (arremate da D170 f, Reserva 03), E12.2i (§7, Reserva 16) e E11.8 (o custo do `gam.ad` com a máquina ociosa, Reserva 15). Depois: E12.3b (com a D169 a e b e a D170 a, b e e), E12.4 (com a D170 c e d).
+1. **Em curso:** E12.2h (arremate da D170 f, Reserva 03), E12.2i (§7, Reserva 14) e E11.8 (o custo do `gam.ad` com a máquina ociosa, Reserva 15). Depois: E12.3b (com a D169 a e b e a D170 a, b e e), E12.4 (com a D170 c e d).
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
