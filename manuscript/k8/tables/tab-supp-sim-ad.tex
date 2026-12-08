@@ -1,0 +1,24 @@
+% Gerado por manuscript/k8/tables/make-supp-sim.R (E12.2g2). Nao editar a mao.
+\begin{table}[tp]
+\caption{GAM (adaptive) against the WAFC with $t_{\rm 1se}$, 100 replicates per column. Failures: over the limit of 30 minutes, with no basis dimension that could be fitted, or stopped by hand. Ratios are of the error of the WAFC to that of GAM (adaptive), mean over replicates. Imputed: the range of the ratio when each failure gets the best or the worst error observed. The last rows split the replicates that were fitted by whether a candidate dimension above 5 failed (Some failure) or none did (No failure).}
+\label{tab:supp-sim-ad}\centering
+\renewcommand{\baselinestretch}{1}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}\hline
+ & \multicolumn{3}{c}{Inhomogeneous} & \multicolumn{2}{c}{Mixed} \\
+$n$ & 500 & 1000 & 2000 & 500 & 1000 \\ \hline
+Fits & 97 & 93 & 98 & 87 & 92 \\
+Failures: time limit & 3 & 6 & 2 & 10 & 8 \\
+Failures: no dimension & 0 & 0 & 0 & 3 & 0 \\
+Failures: stopped & 0 & 1 & 0 & 0 & 0 \\
+Fraction at the largest $k$ & 0.96 & 0.99 & 1.00 & 0.99 & 0.99 \\
+Ratio & 0.945 & 0.919 & 0.967 & 0.947 & 0.949 \\
+95\% interval & (0.931, 0.960) & (0.911, 0.926) & (0.958, 0.976) & (0.928, 0.966) & (0.939, 0.959) \\
+WAFC smaller (replicates) & 82 & 92 & 78 & 65 & 76 \\
+Imputed & (0.940, 0.949) & (0.910, 0.931) & (0.963, 0.969) & (0.929, 0.974) & (0.937, 0.959) \\
+\hline
+No failure: replicates & 59 & 63 & 77 & 17 & 41 \\
+\quad ratio & 0.953 & 0.918 & 0.970 & 1.021 & 0.959 \\
+Some failure: replicates & 38 & 30 & 21 & 70 & 51 \\
+\quad ratio & 0.933 & 0.920 & 0.956 & 0.929 & 0.940 \\
+\hline\end{tabular}\end{table}
+

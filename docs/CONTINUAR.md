@@ -277,6 +277,9 @@ por núcleo físico, até ~38 GB no pico (3,8 GB por processo na `mixed` em
   relatório das figuras noutra máquina sem reajustar, copiar a pasta
   `wafc-studies/outputs/application/`. As da E4.4 nascem na desktop e ficam
   lá; o que vai ao repositório são as tabelas copiadas para `results/`.
+- **As entradas dos geradores da `k = 8`** (`manuscript/k8/tables/make-sim.R`, `make-supp-sim.R`, `numbers/make-numbers.R`):
+  leem `wafc-studies/outputs/e116-g{1,2,4}/` e `wafc/cache/{e91c,e92c}/`, não versionados, na desktop. Até a E12.3b copiar
+  esses CSVs para `results/tables/` (D170), regerar as tabelas noutra máquina pede copiar essas pastas.
 - A instalação do `WaveBased`: reinstalar com `R CMD INSTALL .` na pasta
   clonada.
 - **Os PDFs de `refs/`** (não versionados, por direito autoral): as fontes

@@ -1,0 +1,16 @@
+% Gerado por manuscript/k8/tables/make-supp-sim.R (E12.2g2). Nao editar a mao.
+\begin{table}[tp]
+\caption{Root mean squared error of prediction at $n = 500$ (standard error), the panel of Table 1(a) of the paper at the smaller size. GAM (adaptive) is run in two cells and averaged over the 97 and 87 replicates in which it fits; the larger model is not run at this size.}
+\label{tab:supp-sim-n500}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}\hline
+ & Smooth & Uneven & Inhomog. & Mixed & Null \\ \hline
+WAFC, $t_{\rm 1se}$ & 0.228 (0.003) & 0.343 (0.004) & 0.986 (0.008) & 1.052 (0.009) & 0.0455 (0.0021) \\
+GAM (REML) & 0.183 (0.002) & 0.310 (0.002) & 1.064 (0.008) & 1.084 (0.009) & 0.0693 (0.0023) \\
+GAM (GCV) & 0.203 (0.004) & 0.307 (0.003) & 0.932 (0.005) & -- & 0.1027 (0.0039) \\
+GAM (adaptive) & -- & -- & 1.045 (0.007) & 1.114 (0.009) & -- \\
+Block lasso (KP) & 0.236 (0.003) & 0.364 (0.003) & 1.019 (0.006) & 1.140 (0.006) & 0.0881 (0.0028) \\
+B-spline group lasso & 0.267 (0.004) & 0.444 (0.004) & 1.108 (0.006) & 1.149 (0.005) & 0.0607 (0.0025) \\
+Oracle support & 0.212 (0.003) & 0.324 (0.003) & 0.950 (0.006) & 0.962 (0.006) & 0.0453 (0.0022) \\
+\hline\end{tabular}\end{table}
+

@@ -1,0 +1,46 @@
+% Gerado por manuscript/k8/tables/make-supp-sim.R (E12.2g2). Nao editar a mao.
+\begin{table}[tp]
+\caption{The same threshold for four methods, $n = 1000$, 100 replicates: frequency of the exact structure, mean numbers of null blocks kept and of active blocks dropped, and root mean squared error of prediction. The group MCP has no threshold.}
+\label{tab:supp-sim-threshold}\centering
+\renewcommand{\baselinestretch}{1}\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccccccccccc}\hline
+ & \multicolumn{4}{c}{Larger model} & \multicolumn{4}{c}{Inhomogeneous, ratio 1} & \multicolumn{4}{c}{Mixed, ratio 1} \\
+Method & Exact & Null & Drop & Error & Exact & Null & Drop & Error & Exact & Null & Drop & Error \\ \hline
+WAFC, $t_{\rm 1se}$ & 0.65 & 0.00 & 0.35 & 1.458 & 0.06 & 0.01 & 1.17 & 1.322 & 0.07 & 0.02 & 1.28 & 1.353 \\
+WAFC, $t_{\min}$ & 0.72 & 0.93 & 0.00 & 1.430 & 0.62 & 0.59 & 0.04 & 1.211 & 0.47 & 1.67 & 0.06 & 1.250 \\
+WAFC, no threshold & 0.00 & 17.65 & 0.00 & 1.473 & 0.00 & 2.84 & 0.00 & 1.225 & 0.00 & 9.63 & 0.00 & 1.272 \\
+GAM (REML), $t_{\rm 1se}$ & 0.43 & 0.00 & 0.70 & 1.536 & 0.03 & 0.00 & 1.41 & 1.348 & 0.00 & 0.00 & 1.35 & 1.332 \\
+GAM (REML), $t_{\min}$ & 0.00 & 6.53 & 0.01 & 1.498 & 0.18 & 1.00 & 0.34 & 1.265 & 0.00 & 4.97 & 0.31 & 1.293 \\
+B-spline group lasso, $t_{\rm 1se}$ & 0.40 & 0.00 & 0.71 & 1.635 & 0.03 & 0.00 & 1.28 & 1.375 & 0.04 & 0.00 & 1.36 & 1.395 \\
+B-spline group lasso, $t_{\min}$ & 0.79 & 0.46 & 0.00 & 1.584 & 0.63 & 0.39 & 0.13 & 1.266 & 0.48 & 1.45 & 0.11 & 1.294 \\
+Block lasso (KP), $t_{\rm 1se}$ & 0.33 & 0.00 & 0.74 & 1.614 & 0.07 & 0.00 & 1.19 & 1.347 & 0.08 & 0.00 & 1.32 & 1.389 \\
+Block lasso (KP), $t_{\min}$ & 0.68 & 1.17 & 0.00 & 1.560 & 0.62 & 0.53 & 0.06 & 1.241 & 0.45 & 1.42 & 0.10 & 1.291 \\
+B-spline group MCP (BIC) & 0.45 & 0.00 & 0.94 & 1.874 & 0.14 & 0.00 & 1.37 & 1.509 & 0.09 & 0.01 & 1.40 & 1.494 \\
+\hline\end{tabular}\end{table}
+
+\begin{table}[tp]
+\caption{The WAFC against each thresholded competitor under the same rule, $n = 1000$, 100 replicates: difference in the frequency of the exact structure, in points, WAFC minus competitor (standard error); mean ratio of the prediction error of the WAFC to that of the competitor, with a 95\% interval; and replicates in which the WAFC has the smaller error.}
+\label{tab:supp-sim-threshold-pairs}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccc}\hline
+Cell & Rule & Competitor & Points & Ratio & Wins \\ \hline
+Larger model & $t_{\rm 1se}$ & GAM (REML) & 22 (5.0) & 0.95 (0.94, 0.96) & 81 \\
+Larger model & $t_{\rm 1se}$ & B-spline group lasso & 25 (5.4) & 0.89 (0.88, 0.90) & 99 \\
+Larger model & $t_{\rm 1se}$ & Block lasso (KP) & 32 (5.3) & 0.90 (0.89, 0.91) & 96 \\
+Larger model & $t_{\min}$ & GAM (REML) & 72 (4.5) & 0.95 (0.95, 0.96) & 86 \\
+Larger model & $t_{\min}$ & B-spline group lasso & -7 (5.9) & 0.90 (0.90, 0.91) & 99 \\
+Larger model & $t_{\min}$ & Block lasso (KP) & 4 (6.2) & 0.92 (0.91, 0.92) & 100 \\
+Inhomogeneous, ratio 1 & $t_{\rm 1se}$ & GAM (REML) & 3 (2.2) & 0.98 (0.97, 1.00) & 48 \\
+Inhomogeneous, ratio 1 & $t_{\rm 1se}$ & B-spline group lasso & 3 (2.2) & 0.96 (0.95, 0.98) & 79 \\
+Inhomogeneous, ratio 1 & $t_{\rm 1se}$ & Block lasso (KP) & -1 (2.2) & 0.98 (0.97, 0.99) & 83 \\
+Inhomogeneous, ratio 1 & $t_{\min}$ & GAM (REML) & 44 (5.9) & 0.96 (0.95, 0.97) & 80 \\
+Inhomogeneous, ratio 1 & $t_{\min}$ & B-spline group lasso & -1 (5.8) & 0.96 (0.95, 0.97) & 88 \\
+Inhomogeneous, ratio 1 & $t_{\min}$ & Block lasso (KP) & 0 (4.7) & 0.98 (0.97, 0.98) & 84 \\
+Mixed, ratio 1 & $t_{\rm 1se}$ & GAM (REML) & 7 (2.6) & 1.02 (1.00, 1.03) & 29 \\
+Mixed, ratio 1 & $t_{\rm 1se}$ & B-spline group lasso & 3 (2.6) & 0.97 (0.96, 0.98) & 77 \\
+Mixed, ratio 1 & $t_{\rm 1se}$ & Block lasso (KP) & -1 (1.7) & 0.97 (0.97, 0.98) & 82 \\
+Mixed, ratio 1 & $t_{\min}$ & GAM (REML) & 47 (5.0) & 0.97 (0.96, 0.98) & 76 \\
+Mixed, ratio 1 & $t_{\min}$ & B-spline group lasso & -1 (5.8) & 0.97 (0.96, 0.97) & 82 \\
+Mixed, ratio 1 & $t_{\min}$ & Block lasso (KP) & 2 (4.3) & 0.97 (0.96, 0.97) & 91 \\
+\hline\end{tabular}\end{table}
+

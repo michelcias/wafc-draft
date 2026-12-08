@@ -1,0 +1,30 @@
+% Gerado por manuscript/k8/tables/make-supp-sim.R (E12.2g2). Nao editar a mao.
+\begin{table}[tp]
+\caption{Structure at $n = 500$ and $1000$: mean number of null blocks kept and, after the slash, of active blocks dropped. The smooth, uneven and inhomogeneous cells have 3 active and 3 null blocks, the mixed cell 3 and 13, and the null cell 6 null blocks. A smooth of \texttt{mgcv} counts as kept when its effective degrees of freedom exceed 0.1.}
+\label{tab:supp-sim-blocks}\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}\hline
+ & Smooth & Uneven & Inhomog. & Mixed & Null \\ \hline
+\multicolumn{6}{l}{$n = 500$} \\
+WAFC, $t_{\rm 1se}$ & 0.00/0.00 & 0.00/0.00 & 0.00/0.09 & 0.00/0.16 & 0.00/0.00 \\
+WAFC, $t_{\min}$ & 0.53/0.00 & 0.33/0.00 & 0.26/0.00 & 0.75/0.00 & 1.94/0.00 \\
+Lasso & 2.95/0.00 & 3.00/0.00 & 3.00/0.00 & 12.87/0.00 & 3.20/0.00 \\
+Lasso, $t_{\rm 1se}$ & 0.00/0.00 & 0.00/0.00 & 0.00/0.12 & 0.00/0.31 & 0.00/0.00 \\
+GAM (REML) & 1.03/0.00 & 1.03/0.00 & 1.00/0.01 & 4.68/0.02 & 2.23/0.00 \\
+GAM (GCV) & 1.40/0.00 & 1.46/0.00 & 1.49/0.00 & -- & 2.80/0.00 \\
+B-spline group lasso & 2.58/0.00 & 2.74/0.00 & 2.48/0.00 & 7.73/0.00 & 1.60/0.00 \\
+Spline with BIC knots & 3.00/0.00 & 3.00/0.00 & 3.00/0.00 & 13.00/0.00 & 6.00/0.00 \\
+Block lasso (KP) & 2.78/0.00 & 2.98/0.00 & 3.00/0.00 & 10.78/0.00 & 3.45/0.00 \\
+\hline
+\multicolumn{6}{l}{$n = 1000$} \\
+WAFC, $t_{\rm 1se}$ & 0.00/0.00 & 0.00/0.00 & 0.00/0.00 & 0.00/0.00 & 0.00/0.00 \\
+WAFC, $t_{\min}$ & 0.50/0.00 & 0.42/0.00 & 0.16/0.00 & 0.26/0.00 & 1.97/0.00 \\
+Lasso & 3.00/0.00 & 3.00/0.00 & 3.00/0.00 & 13.00/0.00 & 3.45/0.00 \\
+Lasso, $t_{\rm 1se}$ & 0.00/0.00 & 0.00/0.00 & 0.00/0.00 & 0.00/0.00 & 0.00/0.00 \\
+GAM (REML) & 1.04/0.00 & 0.90/0.00 & 0.95/0.00 & 4.77/0.00 & 2.36/0.00 \\
+GAM (GCV) & 1.45/0.00 & 1.57/0.00 & 1.64/0.00 & -- & 2.73/0.00 \\
+B-spline group lasso & 2.81/0.00 & 2.97/0.00 & 2.95/0.00 & 8.69/0.00 & 2.12/0.00 \\
+Spline with BIC knots & 3.00/0.00 & 3.00/0.00 & 3.00/0.00 & 13.00/0.00 & 6.00/0.00 \\
+Block lasso (KP) & 2.93/0.00 & 2.98/0.00 & 3.00/0.00 & 9.79/0.00 & 3.70/0.00 \\
+\hline\end{tabular}\end{table}
+

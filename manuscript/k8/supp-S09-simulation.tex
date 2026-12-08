@@ -1,0 +1,349 @@
+% RASCUNHO E12.2g2 (2026-12-07): o S9 do supp da k = 8, de
+% manuscript/k7/supp-S09-simulation-study-details-further.tex e do que desceu da §5.2 da k = 7
+% (manuscript/k7/ms-5-simulation.tex:92-198), pelo esqueleto (docs/esqueleto-k8.md §1, §4; D97,
+% D123, D126, D139, D141, D152, D154, D163, D168, D169, pergunta 129). Pela RV1 R1 o texto final
+% e do autor. Sem marcacao de cor (D158).
+% Tabelas: manuscript/k8/tables/make-supp-sim.R (--check confere tambem as afirmacoes sem numero).
+% Macros \numSupSim*: manuscript/k8/numbers/. A supp_8 que juntar ms e supp deve decidir onde
+% entra o numbers_8.tex (aqui, por ora).
+% Conferir:
+%  [ ] o desenho e os metodos contra wafc/R/dgp.R, wafc/R/competitors.R e wafc-studies/config/
+%  [ ] as frases sobre o VCBART (a da k = 7 dizia "menor dos tres" nos dois bracos de razao 1;
+%      na mixed o GAM (REML) erra menos) e a atribuicao a Deshpande et al. (D121; sem entrada
+%      no .bib)
+%  [ ] a pergunta 129 (a mixed 500 do gam.ad) enquanto nao tem resposta
+%  [ ] os numeros historicos da grade do gam.reml em n = 1000 (0,3% e 1,2% da k = 7) sairam
+\input{k8/numbers/numbers_8}
+\section{The simulation study: details and further results}
+\label{sec:supp-sim}
+
+This section completes Section 5 of the paper, in the same order: the design,
+the methods and the measures, and further results.
+
+\subsection*{The design}
+
+% wafc/R/dgp.R: wafc_scenario(), wafc_component(), wafc_window().
+In every cell with varying coefficients, the active components of the model
+with $(p,q) = (3,2)$ or $(4,4)$ are $\gcomp{1}{1}$, $\gcomp{1}{2}$ and
+$\gcomp{2}{1}$. Before they are centered and scaled to unit norm in
+$L_2[0,1]$, with constants computed on $2^{16}$ midpoints, they are
+$\sin(2\pi u)$, $u^3 - 1.4u^2 + 0.4u$ and $\cos(4\pi u)$ in the smooth cell.
+The uneven cell replaces the first two by
+\[
+  w(u)\Bigl[\exp\Bigl\{-\frac{(u-0.40)^{2}}{2(0.10)^{2}}\Bigr\}
+  - 0.8\exp\Bigl\{-\frac{(u-0.72)^{2}}{2(0.018)^{2}}\Bigr\}\Bigr]
+  \quad\text{and}\quad
+  w(u)\sin\{2\pi(u + 3.5u^{2})\},
+\]
+with the window $w(u) = \eta(u/0.08)\,\eta\{(1-u)/0.08\}$, where
+$\eta(t) = e^{-1/t}/(e^{-1/t} + e^{-1/(1-t)})$ for $0 < t < 1$, $\eta(t) = 0$
+for $t \le 0$ and $\eta(t) = 1$ for $t \ge 1$. The window equals one on
+$[0.08, 0.92]$ and vanishes with all its derivatives at $0$ and $1$, so that
+the periodic extensions of the two components are infinitely differentiable
+and the cell measures uneven curvature and not a seam where $1$ meets $0$.
+The bumps, blocks and heavisine functions of the inhomogeneous and mixed cells
+are those of \citet{Donoho-Johnstone-1994}, with their constants, on $[0,1]$.
+The trends are $1/\{1 + e^{-8(u - 0.4)}\}$, $e^{2u}$ and $\log(1 + 5u)$; the
+second cell with trends adds each of them to one inhomogeneous component, the
+two summands centered and of unit norm, and centers and scales the sum again.
+The levels are $(1, 2, -1.5)$ for $p = 3$, $(1, 2, -1.5, 0.5)$ for $p = 4$ and
+$(1, 2, -1.5, 0.5, 1, 2)$ for $p = 6$. In the larger model the nonzero
+components are $\gcomp{1}{1}$ (bumps), $\gcomp{1}{2}$ (blocks),
+$\gcomp{2}{1}$ (heavisine), $\gcomp{3}{3}$ (bumps), $\gcomp{3}{4}$ (blocks) and
+$\gcomp{4}{3}$ (heavisine), and $\beta_5$ and $\beta_6$ are constant.
+
+The standard deviation of the error is $s_n(f)/\mathrm{SNR}$, where $s_n(f)$
+is the sample standard deviation of the regression function over the $n$
+observations of the replicate. It depends on the whole sample of covariates
+and modulators, so that the errors, which are Gaussian given the design, are
+not independent across observations as Assumption~1 of the paper requires. In
+the null cell, whose regression function has no varying part, the standard
+deviation is fixed at $0.62$. The correlated modulators are
+$U_m = \Phi(Z_m)$, where $(Z_1, \dots, Z_q)$ is a standard Gaussian vector
+with correlation $0.5$ between any two coordinates and $\Phi$ is the standard
+normal distribution function. The covariates that depend on the modulators are
+\[
+  X_\ell = \sqrt{1-\rho^{2}}\, Z_\ell
+  + \rho\sqrt{12}\,\bigl(U_{m(\ell)} - 1/2\bigr),
+  \qquad m(\ell) = 1 + \{(\ell - 2) \bmod q\},
+\]
+for $\ell \ge 2$, with $\rho = 0.5$ and $Z_\ell$ standard normal and
+independent of $\bU$, so that each of them has unit variance and, given
+$\bU$, variance $1-\rho^2$ and no correlation with the others.
+
+% wafc-studies/R/seeds.R e config/study.yaml.
+The samples are generated from one master seed, $20261006$, with separate
+streams, for each cell, sample size and replicate, for the data, for the test
+sample of size 2000 and for the 10 folds. The arms and the cells of the
+thresholding comparison that vary a cell use the seed of that cell. The
+components are evaluated on a grid of 256 equally spaced points in the
+observed range of each modulator.
+
+\subsection*{Methods and tuning}
+
+% k7/ms-5-simulation.tex:95-105; wafc-studies/config/study.yaml.
+The WAFC uses chunks of $\lceil\log n\rceil$ coefficients, weights
+$|G|^{1/2}$ and the periodized extremal phase wavelets of
+\citet{Daubechies-1992} with four vanishing moments (filter length $8$),
+evaluated by table and with no margin. The pair $(J,\pen)$ is chosen by
+10-fold cross-validation, and the threshold by the same folds: the one
+standard error rule gives $t_{\rm 1se}$ and the minimum of the
+cross-validated error $t_{\min}$. All methods with folds use the same ones.
+
+% k7:107-133; wafc/R/competitors.R.
+GAM (REML) and GAM (GCV) fit the additive varying coefficient model by
+penalized regression splines with \texttt{mgcv}
+\citep{Wood-2017,Wood-mgcv-2025}, through its function \texttt{bam}
+\citep{Wood-Goude-Shaw-2015}, with one smooth of $U_m$ multiplied by $X_\ell$
+for every block and the null space penalty of \citet{Marra-Wood-2011}. The
+first chooses the smoothing parameters by restricted maximum likelihood, the
+second by generalized cross-validation, and each chooses the basis dimension
+$k$, common to the smooths, from a grid by its own criterion, which is the
+full search of \citet{Ruppert-2002} and the search of
+\citet[Section~2.3]{Pya-Wood-2016}. GAM (GCV) is not run in the mixed cell or
+in the larger model, where one fit at the top of its grid takes more than an
+hour. A smooth counts as a kept block when its effective degrees of freedom
+exceed $0.1$, since the penalty shrinks it toward zero but never to zero
+exactly. GAM (adaptive) is the same model with adaptive smooths, whose penalty
+weight varies along $U_m$, with five smoothing parameters per smooth, fitted by
+REML with \texttt{bam}; the
+dimension 5 is too small for it. It is run in the inhomogeneous cell at
+$n = 500$, $1000$ and $2000$ and in the mixed cell at $n = 500$ and $1000$.
+
+The B-spline group lasso expands each component in cubic B-splines, centered
+on the training sample, and fits a group lasso \citep{Yuan-Lin-2006} with one
+group per block and the levels unpenalized, with \texttt{grpreg}
+\citep{Breheny-Huang-2015}; the number of basis functions per block, $2^J$,
+and the penalty are chosen by cross-validation. The B-spline group MCP uses the
+number of basis functions that the group lasso chose, with the penalty level
+chosen by BIC, and reads its structure from the groups with nonzero
+coefficients, with no threshold. The spline with BIC knots gives each block a
+cubic spline with its own knots, at most 12 among 40 candidates at quantiles
+of its modulator, inserted one at a time by the Bayesian information criterion
+inside a backfitting cycle over the blocks. It represents spline fits with data
+driven knots and is not the estimator of \citet{Wang-Jiang-Liu-2024}, who
+choose the knots by dynamic programming in a model with a single modulator;
+its errors are not evidence about that estimator.
+
+% k7:135-152.
+The block lasso (KP) is the estimator of \citet{Klopp-Pensky-2015} on the
+wavelet design of the WAFC, with their chunk size $\lceil\log n\rceil$ and
+the levels penalized as one more group, as in their norm. It departs from
+their estimator in the chunks, which stay inside a resolution level, each
+coarse level being a chunk of its own, and in the weights, which are the
+$|G|^{1/2}$ of the solver. Its $(J,\pen)$ is chosen by cross-validation, with
+no threshold. The coordinatewise lasso penalizes the coefficients of the WAFC
+design one at a time, with \texttt{glmnet}
+\citep{friedman2010regularization}, at the pair chosen by cross-validation,
+and is reported with and without the threshold $t_{\rm 1se}$. The oracle
+support is the WAFC on the columns of the active blocks only, with $(J,\pen)$
+chosen by cross-validation and no threshold, and the constant coefficients are
+least squares on $\bX$ alone, which is the correct model in the null cell.
+
+In the comparison of structures, the threshold of the WAFC is also applied to
+GAM (REML), to the B-spline group lasso and to the block lasso: the statistic
+of a block is the root mean square of its centered fitted component on a fine
+grid of the modulator, the folds are refitted at the tuning chosen on the whole
+sample, and $t_{\rm 1se}$ and $t_{\min}$ are chosen as for the WAFC.
+
+% k7:154-171; wafc-studies/config/core.yaml, e116-g4.yaml; wafc/R/competitors.R (D79, D80).
+The grids were fixed in pilot runs and do not depend on the cell:
+$J \in \{2,\dots,8\}$ for the methods on the wavelet design, the same $J$ for
+the $2^J$ B-splines per block and $k \in \{5, 10, 20, 40, 80\}$ for
+\texttt{mgcv}, one grid for both criteria. At $n = 250$ the 255 wavelets of
+$J = 8$ exceed the 249 distinct points that a modulator has on the circle
+after rescaling, so that level is built as $J = 7$ and the B-splines of
+dimension 256 are dropped. At $n = 2000$ the grids are extended to
+$J \in \{2,\dots,9\}$ and with $k = 120$. The grid of GAM (REML) is extended
+further, to $k = 160$ at $n = 1000$ and $k = 240$ at $n = 2000$, where its
+choice would otherwise sit at the top in the cells with inhomogeneous
+components; at $n = 1000$ it stops at 160 because the fits at 240 often failed
+to converge in preliminary runs. A dimension above 80 whose smooths would have
+more than $2n$ coefficients is not fitted, which stops the grid at 120 in the
+mixed cell at $n = 1000$ and at 80 in the larger model, and a fit by REML
+whose smoothing parameters do not converge within 80 outer iterations leaves
+the search. GAM (adaptive) takes the grid of GAM (REML) at $n = 500$, $1000$
+and $2000$, and each of its fits has a limit of 30 minutes. In the larger model
+the grid of $J$ stops at 7, since at $J = 8$ the design has
+$6 \times 4 \times 255 = 6120$ penalized columns for 1000 observations. The
+interval basis is the boundary corrected basis of \citet{cohen1993wavelets},
+with $J \in \{5,\dots,8\}$.
+
+\subsection*{Measures}
+
+% k7:176-197.
+The prediction error is the root mean squared difference between the fitted
+and the true regression function on the test sample. The error of the
+components is the integrated squared error summed over the blocks, with the fit
+and the truth both centered on the grid, because every method fixes the level
+of a component by its own convention. The two are reported separately, since a
+method can predict well with wrong components. The structure is read from the
+blocks a method keeps, as the frequency of replicates in which they are exactly
+the active ones, beside the mean numbers of null blocks kept and of active
+blocks dropped. A ratio of errors is the mean over replicates of the paired
+ratio, and a method is counted as having the smaller error when the two differ
+by more than a relative $10^{-6}$. The time is the elapsed time of a tuned fit,
+the search over the grids and the threshold included, in a single process on
+one core of an Intel Core i9-10900KF, ten fits at a time.
+
+\subsection*{Errors over the sample sizes}
+
+% results/tables/core (E4.4).
+Tables~\ref{tab:supp-sim-sizes-smooth} to~\ref{tab:supp-sim-sizes-null} give,
+one cell each, the errors and the frequency of the exact structure at every
+sample size, Table~\ref{tab:supp-sim-n500} the panel at $n = 500$ with
+standard errors, Table~\ref{tab:supp-sim-blocks} the blocks kept and dropped,
+and Tables~\ref{tab:supp-sim-paired} and~\ref{tab:supp-sim-paired-b} the paired
+comparisons. In the inhomogeneous cell GAM (GCV) is ahead of the WAFC at
+$n = 250$ and $500$, where the error of the WAFC exceeds its own by about
+\numSupSimGcvInh\% at both sizes, and in the mixed cell GAM
+(REML) is ahead at $n = 250$, by \numSupSimRemlMixSmall\%. GAM (GCV) is also
+ahead of the WAFC in the smooth and uneven cells at every sample size. At
+$n = 250$ the WAFC recovers the exact structure in only
+\numSupSimExactInhSmall\% and \numSupSimExactMixSmall\% of the replicates of the
+inhomogeneous and mixed cells with $t_{\rm 1se}$, and in
+\numSupSimExactInhSmallMin\% and \numSupSimExactMixSmallMin\% with $t_{\min}$.
+Figure~\ref{fig:sim-bands} adds to Figure~1 of the paper the pointwise
+quantiles over the replicates.
+
+% D139, R6: so a comparacao numerica.
+The coordinatewise lasso with the threshold recovers the exact structure about
+as often as the WAFC at $n = 1000$ and $2000$, and less often in the mixed cell
+at $n = 500$, \numSupSimLassoExactMix\% against \numSupSimWafcExactMix\%. Its
+prediction error exceeds that of the WAFC by \numSupSimLassoInhMixLow\% to
+\numSupSimLassoInhMixHigh\% in the inhomogeneous and mixed cells at every
+sample size and by \numSupSimLassoUnevenLow\% to
+\numSupSimLassoUnevenHigh\% in the uneven cell, is within
+\numSupSimLassoNull\% in the null cell, and in the smooth cell is
+\numSupSimLassoSmoothSmall\% below at $n = 250$ and within
+\numSupSimLassoSmoothRest\% at the other sizes.
+
+\subsection*{Slopes, tuning and time}
+
+Table~\ref{tab:supp-sim-slopes} gives the slope of the logarithm of the mean
+squared error against $\log n$, and Tables~\ref{tab:supp-sim-tuning}
+and~\ref{tab:supp-sim-tuning-b} the tuning and the time. The slopes of the WAFC
+are $-\numSupSimSlopeRough$ in both the
+inhomogeneous and the mixed cell and $-\numSupSimSlopeSmoothLow$ to
+$-\numSupSimSlopeSmoothHigh$ in the others, within \numSupSimSlopeOracle{} of
+those of the oracle support. The WAFC reaches the top of its grid of $J$ in at
+most \numSupSimTopWafc\% of the replicates of a cell. GAM (GCV), whose grid is
+not extended because of the cost of its fits, chooses its top in at least
+\numSupSimTopGcv\% of the replicates of the inhomogeneous cell from $n = 500$.
+GAM (REML) chooses the top of its grid in \numSupSimTopRemlInhMid\% and
+\numSupSimTopRemlMixMid\% of the replicates of the inhomogeneous and mixed
+cells at $n = 500$, in \numSupSimTopRemlInhLarge\% and
+\numSupSimTopRemlMixLarge\% at $n = 1000$, and in every replicate of both at
+$n = 2000$. The median time of a tuned fit of
+the WAFC is \numSupSimTimeWafcSmallLow{} to \numSupSimTimeWafcSmallHigh~s at
+$n = 250$ and \numSupSimTimeWafcBigLow{} to \numSupSimTimeWafcBigHigh~s at
+$n = 2000$. At $n = 2000$ that of GAM (REML) reaches \numSupSimTimeRemlBig~s,
+in the mixed cell, and that of GAM (GCV) is \numSupSimTimeGcvBigLow{} to
+\numSupSimTimeGcvBigHigh~s.
+
+\subsection*{The same threshold for the competitors}
+
+% wafc-studies/outputs/e116-g1 (D97, D141) e wafc/cache/e91c (30 replicas).
+Table~\ref{tab:supp-sim-threshold} completes Table~2 of the paper with the
+active blocks dropped and the prediction error, and
+Table~\ref{tab:supp-sim-threshold-pairs} compares the WAFC with each competitor
+under the same rule. For the WAFC, $t_{\min}$ lowers the error with respect to
+no threshold in the three cells. The group MCP keeps almost no null block but
+drops on average at least \numSupSimMcpDrop{} active blocks per replicate, and
+recovers the structure less often than the WAFC with $t_{\min}$ in the three
+cells. Under $t_{\rm 1se}$ the WAFC has the smallest error of the four in the
+larger model and in the inhomogeneous cell with ratio 1, but in the mixed cell
+with ratio 1 the thresholded GAM (REML) errs less, \numSupSimMixOneReml{}
+against \numSupSimMixOneWafc. Table~\ref{tab:supp-sim-thirty-threshold} gives
+the comparison in the inhomogeneous and mixed cells with ratio 3, with 30
+replicates: with $t_{\rm 1se}$ the WAFC recovers the exact structure in all of
+them.
+
+\subsection*{The adaptive GAM}
+
+% wafc-studies/outputs/e116-g4 (D125, D126, D168; pergunta 129).
+Table~\ref{tab:supp-sim-ad} gives the comparison with GAM (adaptive). Of its
+500 fits, \numSupSimAdFails{} failed: \numSupSimAdTimeout{} passed the limit of
+30 minutes, \numSupSimAdNoDim{} in the mixed cell at $n = 500$ had no dimension
+that could be fitted, and one, in the inhomogeneous cell at $n = 1000$, was
+stopped by hand after more than six hours in an earlier run. A failure is not
+refitted, and the ratios are over the replicates fitted. The ratio is below one
+in all five combinations of cell and sample size, also when every failure gets
+the best or the worst error observed. A candidate dimension above 5 often fails
+without making the fit fail; over the replicates in which none did, GAM
+(adaptive) is ahead in the mixed cell at $n = 500$, with ratio
+\numSupSimAdCleanRatio{} over \numSupSimAdCleanCount{} replicates, whereas over
+the others the ratio is \numSupSimAdDirtyRatio. In the other four combinations
+the ratio is below one in both sets. GAM (adaptive) chooses the largest
+dimension of its grid in at least \numSupSimAdTop\% of the replicates fitted,
+so that the comparison is with the grid used.
+
+\subsection*{The arms and the larger model}
+
+% results/tables/arms e scale (E4.4).
+Table~\ref{tab:supp-sim-arms} gives the arms at $n = 1000$ and the larger
+model. With correlated modulators or with covariates that depend on the
+modulators, the WAFC with $t_{\rm 1se}$ recovers the exact structure in every
+replicate of the four arms.
+
+\subsection*{Trends: the interval basis and the polynomial term}
+
+% wafc-studies/outputs/e116-g2 (D124, D154) e wafc/cache/e92c (30 replicas).
+Table~\ref{tab:supp-sim-trend} gives the cells with trends, and
+Table~\ref{tab:supp-sim-thirty-remedies} the interval basis and the polynomial
+term in all the cells, with 30 replicates. The interval basis improves on the
+periodic WAFC on pure trends but leaves its error \numSupSimIntTrendMid{} and
+\numSupSimIntTrendLarge{} times that of GAM (REML) at $n = 500$ and $1000$, and
+in the smooth, uneven and null cells, whose periodic extensions have no jump,
+it errs more than the periodic WAFC, by up to \numSupSimIntLoss\%. In the five
+periodic cells, the polynomial term of degree 2 costs at most
+\numSupSimPolyLoss\% relative to the periodic WAFC, which is why it is an
+option and not the default.
+
+\subsection*{VCBART}
+
+% k7/supp-S09:91-104; D121 (Deshpande et al., 2026, Bayesian Analysis 21, 281-308).
+Table~\ref{tab:supp-sim-vcbart} adds VCBART, the Bayesian additive regression
+trees for varying coefficients of Deshpande et al.\ (2026, \emph{Bayesian
+Analysis} 21, 281--308), a competitor with no additive restriction on the
+coefficient surfaces, run with 50 trees per coefficient, 500 burn-in and 500
+retained draws. Its error is below that of the WAFC only in the two arms with
+signal to noise ratio one, by \numSupSimVcWeakInh\% and \numSupSimVcWeakMix\%,
+and in the mixed one GAM (REML) errs less than both. Everywhere else it is
+above the WAFC: by \numSupSimVcRoughLow\% to \numSupSimVcRoughHigh\% in the
+inhomogeneous and mixed cells and their other arms, by
+\numSupSimVcSmoothLow\% to \numSupSimVcSmoothHigh\% in the smooth and uneven
+cells, and by factors of \numSupSimVcNullLow{} to \numSupSimVcNullHigh{} in the
+null cell, where a method that does not select cannot reach the zero surface.
+Its median time goes from \numSupSimVcTimeSmallLow{} to
+\numSupSimVcTimeSmallHigh~s at $n = 250$ and from
+\numSupSimVcTimeBigLow{} to \numSupSimVcTimeBigHigh~s at $n = 2000$.
+
+\clearpage
+\input{k8/tables/tab-supp-sim-sizes}
+\clearpage
+\input{k8/tables/tab-supp-sim-n500}
+\input{k8/tables/tab-supp-sim-blocks}
+\input{k8/tables/tab-supp-sim-paired}
+\clearpage
+\input{k8/tables/tab-supp-sim-tuning}
+\clearpage
+\input{k8/tables/tab-supp-sim-threshold}
+\input{k8/tables/tab-supp-sim-thirty}
+\clearpage
+\input{k8/tables/tab-supp-sim-ad}
+\input{k8/tables/tab-supp-sim-arms}
+\input{k8/tables/tab-supp-sim-trend}
+\input{k8/tables/tab-supp-sim-vcbart}
+
+% figures/make-sim-components.R (E5b); a figura da k = 7.
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/sim-bands.pdf}
+\caption{Inhomogeneous cell, $n = 1000$, the components of Figure~1 of the
+paper: the pointwise median (solid line) and the 5\% and 95\% quantiles (band)
+over the 100 replicates of the WAFC (top) and of GAM (REML) (bottom), with the
+truth (dashed line).}
+\label{fig:sim-bands}
+\end{figure}
+\clearpage
