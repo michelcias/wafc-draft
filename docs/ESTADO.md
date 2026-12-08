@@ -140,7 +140,7 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 
 ## 5. Próximo passo
 
-1. **Em curso:** E12.2g2 (supp S9, Reserva 15) e E12.2h (resumo e §1, Reserva 03). Depois: E12.2i (§7), E12.3b (com a D169 a e b), E12.4.
+1. **Em curso, paradas pelo limite semanal de uso (2026-12-07, 20h54; volta em 2026-12-10, 0h):** E12.2g2 (supp S9, Reserva 15) e E12.2h (resumo e §1, Reserva 03), sem arquivo escrito; retomar com "O limite de uso voltou. Continue o cartão `docs/tarefas/<ID>.md`." Depois: E12.2i (§7), E12.3b (com a D169 a e b), E12.4.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
    (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
