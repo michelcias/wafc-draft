@@ -1,7 +1,7 @@
 % Tabela 1 da k = 8, gerada por manuscript/k8/tables/make-sim.R (E12.2e). Nao editar a mao.
-\begin{table}[!tb]
-\caption{Simulation, 100 replicates per cell. (a) Root mean squared error of prediction at $n = 1000$ (standard errors at most 0.010); (b) mean over the replicates of the ratio of the error of the WAFC to that of GAM (REML). The adaptive GAM is run in two cells, over the 93 and 92 replicates in which it fits; the larger model is run at $n = 1000$ only.}
-\label{tab:sim-pred}\centering\small
+\begin{table}[!tbp]
+\caption{Simulation, 100 replicates per cell. (a) Root mean squared error of prediction at $n = 1000$ (standard errors at most 0.010); (b) mean over the replicates of the ratio of the error of the WAFC to that of GAM (REML); (c) in the two cells with trends, the same ratio for the WAFC with polynomial terms of degree $d_P$ and for GAM (GCV). The adaptive GAM is run in two cells, over the 93 and 92 replicates in which it fits; the larger model is run at $n = 1000$ only.}
+\label{tab:sim-pred}\centering\linespread{1}\small
 \setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccc}\hline
  & Smooth & Uneven & Inhomog. & Mixed & Larger & Null \\ \hline
 \multicolumn{7}{l}{(a) Prediction error, $n = 1000$} \\
@@ -17,4 +17,12 @@ Oracle support & 0.157 & 0.234 & 0.748 & 0.758 & 1.341 & 0.0302 \\
 $n = 500$ & 1.25 & 1.11 & 0.93 & 0.97 & -- & 0.68 \\
 $n = 1000$ & 1.27 & 1.11 & 0.92 & 0.96 & 0.97 & 0.67 \\
 $n = 2000$ & 1.18 & 1.14 & 1.02 & 1.06 & -- & 0.70 \\
+\hline
+\multicolumn{7}{l}{(c) Cells with trends, over GAM (REML)} \\
+ & \multicolumn{2}{c}{Trend} & \multicolumn{2}{c}{Trend, inhom.} & & \\
+ & $n = 500$ & $n = 1000$ & $n = 500$ & $n = 1000$ & & \\
+WAFC, $d_P = 0$ & 4.11 & 4.38 & 1.06 & 1.03 & & \\
+WAFC, $d_P = 1$ & 1.29 & 1.41 & 0.95 & 0.93 & & \\
+WAFC, $d_P = 2$ & 1.11 & 1.16 & 0.95 & 0.93 & & \\
+GAM (GCV) & 1.18 & 1.15 & 0.93 & 0.91 & & \\
 \hline\end{tabular}\end{table}

@@ -93,7 +93,11 @@ Against GAM (adaptive), in the inhomogeneous cell at $n = 500$, $1000$, and
 $2000$ and the mixed cell at $n = 500$ and $1000$, the ratio of the error of
 the WAFC to its own lies between \numSimAdRatioLow{} and
 \numSimAdRatioHigh, although it chooses the largest basis dimension of its
-grid in at least \numSupSimAdTop\% of the replicates fitted. Its failures, left out of these ratios, number \numSimAdFailInhA, \numSimAdFailInhB,
+grid in at least \numSupSimAdTop\% of the replicates fitted. On an idle machine its median fit
+takes \numSimAdIdleInhLow{} to \numSimAdIdleInhHigh{} seconds in the inhomogeneous cell,
+\numSimAdIdleRatioInhLow{} to \numSimAdIdleRatioInhHigh{} times the time of the WAFC, and
+\numSimAdIdleMixLow{} to \numSimAdIdleMixHigh{} seconds in the mixed one,
+\numSimAdIdleRatioMixLow{} to \numSimAdIdleRatioMixHigh{} times (Section~\ref{sec:supp-sim}). Its failures, left out of these ratios, number \numSimAdFailInhA, \numSimAdFailInhB,
 \numSimAdFailInhC, \numSimAdFailMixA, and \numSimAdFailMixB{} of 100; imputing
 them by the best or the worst error observed keeps the ratios between
 \numSimAdImputedLow{} and \numSimAdImputedHigh. However, in the mixed cell at
@@ -122,10 +126,8 @@ $t_{\min}$, while GAM (GCV), run in the inhomogeneous cell, is ahead of both.
 Correlated modulators and dependent covariates leave the ratios of the WAFC to
 GAM (REML) between \numSimArmLow{} and \numSimArmHigh.
 
-% e116-g2 (D124, D154, D161); Tabela 3.
-\input{k8/tables/tab-sim-trend}
-
-\emph{Trends and cost.} Table~\ref{tab:sim-trend} shows what periodization
+% e116-g2 (D124, D154, D161); o painel (c) da Tabela 1 (era a Tabela 3; D171, E12.4b).
+\emph{Trends and cost.} Table~\ref{tab:sim-pred}(c) shows what periodization
 costs. With $d_P = 0$ the error of the WAFC on pure trends is more than
 \numSimTrendZeroTimes{} times that of GAM (REML); the polynomial term of
 Section~\ref{sec:estimator} with $d_P = 2$ removes most of the gap, although

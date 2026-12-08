@@ -236,7 +236,7 @@
 \chead[]{}
 \rhead[]{\fancyplain{}\rightmark}
 \cfoot{}
-%DIF 213a154-387
+%DIF 213a154-423
  %DIF > 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %DIF > 
  %DIF > 
@@ -332,6 +332,42 @@
 \newcommand{\numSimAdCleanCount}{17} %DIF > 
 % idem, media wafc.cv1se/gam.ad %DIF > 
 \newcommand{\numSimAdCleanRatio}{1.02} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad, inhomogeneous, menor (s) %DIF > 
+\newcommand{\numSimAdIdleInhLow}{5} %DIF > 
+% results/tables/e118/gamad-time.csv idem, maior %DIF > 
+\newcommand{\numSimAdIdleInhHigh}{47} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad, mixed, menor (s) %DIF > 
+\newcommand{\numSimAdIdleMixLow}{53} %DIF > 
+% results/tables/e118/gamad-time.csv idem, maior %DIF > 
+\newcommand{\numSimAdIdleMixHigh}{103} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad / mediana wafc, inhomogeneous, menor %DIF > 
+\newcommand{\numSimAdIdleRatioInhLow}{0.42} %DIF > 
+% results/tables/e118/gamad-time.csv idem, maior %DIF > 
+\newcommand{\numSimAdIdleRatioInhHigh}{0.95} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad / mediana wafc, mixed, menor %DIF > 
+\newcommand{\numSimAdIdleRatioMixLow}{3.34} %DIF > 
+% results/tables/e118/gamad-time.csv idem, maior %DIF > 
+\newcommand{\numSimAdIdleRatioMixHigh}{3.73} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad, inhomogeneous, n = 500 (s) %DIF > 
+\newcommand{\numSupSimAdIdleInhA}{5} %DIF > 
+% results/tables/e118/gamad-time.csv mediana wafc (grpreg, cv1se), inhomogeneous, n = 500 (s) %DIF > 
+\newcommand{\numSupSimAdIdleWafcInhA}{12} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad, inhomogeneous, n = 1000 (s) %DIF > 
+\newcommand{\numSupSimAdIdleInhB}{25} %DIF > 
+% results/tables/e118/gamad-time.csv mediana wafc (grpreg, cv1se), inhomogeneous, n = 1000 (s) %DIF > 
+\newcommand{\numSupSimAdIdleWafcInhB}{26} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad, inhomogeneous, n = 2000 (s) %DIF > 
+\newcommand{\numSupSimAdIdleInhC}{47} %DIF > 
+% results/tables/e118/gamad-time.csv mediana wafc (grpreg, cv1se), inhomogeneous, n = 2000 (s) %DIF > 
+\newcommand{\numSupSimAdIdleWafcInhC}{85} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad, mixed, n = 500 (s) %DIF > 
+\newcommand{\numSupSimAdIdleMixA}{53} %DIF > 
+% results/tables/e118/gamad-time.csv mediana wafc (grpreg, cv1se), mixed, n = 500 (s) %DIF > 
+\newcommand{\numSupSimAdIdleWafcMixA}{16} %DIF > 
+% results/tables/e118/gamad-time.csv mediana gam.ad, mixed, n = 1000 (s) %DIF > 
+\newcommand{\numSupSimAdIdleMixB}{103} %DIF > 
+% results/tables/e118/gamad-time.csv mediana wafc (grpreg, cv1se), mixed, n = 1000 (s) %DIF > 
+\newcommand{\numSupSimAdIdleWafcMixB}{28} %DIF > 
 % results/tables/e116/g1/structure.csv scale, bsgl.cv %DIF > 
 \newcommand{\numSimLargeMinExactBsgl}{79} %DIF > 
 % results/tables/e116/g1/structure.csv scale, wafc.g1.cv %DIF > 
@@ -1499,7 +1535,8 @@ smallest eigenvalue of $\Gramhat$ to the residualized block,
 as it stands and the constant does not depend on $\Gbar$. The model is
 misspecified inside the approximation space, and the deterministic residual $\bbar$ is handled
 by Young's inequality rather than by duality, which keeps the statement
-nonasymptotic and valid also when the bias dominates, and the statement holds for every comparator at once, which is what
+nonasymptotic and valid also when the bias dominates, and the
+statement holds for every comparator at once, which is what
 Section~\ref{sec:rates} uses}\DIFdelend \DIFaddbegin \DIFadd{by the Schur
 complement}\DIFaddend . The penalty is calibrated chunk by chunk \DIFdelbegin \DIFdel{, }\DIFdelend by the tail \DIFdelbegin \DIFdel{inequality for quadratic forms of
 \mbox{%DIFAUXCMD
@@ -1509,13 +1546,13 @@ with a union bound over the chunks
 \mbox{%DIFAUXCMD
 \citet[Theorem~2.1]{Hsu-Kakade-Zhang-2012} }\hskip0pt%DIFAUXCMD
 }\DIFaddend (Lemma~\DIFdelbegin \DIFdel{S5.2 in the Supplementary Material); the event $\Tw$ does not depend on
-the weights, which only choose the chunk that dictates $\pen_{w}$, and the
+the weights, which only choose the chunk that dictates $\pen_{w}$, and
+the
 price of unequal weights is the factor $\varrho$ in
 $\pen_{w}w_{G} \le 2\varrho\max_{G'}\lamz{G'}$, paid in the estimation term.
-Since $\mathrm{tr}(\Psitil_{G}) \le |G|\smax^{2}$ and
-$\opnorm{\Psitil_{G}} \le \lmaxx(\Gramhat)$, the deterministic level
-}\DIFdelend \DIFaddbegin \DIFadd{\ref{lem:calib-blocks}), and
-}\DIFaddend \eqref{eq:lambda} dominates $\pen_{w}$ \DIFdelbegin \DIFdel{whenever $\smax^{2} \le 2B_X^2C_U$ and
+Since $\mathrm{tr}(\Psitil_{G}) \le |G|\smax^{2}$ }\DIFdelend \DIFaddbegin \DIFadd{\ref{lem:calib-blocks}), }\DIFaddend and
+\DIFdelbegin \DIFdel{$\opnorm{\Psitil_{G}} \le \lmaxx(\Gramhat)$, the deterministic level
+}\DIFdelend \eqref{eq:lambda} dominates $\pen_{w}$ \DIFdelbegin \DIFdel{whenever $\smax^{2} \le 2B_X^2C_U$ and
 $\lmaxx(\Gramhat) \le \Lambda$, two events of }\DIFdelend \DIFaddbegin \DIFadd{with }\DIFaddend probability tending to one\DIFdelbegin \DIFdel{in
 the regime of Section~\ref{sec:rates}; it is the empirical column norms that
 enter, and not $\max_{i,a}|Z_{ia}|$, which is of order $2^{J/2}$ and would
@@ -1578,8 +1615,7 @@ being of order $n^{-2\seff/(2\seff+1)}\log n$, and, with $\pen = \lamG$ as in
 }\]%DIFAUXCMD
 \DIFdel{At this resolution the estimation term, of order $pq(\bn + 2^{J_n})/n$, and
 the bias term are of the same order, and the term $\sigma^{2}p/n$ of
-Theorem~\ref{thm:oracle}(iii)is of strictly smaller order.
-}%DIFDELCMD < \end{theorem}
+Theorem~\ref{thm:oracle}(iii)is of strictly smaller order. }%DIFDELCMD < \end{theorem}
 %DIFDELCMD < 
 
 %DIFDELCMD < %%%
@@ -1603,7 +1639,8 @@ $\rhoG = n^{-\seff/(2\seff+1)}$,
   \bigl\lVert\widehat{\fcoef{\cv}}-\fcoef{\cv}
   \bigr\rVert_{L_2([0,1]^{q})} = O_p(\rhoG)
 }\]%DIFAUXCMD
-\DIFdel{for $\cv = 1,\dots,p$, and $\norm{\chat - \bc}_{2} = O_p(\rhoG)$. }%DIFDELCMD < \end{corollary}
+\DIFdel{for $\cv = 1,\dots,p$, and $\norm{\chat - \bc}_{2} = O_p(\rhoG)$.
+}%DIFDELCMD < \end{corollary}
 %DIFDELCMD < 
 
 %DIFDELCMD < %%%
@@ -1686,7 +1723,8 @@ Assumption~\ref{ass:besov} controls with no further condition
 %DIFDELCMD < 
 
 %DIFDELCMD < %%%
-\DIFdel{The bound on $\nGone{\thetastar}$ is Lemma~S6.2 in the Supplementary Material. Through the chain to $\norm{\thetastar}_{1}$,
+\DIFdel{The bound on $\nGone{\thetastar}$ is Lemma~S6.2 in the
+Supplementary Material. Through the chain to $\norm{\thetastar}_{1}$,
 Proposition~\ref{prop:slow} reproduces the slow rate
 of the lasso
 (Proposition~S8.1), with the constant $\bar\varrho$: a chunk of up to $2\bn-1$
@@ -2125,7 +2163,8 @@ device, and the reason to allow it is approximation: with the }\DIFdelend data a
 replaced by a periodic extension that matches at $0 \equiv 1$, built from a
 bounded extension operator \mbox{%DIFAUXCMD
 \citep[Chapter~3]{Triebel-1983}}\hskip0pt%DIFAUXCMD
-. This removes the stall of Proposition~S3.1 and restores the bias of Lemma~\ref{lem:bias}, with
+. This removes the
+stall of Proposition~S3.1 and restores the bias of Lemma~\ref{lem:bias}, with
 a Besov constant of order $\epsilon^{-(s-1/\pi)}$, an order that, by the
 embedding of Besov into H\"older spaces, cannot be improved when the component
 takes different values at the two ends of its support. Two features keep the
@@ -2227,7 +2266,7 @@ applies to it unchanged. Replacing $\nGw{\btheta}$ in
 \mbox{%DIFAUXCMD
 \citet{Simon-Friedman-Hastie-Tibshirani-2013}}\hskip0pt%DIFAUXCMD
 , with one group per block
-$(\cv,\md)$ and fit with }\DIFdelend \DIFaddbegin \DIFadd{\ref{sec:estimator} with $d_P = 2$ (Table~\ref{tab:sim-trend}). Because it
+$(\cv,\md)$ and fit with }\DIFdelend \DIFaddbegin \DIFadd{\ref{sec:estimator} with $d_P = 2$ (Table~\ref{tab:sim-pred}(c)). Because it
 raises the error on periodic components (Section~\ref{sec:supp-sim}), }\DIFaddend the \DIFdelbegin \texttt{\DIFdel{sparsegl}} %DIFAUXCMD
 \DIFdel{package
 \mbox{%DIFAUXCMD
@@ -2603,9 +2642,9 @@ of GAM (REML).}}
 \end{figure}
 
 %DIF >  Tabela 1 da k = 8, gerada por manuscript/k8/tables/make-sim.R (E12.2e). Nao editar a mao.
-\begin{table}[!tb]
-\caption{\DIFaddFL{Simulation, 100 replicates per cell. (a) Root mean squared error of prediction at $n = 1000$ (standard errors at most 0.010); (b) mean over the replicates of the ratio of the error of the WAFC to that of GAM (REML). The adaptive GAM is run in two cells, over the 93 and 92 replicates in which it fits; the larger model is run at $n = 1000$ only.}}
-\label{tab:sim-pred}\centering\small
+\begin{table}[!tbp]
+\caption{\DIFaddFL{Simulation, 100 replicates per cell. (a) Root mean squared error of prediction at $n = 1000$ (standard errors at most 0.010); (b) mean over the replicates of the ratio of the error of the WAFC to that of GAM (REML); (c) in the two cells with trends, the same ratio for the WAFC with polynomial terms of degree $d_P$ and for GAM (GCV). The adaptive GAM is run in two cells, over the 93 and 92 replicates in which it fits; the larger model is run at $n = 1000$ only.}}
+\label{tab:sim-pred}\centering\linespread{1}\small
 \setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccc}\hline
  & Smooth & Uneven & Inhomog. & Mixed & Larger & Null \\ \hline
 \multicolumn{7}{l}{(a) Prediction error, $n = 1000$} \\
@@ -2621,6 +2660,14 @@ Oracle support & 0.157 & 0.234 & 0.748 & 0.758 & 1.341 & 0.0302 \\
 $n = 500$ & 1.25 & 1.11 & 0.93 & 0.97 & -- & 0.68 \\
 $n = 1000$ & 1.27 & 1.11 & 0.92 & 0.96 & 0.97 & 0.67 \\
 $n = 2000$ & 1.18 & 1.14 & 1.02 & 1.06 & -- & 0.70 \\
+\hline
+\multicolumn{7}{l}{(c) Cells with trends, over GAM (REML)} \\
+ & \multicolumn{2}{c}{Trend} & \multicolumn{2}{c}{Trend, inhom.} & & \\
+ & $n = 500$ & $n = 1000$ & $n = 500$ & $n = 1000$ & & \\
+WAFC, $d_P = 0$ & 4.11 & 4.38 & 1.06 & 1.03 & & \\
+WAFC, $d_P = 1$ & 1.29 & 1.41 & 0.95 & 0.93 & & \\
+WAFC, $d_P = 2$ & 1.11 & 1.16 & 0.95 & 0.93 & & \\
+GAM (GCV) & 1.18 & 1.15 & 0.93 & 0.91 & & \\
 \hline\end{tabular}\end{table}
 
 
@@ -2637,57 +2684,61 @@ price of not knowing the structure}\DIFdelend \DIFaddbegin \DIFadd{is within \nu
 oracle}\DIFaddend . In the smooth and \DIFdelbegin \DIFdel{the }\DIFdelend uneven cells, \DIFdelbegin \DIFdel{whose
 components are infinitely differentiable
 , the }\DIFdelend \DIFaddbegin \DIFadd{with infinitely differentiable
-components, penalized }\DIFaddend splines are in their own setting\DIFdelbegin \DIFdel{and predict better, }\DIFdelend \DIFaddbegin \DIFadd{, and the error of the
-WAFC exceeds that of }\DIFaddend GAM (REML) by \DIFdelbegin \DIFdel{20\% and
-9\%; there the WAFC stays
-within 6\%of the oracle support and keeps the exact structure, which }\DIFdelend \DIFaddbegin \DIFadd{\numSimSmoothLoss\% and
-\numSimUnevenLoss\%. The comparison also depends on $n$: GAM (GCV) is ahead at
-$n = 250$ and $500$ in the inhomogeneous cell, and }\DIFaddend GAM (REML) \DIFdelbegin \DIFdel{finds in
-21\% and 36\% of the replicates. In the null cell the
+components, penalized }\DIFaddend splines are in their own setting\DIFdelbegin \DIFdel{and predict better, GAM (REML) by 20\% and 9\%; there the WAFC stays
+within 6\% of the oracle support and keeps the exact structure, which GAM
+(REML) finds in 21\% and 36\% of the replicates. In the null cell the
 threshold removes every block, and the WAFC coincides with the constant
 coefficients, the correct model, while the methods that keep null blocks have
 errors from 47\% to 230\% above it. In Figure~\ref{fig:sim-components} the
-pointwise median of the WAFC reaches a larger part of the
-height of each of
-the eleven }\DIFdelend \DIFaddbegin \DIFadd{at $n = 2000$ in
-the inhomogeneous and mixed cells. The WAFC recovers the exact structure in
+pointwise median }\DIFdelend \DIFaddbegin \DIFadd{, and the error }\DIFaddend of the
+WAFC \DIFdelbegin \DIFdel{reaches a larger part of the height of each of
+the eleven peaks of the bumps, above the baseline, than }\DIFdelend \DIFaddbegin \DIFadd{exceeds }\DIFaddend that of GAM (REML) \DIFdelbegin \DIFdel{, by 14\% to 44\% , and the two follow the jumps of the blocks, both below the
+truth between 0.3 }\DIFdelend \DIFaddbegin \DIFadd{by \numSimSmoothLoss\% }\DIFaddend and
+\DIFdelbegin \DIFdel{0.4 (0.53 and
+0.63 against 0.75); the pointwise
+quantiles are in Figure~S1 of the Supplementary Material. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Across sample sizes the comparison of prediction }\DIFdelend \DIFaddbegin \DIFadd{\numSimUnevenLoss\%. The comparison also }\DIFaddend depends on $n$\DIFdelbegin \DIFdel{. In the
+inhomogeneous cell }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend GAM (GCV) is ahead at
+$n = 250$ and $500$ \DIFdelbegin \DIFdel{, by 6\% and 5\%, and behind from $n = 1000$; }\DIFdelend \DIFaddbegin \DIFadd{in the inhomogeneous cell, and }\DIFaddend GAM (REML) \DIFdelbegin \DIFdel{is behind at $n = 500$ and $1000$ and
+ahead }\DIFdelend at $n = 2000$ \DIFdelbegin \DIFdel{, by 2\% }\DIFdelend in
+the inhomogeneous \DIFdelbegin \DIFdel{cell and 6\% in the mixed
+one, with its grid extended to $k = 240$, at 15 times the time of the WAFC in
+the mixed cell and without the exact structure in any of its replicates}\DIFdelend \DIFaddbegin \DIFadd{and mixed cells}\DIFaddend . The WAFC recovers the \DIFdelbegin \DIFdel{structure in 36\% and 25\% of the replicates of these two
+cells at $n = 250$, in 91\% and 84\% at $n = 500$, and in every replicate of the other cells at every $n$. The slopes of the logarithm of the errors
+against $\log n$ are close to those of the oracle support in every cell}\DIFdelend \DIFaddbegin \DIFadd{exact structure in
 every replicate of the five core cells at $n = 1000$, and in
 \numSimExactInhMid\% and \numSimExactMixMid\% of the replicates of the
 inhomogeneous and mixed cells at $n = 500$. Figure~\ref{fig:sim} shows that
-its median fit rises higher on the }\DIFaddend peaks of the bumps \DIFdelbegin \DIFdel{, above the baseline, }\DIFdelend than that of GAM (REML)\DIFdelbegin \DIFdel{, by
-14\% to 44\%, and the two follow the jumps of the blocks, both below the
-truth between 0.3 and 0.4 (0.53 and 0.63 against 0.75); the pointwise
-quantiles are in Figure~S1 of the Supplementary Material.
-}\DIFdelend \DIFaddbegin \DIFadd{.
-}\DIFaddend 
+its median fit rises higher on the peaks of the bumps than that of GAM (REML)}\DIFaddend .
 
-\DIFdelbegin \DIFdel{Across sample sizes the comparison of prediction depends on $n$. In }\DIFdelend %DIF >  e116-g4 (D125, D126, D168; pergunta 129).
-\DIFaddbegin \DIFadd{Against GAM (adaptive), in }\DIFaddend the inhomogeneous cell \DIFdelbegin \DIFdel{GAM (GCV) is ahead at $n = 250$ and $500$, by 6\% and 5\%, and
-behind from $n = 1000$; GAM (REML) is behind }\DIFdelend \DIFaddbegin \DIFadd{at $n = 500$, $1000$, and
-$2000$ and the mixed cell }\DIFaddend at $n = 500$ and $1000$\DIFdelbegin \DIFdel{and
-ahead at $n = 2000$, by 2\% in the inhomogeneous cell and 6\% in the mixed
-one, with its grid extended to $k = 240$, at 15 times the time }\DIFdelend \DIFaddbegin \DIFadd{, the ratio of the error }\DIFaddend of
-the WAFC \DIFdelbegin \DIFdel{in
-the mixed cell and
-without the exact structure in any of its
-replicates. The
-WAFC recovers the structure in 36\% and 25}\DIFdelend \DIFaddbegin \DIFadd{to its own lies between \numSimAdRatioLow{} and
+\DIFdelbegin \DIFdel{In the arms, the copula and the dependent covariates leave the comparison as
+in the core cells. With signal to noise ratio 1 the WAFC recovers the structure in 6\% and 7}\DIFdelend %DIF >  e116-g4 (D125, D126, D168; pergunta 129).
+\DIFaddbegin \DIFadd{Against GAM (adaptive), in the inhomogeneous cell at $n = 500$, $1000$, and
+$2000$ and the mixed cell at $n = 500$ and $1000$, the ratio of the error of
+the WAFC to its own lies between \numSimAdRatioLow{} and
 \numSimAdRatioHigh, although it chooses the largest basis dimension of its
-grid in at least \numSupSimAdTop}\DIFaddend \% of the replicates \DIFdelbegin \DIFdel{of these two
-cells at $n = 250$, in 91\% and 84\% at $n = 500$, and in every replicate of
-the other cells at every $n$. The slopes of the logarithm of the errors
-against $\log n$ are close to those of the oracle support in every cell }\DIFdelend \DIFaddbegin \DIFadd{fitted. Its failures, left out of these ratios, number \numSimAdFailInhA, \numSimAdFailInhB,
+grid in at least \numSupSimAdTop}\DIFaddend \% of the replicates \DIFdelbegin \DIFdel{: it keeps almost no null block and
+drops 1.2 active blocks on average, because the error of a fittedactive
+component, about 0.77 in $L_2[0,1]$,
+is then close to the unit norm of the block, and
+}\DIFdelend \DIFaddbegin \DIFadd{fitted. On an idle machine its median fit
+takes \numSimAdIdleInhLow{} to \numSimAdIdleInhHigh{} seconds in the inhomogeneous cell,
+\numSimAdIdleRatioInhLow{} to \numSimAdIdleRatioInhHigh{} times the time of the WAFC, and
+\numSimAdIdleMixLow{} to \numSimAdIdleMixHigh{} seconds in the mixed one,
+\numSimAdIdleRatioMixLow{} to \numSimAdIdleRatioMixHigh{} times (Section~\ref{sec:supp-sim}). Its failures, left out of these ratios, number \numSimAdFailInhA, \numSimAdFailInhB,
 \numSimAdFailInhC, \numSimAdFailMixA, and \numSimAdFailMixB{} of 100; imputing
 them by the best or the worst error observed keeps the ratios between
 \numSimAdImputedLow{} and \numSimAdImputedHigh. However, in the mixed cell at
 $n = 500$, over the \numSimAdCleanCount{} replicates in which no candidate
 basis dimension failed, GAM (adaptive) is ahead, with ratio
-\numSimAdCleanRatio}\DIFaddend .
+\numSimAdCleanRatio.
+}
 
-\DIFdelbegin \DIFdel{In the arms, the copula and the dependent covariates leave the comparison as
-in the core cells. With signal to noise }\DIFdelend %DIF >  e116-g1 (D97, D137, D141); Tabela 2.
+%DIF >  e116-g1 (D97, D137, D141); Tabela 2.
 %DIF >  Tabela 2 da k = 8, gerada por manuscript/k8/tables/make-sim.R (E12.2e). Nao editar a mao.
-\DIFaddbegin \begin{table}[!tb]
+\begin{table}[!tb]
 \caption{\DIFaddFL{The structure under the same threshold, $n = 1000$, 100 replicates: frequency of the exact structure and mean number of null blocks kept.}}
 \label{tab:sim-struct}\centering\small
 \setlength{\tabcolsep}{4pt}\begin{tabular}{llcccccc}\hline
@@ -2707,59 +2758,33 @@ WAFC, no threshold & -- & 0.00 & 17.65 & 0.00 & 2.84 & 0.00 & 9.63 \\
 
 \emph{\DIFadd{Structure}} \DIFadd{(Table~\ref{tab:sim-struct}). In the larger model the WAFC
 recovers the structure most often
-under $t_{\rm 1se}$, but under $t_{\min}$ the B-spline group lasso is ahead,
-\numSimLargeMinExactBsgl\% against \numSimLargeMinExactWafc\%. With }\DIFaddend ratio 1\DIFdelbegin \DIFdel{the WAFC }\DIFdelend \DIFaddbegin \DIFadd{,
+under $t_{\rm 1se}$, but under $t_{\min}$ }\DIFaddend the \DIFdelbegin \DIFdel{window of Corollary~\ref{cor:threshold}(iii)closes; GAM
+(REML) and GAM (GCV), which do not threshold,
+predict better by 4\% and 10}\DIFdelend \DIFaddbegin \DIFadd{B-spline group lasso is ahead,
+\numSimLargeMinExactBsgl\% against \numSimLargeMinExactWafc}\DIFaddend \%. With \DIFdelbegin \DIFdel{the threshold of the smallest cross-validated error,
+which keeps more
+blocks , the WAFC }\DIFdelend \DIFaddbegin \DIFadd{ratio 1,
 $t_{\rm 1se}$ drops active blocks and every method rarely }\DIFaddend recovers the
-structure\DIFdelbegin \DIFdel{in 6\% and 7\% of }\DIFdelend \DIFaddbegin \DIFadd{, whereas under $t_{\min}$ the WAFC and the two group lassos are
-essentially tied, ahead of GAM (REML); hence our recommendation of $t_{\min}$
-for weak signals. In prediction, with $t_{\rm 1se}$ in the larger model and
-$t_{\min}$ at ratio 1, }\DIFaddend the \DIFdelbegin \DIFdel{replicates: it keeps almost no null block and
-drops 1.2 active blocks on average, because the error of a fitted active
-component, about 0.77 in $L_2[0,1]$, is then close to the unit norm of the
-block, and the window of Corollary~\ref{cor:threshold}(iii) closes; }\DIFdelend \DIFaddbegin \DIFadd{WAFC has the smallest error of the four in all
+structure\DIFdelbegin \DIFdel{in 62\% and 47\% of the replicates
+and predicts better than }\DIFdelend \DIFaddbegin \DIFadd{, whereas under $t_{\min}$ the WAFC and the two group lassos are
+essentially tied, ahead of }\DIFaddend GAM (REML)\DIFdelbegin \DIFdel{, by 4\% and 3\%. In }\DIFdelend \DIFaddbegin \DIFadd{; hence our recommendation of $t_{\min}$
+for weak signals. In prediction, with $t_{\rm 1se}$ in }\DIFaddend the larger model \DIFdelbegin \DIFdel{, with 24 blocks of which 6 are active}\DIFdelend \DIFaddbegin \DIFadd{and
+$t_{\min}$ at ratio 1}\DIFaddend , the WAFC has \DIFdelbegin \DIFdel{an
+error 3\% below that of GAM (REML) and recovers the structure in 65\% of the
+replicates, dropping one active block in the others , while }\DIFdelend \DIFaddbegin \DIFadd{the smallest error of the four in all
 three cells, with ratios to the others from \numSimThrRatioLow{} to
 \numSimThrRatioHigh.
 %DIF >  results/tables/arms (E4.4).
-Without any threshold, }\DIFaddend GAM (REML) \DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{predicts better than the WAFC with
-$t_{\rm 1se}$ at ratio 1, by about \numSimWeakLoss\%, and worse than with
-$t_{\min}$, while }\DIFaddend GAM (GCV), \DIFdelbegin \DIFdel{which do not threshold, predict better by 4\% and 10\%.
-With the threshold of the smallest cross-validated error, which keeps more
-blocks, the WAFC recovers the structure in 62\% and 47\% of the replicates
-and predicts better than }\DIFdelend \DIFaddbegin \DIFadd{run in the inhomogeneous cell, is ahead of both.
-Correlated modulators and dependent covariates leave the ratios of the WAFC to
-}\DIFaddend GAM (REML) \DIFdelbegin \DIFdel{, by 4\% and 3\%.
-In the larger model, with 24 blocks of which 6 are active, the WAFC has an
-error 3\% below }\DIFdelend \DIFaddbegin \DIFadd{between \numSimArmLow{} and \numSimArmHigh.
-}
-
-%DIF >  e116-g2 (D124, D154, D161); Tabela 3.
-%DIF >  Tabela 3 da k = 8, gerada por manuscript/k8/tables/make-sim.R (E12.2e). Nao editar a mao.
-\begin{table}[!tb]
-\caption{\DIFaddFL{Cells with trends, 100 replicates: mean ratio of the prediction error to that of GAM (REML).}}
-\label{tab:sim-trend}\centering\small
-\begin{tabular}{lcccc}\hline
- & \multicolumn{2}{c}{Trend} & \multicolumn{2}{c}{Trend, inhomogeneous} \\
-Method & $n = 500$ & $n = 1000$ & $n = 500$ & $n = 1000$ \\ \hline
-WAFC, $d_P = 0$ & 4.11 & 4.38 & 1.06 & 1.03 \\
-WAFC, $d_P = 1$ & 1.29 & 1.41 & 0.95 & 0.93 \\
-WAFC, $d_P = 2$ & 1.11 & 1.16 & 0.95 & 0.93 \\
-GAM (GCV) & 1.18 & 1.15 & 0.93 & 0.91 \\
-\hline\end{tabular}\end{table}
-
-
-\emph{\DIFadd{Trends and cost.}} \DIFadd{Table~\ref{tab:sim-trend} shows what periodization
-costs. With $d_P = 0$ the error of the WAFC on pure trends is more than
-\numSimTrendZeroTimes{} times }\DIFaddend that of GAM (REML)\DIFdelbegin \DIFdel{and recovers the structure in 65\% of the replicates, dropping one active block in the others, while }\DIFdelend \DIFaddbegin \DIFadd{; the polynomial term of
-Section~\ref{sec:estimator} with $d_P = 2$ removes most of the gap, although
-}\DIFaddend GAM (REML) \DIFdelbegin \DIFdel{keeps
-6.4 null blocks on average. A fit of the WAFC with its tuning takes 40 to 80
-seconds at $n = 1000$,
-against about 45 for }\DIFdelend \DIFaddbegin \DIFadd{stays ahead. When the trends are added to inhomogeneous components,
-the WAFC with $d_P = 1$ or $2$ does better than }\DIFaddend GAM (REML), \DIFdelbegin \DIFdel{430 in the mixed
-cell, and 80 to 240 for }\DIFdelend \DIFaddbegin \DIFadd{and }\DIFaddend GAM (GCV)
-\DIFdelbegin \DIFdel{. Section~S9 of the Supplementary Material
-gives the errors at every sample size, the arms and the larger model,
-the structure, the resolution and the dimension chosen with the frequency of choices at the top of a grid, the time, and the slope of the logarithm of the
+Without any threshold, }\DIFaddend GAM (REML) \DIFdelbegin \DIFdel{keeps
+6.4 null blocks on average. A fit of }\DIFdelend \DIFaddbegin \DIFadd{predicts better than }\DIFaddend the WAFC with
+\DIFdelbegin \DIFdel{its tuning takes 40 to 80
+seconds at $n = 1000$, against about 45 for GAM (REML), 430 in the mixed
+cell, and 80 to
+240 for GAM (GCV) . Section~S9 of the Supplementary Material
+gives the errors at every sample size, the arms and the larger model, the structure,
+the resolution and the dimension chosen with the frequency of
+choices at the top of a grid, the time, and the slope of the logarithm of
+the
 errors against $\log n$. }%DIFDELCMD < [%%%
 \DIFdel{E7: the address of the compendium that reproduces
 the study.
@@ -2837,9 +2862,13 @@ Material adds the pointwise 5\% and 95\% quantiles.}}
 %DIFAUXCMD
 %DIFDELCMD < \label{fig:sim-components}
 %DIFDELCMD < \end{figure}
-%DIFDELCMD < 
-
 %DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{$t_{\rm 1se}$ at ratio 1, by about \numSimWeakLoss\%, and worse than with
+$t_{\min}$, while GAM (GCV), run in the inhomogeneous cell, is ahead of both.
+Correlated modulators and dependent covariates leave the ratios of the WAFC to
+GAM (REML) between \numSimArmLow{} and \numSimArmHigh.
+}\DIFaddend 
+
 %DIF < %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %DIF <  E5h (k = 5): a Secao 6 sem os numeros. Os dados, o modelo e as leituras sao os
 %DIF <  de D56, D57, D59, D64, D66 e D67, como o compendio os executa
@@ -2858,7 +2887,14 @@ Material adds the pointwise 5\% and 95\% quantiles.}}
 %DIF <  desenhado depois dele; peak_above_before 13.5) e a oracao de D76(c). A frase de Opsomer, Wang e Yang (2001)
 %DIF <  nao entra (D65). As atribuicoes que as licencas pedem estao nos
 %DIF <  Acknowledgements.
-\DIFdelend \DIFaddbegin \DIFadd{better still.
+%DIF >  e116-g2 (D124, D154, D161); o painel (c) da Tabela 1 (era a Tabela 3; D171, E12.4b).
+\DIFaddbegin \emph{\DIFadd{Trends and cost.}} \DIFadd{Table~\ref{tab:sim-pred}(c) shows what periodization
+costs. With $d_P = 0$ the error of the WAFC on pure trends is more than
+\numSimTrendZeroTimes{} times that of GAM (REML); the polynomial term of
+Section~\ref{sec:estimator} with $d_P = 2$ removes most of the gap, although
+GAM (REML) stays ahead. When the trends are added to inhomogeneous components,
+the WAFC with $d_P = 1$ or $2$ does better than GAM (REML), and GAM (GCV)
+better still.
 %DIF >  E4.4, time_median; D152 deixa os tempos da E11.6 de fora.
 At $n = 1000$ a tuned fit of the WAFC takes a median of
 \numSimTimeWafcLow{} to \numSimTimeWafcHigh~s; GAM (REML) takes
@@ -2993,8 +3029,7 @@ coefficients have nothing to tune. None of the methods models the dependence
 of the }\DIFdelend \DIFaddbegin \DIFadd{or by cross-validation, and the REML fit with AR(1) }\DIFaddend errors. The
 \DIFdelbegin \DIFdel{error of a method is the root mean squared error on }\DIFdelend \DIFaddbegin \DIFadd{same threshold on their block norms gives the structure of }\DIFaddend the \DIFdelbegin \DIFdel{held-out weeks, averaged over the partitions, with the standard error of \mbox{%DIFAUXCMD
 \citet{Nadeau-Bengio-2003}}\hskip0pt%DIFAUXCMD
-, which corrects for the overlap between the
-training samples of different partitions.
+, which corrects for the overlap between the training samples of different partitions.
 }\DIFdelend \DIFaddbegin \DIFadd{REML spline
 and, as an extension decided after the fits, of the cross-validated one. A
 block is kept, or set to zero, when it is so in at least 18, or at most 2,
@@ -3272,10 +3307,10 @@ splineon average\textcolor{colR2}{, although a third spline, whose basis dimensi
 
 The WAFC \DIFdelbegin \DIFdel{answers two questions with one fit: which modulators act on which
 coefficients, and what the coefficients are. The theory gives the rate of
-nonlinear wavelet approximation, which is minimax optimal when $\pi \ge 2$,
-and the recovery of the structure by a threshold that does not cost the rate.
-In the simulation study the thresholded estimator found the exact structure in every replicate of every cell from $n = 1000$, and where the components are
-spatially inhomogeneous it predicted betterthan penalized splines at that
+nonlinear wavelet approximation, which is minimax optimal when $\pi \ge 2$, and the recovery of the structure by a threshold that does not cost the rate.
+In the simulation study the thresholded estimator found the exact structure in
+every replicate of every cell from $n = 1000$, and where the components are
+spatially inhomogeneous it predicted better than penalized splines at that
 sample size and within 3\% to 8\% of the estimator that knows the structure.
 }%DIFDELCMD < 
 
@@ -3292,13 +3327,13 @@ penalized splines, its error exceeds that of GAM (REML) by
 $\seff = 3/2$, but a }\DIFaddend basis adapted to the interval \DIFdelbegin \DIFdel{of Section~\ref{sec:boundary} would remove that
 corner,
 at the structural cost described there. When the signal is weak, the
-window of Corollary~\ref{cor:threshold}(iii) narrows, and the
+window of Corollary~\ref{cor:threshold}(iii)narrows, and the
 one standard
 error rule, which errs toward sparsity,
 }\DIFdelend \DIFaddbegin \DIFadd{errs more there
 (Section~\ref{sec:supp-sim}). Splines also lead at $n = 2000$,
 at $n \le 500$ in the inhomogeneous cell, and on trends, even with the
-polynomial term (Table~\ref{tab:sim-trend}); GAM (adaptive) leads in the
+polynomial term (Table~\ref{tab:sim-pred}(c)); GAM (adaptive) leads in the
 mixed cell at $n = 500$ when none of its basis dimensions fails. With ratio 1,
 $t_{\rm 1se}$ }\DIFaddend drops active blocks \DIFdelbegin \DIFdel{. The threshold of
 the smallest }\DIFdelend \DIFaddbegin \DIFadd{and the thresholded GAM (REML) errs less in

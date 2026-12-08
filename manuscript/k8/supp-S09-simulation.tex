@@ -261,7 +261,17 @@ without making the fit fail; over the replicates in which none did, GAM
 the others the ratio is \numSupSimAdDirtyRatio. In the other four combinations
 the ratio is below one in both sets. GAM (adaptive) chooses the largest
 dimension of its grid in at least \numSupSimAdTop\% of the replicates fitted,
-so that the comparison is with the grid used.
+so that the comparison is with the grid used. Its cost was measured apart, on
+an otherwise idle machine, over three replicates of each combination with the
+WAFC fitted on the same replicate: the median times of GAM (adaptive) and of
+the WAFC are \numSupSimAdIdleInhA{} and \numSupSimAdIdleWafcInhA{} seconds in
+the inhomogeneous cell at $n = 500$, \numSupSimAdIdleInhB{} and
+\numSupSimAdIdleWafcInhB{} at $n = 1000$, \numSupSimAdIdleInhC{} and
+\numSupSimAdIdleWafcInhC{} at $n = 2000$, and \numSupSimAdIdleMixA{} and
+\numSupSimAdIdleWafcMixA{}, \numSupSimAdIdleMixB{} and
+\numSupSimAdIdleWafcMixB{} in the mixed cell at $n = 500$ and $1000$. Three
+replicates do not see the tail: in the production run, on a loaded machine,
+\numSupSimAdTimeout{} fits passed the limit of 30 minutes and count as failures.
 
 \subsection*{The arms and the larger model}
 

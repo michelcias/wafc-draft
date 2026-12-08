@@ -5,7 +5,7 @@
 ##   results/tables/e116/g1/structure.csv             a estrutura sob o limiar (E11.6)
 ##   results/tables/e116/g2/ratios.csv                as celulas trend (E11.6)
 ## Os tres ultimos sao copias versionadas dos da rodada (D170 e).
-## Escreve tab-sim-pred.tex, tab-sim-struct.tex e tab-sim-trend.tex nesta pasta.
+## Escreve tab-sim-pred.tex (com o painel (c) das celulas trend, D171) e tab-sim-struct.tex nesta pasta.
 ## Uso (da raiz do repositorio ou de qualquer pasta):
 ##   Rscript manuscript/k8/tables/make-sim.R
 ##   Rscript manuscript/k8/tables/make-sim.R --check   (nao escreve; "ok" ou para no erro)
@@ -68,22 +68,40 @@ se_rng <- range(se, na.rm = TRUE)
 fails <- vapply(c("inhomogeneous", "mixed"), function(cl) {
   100L - as.integer(get1("gam.ad", cl, "replicates") - get1("gam.ad", cl, "failed"))
 }, 0L)
+## ---- painel (c) da Tabela 1: trend (D171, E12.4b; era a Tabela 3) ------------------------------------------------------------------
+tr <- rd("results/tables/e116/g2/ratios.csv")
+stopifnot(all(tr[["reps"]] == 100L), all(tr[["pairs"]] == 100L))
+tm <- list(c("WAFC, $d_P = 0$", "wafc.cv1se"), c("WAFC, $d_P = 1$", "wafc.poly.cv1se"),
+           c("WAFC, $d_P = 2$", "wafc.poly2.cv1se"), c("GAM (GCV)", "gam.gcv"))
+rows3 <- vapply(tm, function(m) {
+  v <- unlist(lapply(c("trend", "trend.inhom"), function(cl) {
+    vapply(c(500, 1000), function(n) {
+      one(tr[tr[["cell"]] == cl & tr[["n"]] == n & tr[["method"]] == m[2L], "ratio"])
+    }, 0)
+  }))
+  paste0(m[1L], " & ", paste(sprintf("%.2f", v), collapse = " & "), " \\\\")
+}, "")
 head1 <- c("% Tabela 1 da k = 8, gerada por manuscript/k8/tables/make-sim.R (E12.2e). Nao editar a mao.")
 tab1 <- c(head1,
-  "\\begin{table}[!tb]",
+  "\\begin{table}[!tbp]",
   paste0("\\caption{Simulation, 100 replicates per cell. (a) Root mean squared error of ",
          "prediction at $n = 1000$ (standard errors at most ", sprintf("%.3f", se_rng[2L]),
          "); (b) mean over the replicates of the ratio of the error of the WAFC to that of ",
-         "GAM (REML). The adaptive GAM is run in two cells, over the ",
+         "GAM (REML); (c) in the two cells with trends, the same ratio for the WAFC with ",
+         "polynomial terms of degree $d_P$ and for GAM (GCV). The adaptive GAM is run in two cells, over the ",
          100L - fails[[1L]], " and ", 100L - fails[[2L]], " replicates in which it fits; ",
          "the larger model is run at $n = 1000$ only.}"),
-  "\\label{tab:sim-pred}\\centering\\small",
+  "\\label{tab:sim-pred}\\centering\\linespread{1}\\small",
   "\\setlength{\\tabcolsep}{4pt}\\begin{tabular}{lcccccc}\\hline",
   " & Smooth & Uneven & Inhomog. & Mixed & Larger & Null \\\\ \\hline",
   "\\multicolumn{7}{l}{(a) Prediction error, $n = 1000$} \\\\",
   rows_a, "\\hline",
   "\\multicolumn{7}{l}{(b) WAFC over GAM (REML)} \\\\",
-  rows_b,
+  rows_b, "\\hline",
+  "\\multicolumn{7}{l}{(c) Cells with trends, over GAM (REML)} \\\\",
+  " & \\multicolumn{2}{c}{Trend} & \\multicolumn{2}{c}{Trend, inhom.} & & \\\\",
+  " & $n = 500$ & $n = 1000$ & $n = 500$ & $n = 1000$ & & \\\\",
+  sub(" \\\\\\\\$", " & & \\\\\\\\", rows3),
   "\\hline\\end{tabular}\\end{table}")
 
 ## ---- Tabela 2: estrutura ------------------------------------------------------------
@@ -116,32 +134,7 @@ tab2 <- c(sub("Tabela 1", "Tabela 2", head1),
   rows2,
   "\\hline\\end{tabular}\\end{table}")
 
-## ---- Tabela 3: trend ------------------------------------------------------------------
-tr <- rd("results/tables/e116/g2/ratios.csv")
-stopifnot(all(tr[["reps"]] == 100L), all(tr[["pairs"]] == 100L))
-tm <- list(c("WAFC, $d_P = 0$", "wafc.cv1se"), c("WAFC, $d_P = 1$", "wafc.poly.cv1se"),
-           c("WAFC, $d_P = 2$", "wafc.poly2.cv1se"), c("GAM (GCV)", "gam.gcv"))
-rows3 <- vapply(tm, function(m) {
-  v <- unlist(lapply(c("trend", "trend.inhom"), function(cl) {
-    vapply(c(500, 1000), function(n) {
-      one(tr[tr[["cell"]] == cl & tr[["n"]] == n & tr[["method"]] == m[2L], "ratio"])
-    }, 0)
-  }))
-  paste0(m[1L], " & ", paste(sprintf("%.2f", v), collapse = " & "), " \\\\")
-}, "")
-tab3 <- c(sub("Tabela 1", "Tabela 3", head1),
-  "\\begin{table}[!tb]",
-  paste0("\\caption{Cells with trends, 100 replicates: mean ratio of the prediction error ",
-         "to that of GAM (REML).}"),
-  "\\label{tab:sim-trend}\\centering\\small",
-  "\\begin{tabular}{lcccc}\\hline",
-  " & \\multicolumn{2}{c}{Trend} & \\multicolumn{2}{c}{Trend, inhomogeneous} \\\\",
-  "Method & $n = 500$ & $n = 1000$ & $n = 500$ & $n = 1000$ \\\\ \\hline",
-  rows3,
-  "\\hline\\end{tabular}\\end{table}")
-
-out <- list("tab-sim-pred.tex" = tab1, "tab-sim-struct.tex" = tab2,
-            "tab-sim-trend.tex" = tab3)
+out <- list("tab-sim-pred.tex" = tab1, "tab-sim-struct.tex" = tab2)
 for (f in names(out)) {
   p <- file.path(here, f)
   if (check) {

@@ -200,6 +200,36 @@ add("numSimAdCleanCount", sprintf("%d", length(r)),
     "results/tables/e116/g4/tables, mixed 500, replicas com gam.ad ajustado e sem k > 5 falho")
 add("numSimAdCleanRatio", fx(mean(r), 2L), "idem, media wafc.cv1se/gam.ad")
 
+## o custo do gam.ad com a maquina ociosa (E11.8, D170 a, D173): medianas de tres replicas
+f <- "results/tables/e118/gamad-time.csv"
+e118 <- rd(f)
+e118 <- e118[e118[["rep"]] == "median", ]
+stopifnot(nrow(e118) == 10L, all(e118[["status"]] == "done"))
+e118 <- e118[order(e118[["cell"]], e118[["n"]]), ]
+tad <- e118[e118[["method"]] == "gam.ad", ]
+twf <- e118[e118[["method"]] == "wafc", ]
+stopifnot(identical(tad[["cell"]], rep(c("inhomogeneous", "mixed"), c(3L, 2L))),
+          identical(as.numeric(tad[["n"]]), c(500, 1000, 2000, 500, 1000)),
+          identical(twf[["cell"]], tad[["cell"]]), identical(twf[["n"]], tad[["n"]]))
+rt <- tad[["seconds"]] / twf[["seconds"]]
+stopifnot(isTRUE(all.equal(round(rt, 2), tad[["ratio"]])))
+inh <- tad[["cell"]] == "inhomogeneous"
+add("numSimAdIdleInhLow", fx(min(tad[["seconds"]][inh]), 0L), paste(f, "mediana gam.ad, inhomogeneous, menor (s)"))
+add("numSimAdIdleInhHigh", fx(max(tad[["seconds"]][inh]), 0L), paste(f, "idem, maior"))
+add("numSimAdIdleMixLow", fx(min(tad[["seconds"]][!inh]), 0L), paste(f, "mediana gam.ad, mixed, menor (s)"))
+add("numSimAdIdleMixHigh", fx(max(tad[["seconds"]][!inh]), 0L), paste(f, "idem, maior"))
+add("numSimAdIdleRatioInhLow", fx(min(rt[inh]), 2L), paste(f, "mediana gam.ad / mediana wafc, inhomogeneous, menor"))
+add("numSimAdIdleRatioInhHigh", fx(max(rt[inh]), 2L), paste(f, "idem, maior"))
+add("numSimAdIdleRatioMixLow", fx(min(rt[!inh]), 2L), paste(f, "mediana gam.ad / mediana wafc, mixed, menor"))
+add("numSimAdIdleRatioMixHigh", fx(max(rt[!inh]), 2L), paste(f, "idem, maior"))
+for (i in 1:5) {
+  k <- c("InhA", "InhB", "InhC", "MixA", "MixB")[i]
+  add(paste0("numSupSimAdIdle", k), fx(tad[["seconds"]][i], 0L),
+      sprintf("%s mediana gam.ad, %s, n = %d (s)", f, tad[["cell"]][i], tad[["n"]][i]))
+  add(paste0("numSupSimAdIdleWafc", k), fx(twf[["seconds"]][i], 0L),
+      sprintf("%s mediana wafc (grpreg, cv1se), %s, n = %d (s)", f, twf[["cell"]][i], twf[["n"]][i]))
+}
+
 ## a estrutura sob o mesmo limiar (E11.6, G1)
 f <- "results/tables/e116/g1/structure.csv"
 st <- rd(f)
