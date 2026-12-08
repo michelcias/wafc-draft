@@ -100,7 +100,7 @@ aberta e ainda sem cartão.
 | ~~E11.2d~~, limiar sobre o `gam.cv`, `seed_from`, `knots` (D148, D150) | **fechada** em 2026-12-07: com `cv1se` o `gam.cv` limiarizado difere do WAFC, com `cv` coincide; a D149 fica com o relato inteiro (D153) | sonnet/medium | |
 | E11.6, 100 réplicas no escopo da D141 e D151, a linha `poly` com Legendre (D154) | **fechada** (Reserva 13, 08h14 a 20h34): estrutura só na `scale` (+22 pontos), empate nas `snr1`; WAFC/`gam.ad` 0,92 a 0,97; G4 com 33 falhas em 500; D168, pergunta 129 | sonnet/high | |
 | E11.7, o tempo da aplicação com a máquina ociosa (D152) | **fechada** (Reserva 03): WAFC 4,98 s contra 9,38 s do spline por validação cruzada, carga ≤ 1,07 | sonnet/medium | E11.6 |
-| E11.8, o custo do `gam.ad` com a máquina ociosa (D125, D170) | **aberta** na Reserva 15 (`docs/tarefas/E11.8.md`) | sonnet/medium | E11.6 |
+| E11.8, o custo do `gam.ad` com a máquina ociosa (D125, D170) | **fechada**: `gam.ad`/WAFC 0,42 a 0,95 na `inhomogeneous`, 3,3 a 3,7 na `mixed`; D173 | sonnet/medium | E11.6 |
 | ~~E12.1~~, o esqueleto do `k = 8` e o orçamento de páginas (RV1 §4.4) | **fechada** em 2026-12-07: 38 páginas na classe da SS, folga de 2; a SS fica (D142); D156 a D158 | opus/high | |
 | ~~E12.2b~~, o §3 (Teoria), rascunho | **fechada** em 2026-12-07: 9,31 páginas (8,43 com o Corolário 2 ao supp, D159); total 38,4 de 40 | opus/high | |
 | ~~E12.2a~~, o §2 (Modelo), rascunho | **fechada** em 2026-12-07: 4,00 páginas; total 39,1 de 40 com a D159; D160 | sonnet/high | |
@@ -119,7 +119,7 @@ aberta e ainda sem cartão.
 
 As de 114 e 115 viraram D132 e D133; as de 109 a 113, D124 a D128 e a rota, D129 e D130 (2026-12-07); as de 104 e 105, D122 e D123; as de 106 a 108, D119 a D121; as de 101 a 103, D116 a D118; as de 99 e 100, D114 e D115; as de 96 a 98, D111 a D113; as de 93 a 95, D107 a D109 (e D110, o `WaveBased`); as de 89 a 92, D103 a D106; as de 83 a 88, D97 a D102 (2026-12-06).
 As de 78 a 82 e as herdadas 12, 13 e 14 viraram D91 a D96 (2026-12-06).
-A próxima pergunta nova é a 131; a próxima decisão, D173.
+A próxima pergunta nova é a 131; a próxima decisão, D174.
 
 A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145 pela RV1, mandato do autor (2026-12-07).
 
@@ -141,7 +141,7 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 
 ## 5. Próximo passo
 
-1. **Em curso:** E11.8 (o custo do `gam.ad`, Reserva 15); ao fechar, a D170 a entra no `ms_8` (uma oração da §5, a folga é de meia página) e no S9. Depois, a E12 está fechada: E12.5 (leitura humana, pergunta 118) e E7 são do autor.
+1. **Em curso:** a D173 no `ms_8` e no `supp_8` (Reserva 03). Depois, a E12 está fechada: E12.5 (leitura humana, pergunta 118) e E7 são do autor.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
 3. **Os geradores da `k = 8`** estão em `manuscript/k8/tables/` e `k8/figures/` e leem só `results/` (D172); os da `k = 7` ficam como estão.
 4. **Sem bloquear, herdadas da fase 1:** as perguntas 12, 13, 14, 21, 27,
