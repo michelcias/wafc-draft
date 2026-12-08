@@ -1,0 +1,82 @@
+% RASCUNHO E12.2h (2026-12-07): o rosto da k = 8 (titulo, resumo, palavras-chave), pela RV1 R4
+% (D137): o problema, a garantia, o limiar, a computacao; a predicao qualificada (D115, D169).
+% Pela RV1 R1 o texto final e do autor. Sem marcacao de cor (D158). O cabecalho e o titulo sao
+% os de manuscript/k7/ms-0-front.tex:1-25; as palavras-chave, as do esqueleto (k8-skel/front.tex).
+%
+% Lista de conferencia do resumo (afirmacao -> fonte):
+%  o problema e o estimador -> ms-2-model.tex:12-27 e 104-132.
+%  Gram limitada sem independencia -> Proposition prop:gram; no lugar da compatibilidade, pesos de
+%     razao limitada -> Theorem thm:oracle e ms-3-theory.tex:209-214; a taxa nao linear numa janela,
+%     otima com pi >= 2, tambem com s' <= 1/2 (s' > s/(2s+1)) -> Theorem thm:main e Theorem S6.2.
+%  o limiar recupera a estrutura e guarda a taxa -> Corollary cor:threshold, Corollary S7.1; nos
+%     concorrentes, a lideranca depende da regra -> Table tab:sim-struct (D169).
+%  (J, lambda, t) nas mesmas dobras -> ms-4-computation.tex, sec:tuning.
+%  predicao: a menor em n = 1000 com componentes nao homogeneas, pior que os splines nas suaves ->
+%     ms-5-simulation.tex, Prediction, Table tab:sim-pred; Londres: empata com t_min,
+%     \numAppBehindOnese% atras com t_1se -> ms-6-application.tex, sec:app-pred, Table tab:app-pred.
+%  Sem custo no resumo: so vale com muitos blocos (R4), e a frase com a qualificacao vai ao §1.
+\renewcommand{\baselinestretch}{2}
+
+\markright{ \hbox{\footnotesize\rm Statistica Sinica
+  }\hfill\\[-13pt]
+  \hbox{\footnotesize\rm
+  }\hfill }
+
+\markboth{\hfill{\footnotesize\rm AUTHOR(S)} \hfill}
+{\hfill {\footnotesize\rm WAVELET ADDITIVE FUNCTIONAL COEFFICIENTS} \hfill}
+
+\renewcommand{\thefootnote}{}
+$\ $\par
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\fontsize{12}{14pt plus.8pt minus .6pt}\selectfont \vspace{0.8pc}
+\centerline{\large\bf SPARSE WAVELET ESTIMATION OF}
+\vspace{2pt}
+\centerline{\large\bf ADDITIVE FUNCTIONAL COEFFICIENTS}
+\vspace{.4cm}
+\centerline{Author(s)}
+\vspace{.4cm}
+\centerline{\it Affiliation(s)}
+\vspace{.55cm} \fontsize{9}{11.5pt plus.8pt minus.6pt}\selectfont
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{quotation}
+\noindent {\it Abstract:}
+A coefficient that varies with several modulators may be smooth along one
+and abrupt along another, and which modulators act on which coefficients matters. We make each coefficient
+additive in the modulators, expand each component in a periodized wavelet
+basis, and fit all components by one block lasso, with unpenalized constant
+terms and chunks of order $\log n$. The Gram matrix of this product design is
+bounded below without assuming covariates and modulators independent, which
+gives an oracle inequality without a compatibility condition; inside an
+explicit window of resolutions the estimator attains the rate of nonlinear
+wavelet approximation, also for effective smoothness one half or less, and
+the rate is minimax when the Besov integrability index is at least two. A threshold on the norms
+of the fitted components recovers the structure and keeps the rate; applied to
+competing estimators, it shows that which recovers the structure best
+depends on the rule that sets it. In simulations it predicts best in the two
+core cells with inhomogeneous components at $n = 1000$ and worse than
+penalized splines on smooth ones; on air pollution data it predicts
+as well as the best spline under one rule and \numAppBehindOnese\% worse under
+the other.
+
+\vspace{9pt}
+\noindent {\it Key words and phrases:}
+Additive coefficient model, Besov space, group lasso, oracle inequality,
+thresholding, varying coefficient model, wavelets.
+\par
+\end{quotation}\par
+
+\def\thefigure{\arabic{figure}}
+\def\thetable{\arabic{table}}
+
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+% o contador de equacoes do template nao reinicia por secao, o que produzia
+% "(3.6)" logo depois de "(2.5)"; o \numberwithin reinicia.
+\numberwithin{equation}{section}
+
+\fontsize{12}{14pt plus.8pt minus .6pt}\selectfont
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

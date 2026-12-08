@@ -112,7 +112,8 @@ add("numAppNineRemlLoss", nine4("gam.reml", "four.gam.reml"),
 ## ---- §6: o tempo por ajuste (D152) ----------------------------------------------------
 f <- "wafc-studies/results/application/tables/time-marylebone.csv"
 tim <- rd(f)
-for (z in list(c("Wafc", "wafc9.1se"), c("GamCv", "gam9.cv"))) {
+## E12.2h (D170): o gam.reml de nove blocos, para a frase de custo do §1
+for (z in list(c("Wafc", "wafc9.1se"), c("GamCv", "gam9.cv"), c("GamReml", "gam9.reml"))) {
   s <- tim[["seconds"]][tim[["row"]] == z[2L]]
   stopifnot(length(s) == 3L)
   add(paste0("numAppTime", z[1L]),
@@ -280,6 +281,179 @@ add("numSimTimeRemlHigh", fx(max(gt), 0L), paste(fs, "maior time_median do gam.r
 add("numSimTimeRemlMixed", fx(tm("mixed", "gam.reml"), 0L), paste(fs, "gam.reml, mixed 1000"))
 add("numSimTimeRemlLarge", fx(tm("scale", "gam.reml"), 0L),
     "results/tables/scale/summary.csv, gam.reml, n = 1000")
+
+## ---- supp S9: a simulacao, detalhes (E12.2g2) ---------------------------------------
+local({
+  fc <- "results/tables/core/replicates.csv"
+  fs <- "results/tables/core/summary.csv"
+  reps <- rd(fc)
+  reps <- reps[is.na(reps[["error"]]) | reps[["error"]] == "", ]
+  summ <- rd(fs)
+  arm <- rbind(rd("results/tables/arms/summary.csv"), rd("results/tables/scale/summary.csv"))
+  cells <- c("smooth", "uneven", "inhomogeneous", "mixed", "null")
+  ns <- c(250, 500, 1000, 2000)
+  s <- function(cell, n, method, col, d = summ) {
+    one(d[d[["cell"]] == cell & d[["n"]] == n & d[["method"]] == method, col])
+  }
+  ## media sobre as replicas da razao pareada de rmse_f (a sobre b)
+  mr <- function(cell, n, a, b) {
+    A <- reps[reps[["cell"]] == cell & reps[["n"]] == n & reps[["method"]] == a, ]
+    B <- reps[reps[["cell"]] == cell & reps[["n"]] == n & reps[["method"]] == b, ]
+    r <- A[["rmse_f"]] / B[["rmse_f"]][match(A[["rep"]], B[["rep"]])]
+    stopifnot(length(r) == 100L, !anyNA(r))
+    mean(r)
+  }
+  pc <- function(x) fx(100 * x, 0L)
+  nm <- function(k) paste0("numSupSim", k)
+
+  ## predicao e estrutura
+  gi <- vapply(c(250, 500), function(n) mr("inhomogeneous", n, "wafc.cv1se", "gam.gcv") - 1, 0)
+  stopifnot(identical(pc(gi[1L]), pc(gi[2L])))
+  add(nm("GcvInh"), pc(gi[1L]), paste(fc, "wafc.cv1se/gam.gcv - 1, inhomogeneous, n = 250 e 500"))
+  add(nm("RemlMixSmall"), pc(mr("mixed", 250, "wafc.cv1se", "gam.reml") - 1),
+      paste(fc, "wafc.cv1se/gam.reml - 1, mixed, n = 250"))
+  for (k in list(c("Inh", "inhomogeneous"), c("Mix", "mixed"))) {
+    add(nm(paste0("Exact", k[1L], "Small")), pc(s(k[2L], 250, "wafc.cv1se", "exact_support")),
+        paste(fs, "exact_support, wafc.cv1se, n = 250,", k[2L]))
+    add(nm(paste0("Exact", k[1L], "SmallMin")), pc(s(k[2L], 250, "wafc.cv", "exact_support")),
+        paste(fs, "exact_support, wafc.cv, n = 250,", k[2L]))
+  }
+  add(nm("LassoExactMix"), pc(s("mixed", 500, "lasso.cv1se", "exact_support")),
+      paste(fs, "exact_support, lasso.cv1se, mixed 500"))
+  add(nm("WafcExactMix"), pc(s("mixed", 500, "wafc.cv1se", "exact_support")),
+      paste(fs, "exact_support, wafc.cv1se, mixed 500"))
+  lr <- sapply(cells, function(cl) vapply(ns, function(n) mr(cl, n, "lasso.cv1se", "wafc.cv1se"), 0))
+  im <- lr[, c("inhomogeneous", "mixed")]
+  stopifnot(all(im > 1), all(lr[, "uneven"] > 1), lr[1L, "smooth"] < 1)
+  add(nm("LassoInhMixLow"), pc(min(im) - 1), paste(fc, "lasso.cv1se/wafc - 1, minimo, inh e mixed"))
+  add(nm("LassoInhMixHigh"), pc(max(im) - 1), paste(fc, "idem, maximo"))
+  add(nm("LassoUnevenLow"), pc(min(lr[, "uneven"]) - 1), paste(fc, "idem, uneven, minimo"))
+  add(nm("LassoUnevenHigh"), pc(max(lr[, "uneven"]) - 1), paste(fc, "idem, uneven, maximo"))
+  add(nm("LassoNull"), pc(max(abs(lr[, "null"] - 1))), paste(fc, "idem, null, maximo em modulo"))
+  add(nm("LassoSmoothSmall"), pc(1 - lr[1L, "smooth"]), paste(fc, "1 - lasso/wafc, smooth 250"))
+  add(nm("LassoSmoothRest"), pc(max(abs(lr[-1L, "smooth"] - 1))),
+      paste(fc, "idem, smooth, n > 250, maximo em modulo"))
+
+  ## inclinacoes
+  f <- "results/tables/core/slopes.csv"
+  sl <- rd(f)
+  sg <- function(m) vapply(cells, function(cl) {
+    -one(sl[["slope_mse_f"]][sl[["cell"]] == cl & sl[["method"]] == m])
+  }, 0)
+  w <- sg("wafc.cv1se")
+  rough <- w[c("inhomogeneous", "mixed")]
+  smooth <- w[c("smooth", "uneven", "null")]
+  stopifnot(identical(fx(min(rough), 2L), fx(max(rough), 2L)))
+  add(nm("SlopeRough"), fx(mean(rough), 2L), paste(f, "wafc.cv1se, inh e mixed (iguais a 2 casas)"))
+  add(nm("SlopeSmoothLow"), fx(min(smooth), 2L), paste(f, "wafc.cv1se, demais, menor"))
+  add(nm("SlopeSmoothHigh"), fx(max(smooth), 2L), paste(f, "idem, maior"))
+  add(nm("SlopeOracle"), fx(max(abs(w - sg("oracle"))), 2L),
+      paste(f, "maior |wafc.cv1se - oracle|"))
+
+  ## ajuste e tempo (E4.4)
+  grid <- expand.grid(cell = cells, n = ns, stringsAsFactors = FALSE)
+  top <- mapply(s, grid[["cell"]], grid[["n"]], MoreArgs = list(method = "wafc.cv1se", col = "top_fraction"))
+  add(nm("TopWafc"), pc(max(top)), paste(fs, "top_fraction maximo, wafc.cv1se"))
+  add(nm("TopGcv"), pc(min(vapply(c(500, 1000, 2000), s, 0, cell = "inhomogeneous",
+                                  method = "gam.gcv", col = "top_fraction"))),
+      paste(fs, "top_fraction minimo, gam.gcv, inhomogeneous, n >= 500"))
+  tr <- function(cl, n) s(cl, n, "gam.reml", "top_fraction")
+  add(nm("TopRemlInhMid"), pc(tr("inhomogeneous", 500)), paste(fs, "top gam.reml inh 500"))
+  add(nm("TopRemlMixMid"), pc(tr("mixed", 500)), paste(fs, "top gam.reml mixed 500"))
+  add(nm("TopRemlInhLarge"), pc(tr("inhomogeneous", 1000)), paste(fs, "top gam.reml inh 1000"))
+  add(nm("TopRemlMixLarge"), pc(tr("mixed", 1000)), paste(fs, "top gam.reml mixed 1000"))
+  stopifnot(tr("inhomogeneous", 2000) == 1, tr("mixed", 2000) == 1)  # "every replicate"
+  tm <- function(n, m, cl = cells) vapply(cl, s, 0, n = n, method = m, col = "time_median")
+  sec <- function(x) fx(x, 0L)
+  add(nm("TimeWafcSmallLow"), sec(min(tm(250, "wafc.cv1se"))), paste(fs, "time_median wafc 250, menor"))
+  add(nm("TimeWafcSmallHigh"), sec(max(tm(250, "wafc.cv1se"))), paste(fs, "idem, maior"))
+  add(nm("TimeWafcBigLow"), sec(min(tm(2000, "wafc.cv1se"))), paste(fs, "time_median wafc 2000, menor"))
+  add(nm("TimeWafcBigHigh"), sec(max(tm(2000, "wafc.cv1se"))), paste(fs, "idem, maior"))
+  tr2 <- tm(2000, "gam.reml")
+  stopifnot(names(which.max(tr2)) == "mixed")
+  add(nm("TimeRemlBig"), sec(max(tr2)), paste(fs, "time_median gam.reml 2000, maior (mixed)"))
+  tg <- tm(2000, "gam.gcv", setdiff(cells, "mixed"))
+  add(nm("TimeGcvBigLow"), sec(min(tg)), paste(fs, "time_median gam.gcv 2000, menor"))
+  add(nm("TimeGcvBigHigh"), sec(max(tg)), paste(fs, "idem, maior"))
+
+  ## o limiar comum (100 replicas)
+  f <- "wafc-studies/outputs/e116-g1/structure.csv"
+  st <- rd(f)
+  gv <- function(cl, m, col) one(st[st[["cell"]] == cl & st[["method"]] == m, col])
+  add(nm("McpDrop"), fx(floor(10 * min(st[["fn"]][st[["method"]] == "bsgl.mcp"])) / 10, 1L),
+      paste(f, "piso do menor fn do bsgl.mcp"))
+  add(nm("MixOneReml"), fx(gv("mixed.snr1", "gam.reml.cv1se", "rmse"), 3L),
+      paste(f, "rmse, mixed.snr1, gam.reml.cv1se"))
+  add(nm("MixOneWafc"), fx(gv("mixed.snr1", "wafc.g1.cv1se", "rmse"), 3L),
+      paste(f, "rmse, mixed.snr1, wafc.g1.cv1se"))
+
+  ## o gam.ad
+  f <- "wafc-studies/outputs/e116-g4/ratios.csv"
+  g4 <- rd(f)
+  adsum <- rd("wafc-studies/outputs/e116-g4/tables/summary.csv")
+  files <- list.files(src("wafc-studies/outputs/e116-g4/status"), "\\.csv$", full.names = TRUE)
+  timeout <- sum(vapply(files, function(x) any(grepl(",timeout,", readLines(x, warn = FALSE))), TRUE))
+  nofit <- sum(adsum[["failed"]])
+  stopifnot(sum(g4[["failed"]]) - timeout - nofit == 1L, sum(g4[["fits"]] + g4[["failed"]]) == 500L)
+  add(nm("AdFails"), sprintf("%d", as.integer(sum(g4[["failed"]]))), paste(f, "soma de failed"))
+  add(nm("AdTimeout"), sprintf("%d", as.integer(timeout)), "e116-g4/status, arquivos com timeout")
+  add(nm("AdNoDim"), sprintf("%d", as.integer(nofit)), "e116-g4/tables/summary.csv, soma de failed")
+  gk <- rd("wafc-studies/outputs/e116-g4/tables/gam_k.csv")
+  gk <- gk[gk[["cell"]] == "mixed" & gk[["n"]] == 500, ]
+  bad <- !is.na(gk[["error"]]) & gk[["error"]] != "" & gk[["k"]] != 5 &
+    !grepl("^not fitted", gk[["error"]])
+  ad <- rd("wafc-studies/outputs/e116-g4/tables/replicates.csv")
+  ad <- ad[(is.na(ad[["error"]]) | ad[["error"]] == "") & ad[["cell"]] == "mixed" & ad[["n"]] == 500, ]
+  wm <- reps[reps[["cell"]] == "mixed" & reps[["n"]] == 500 & reps[["method"]] == "wafc.cv1se", ]
+  r <- wm[["rmse_f"]][match(ad[["rep"]], wm[["rep"]])] / ad[["rmse_f"]]
+  clean <- !ad[["rep"]] %in% gk[["rep"]][bad]
+  add(nm("AdCleanRatio"), fx(mean(r[clean]), 3L), "e116-g4/tables, mixed 500, sem k > 5 falho")
+  add(nm("AdCleanCount"), sprintf("%d", sum(clean)), "idem, replicas")
+  add(nm("AdDirtyRatio"), fx(mean(r[!clean]), 3L), "e116-g4/tables, mixed 500, com k > 5 falho")
+  top <- vapply(seq_len(nrow(g4)), function(i) {
+    one(adsum[["top_fraction"]][adsum[["cell"]] == g4[["cell"]][i] & adsum[["n"]] == g4[["n"]][i]])
+  }, 0)
+  add(nm("AdTop"), fx(floor(100 * min(top)), 0L), "e116-g4/tables/summary.csv, menor top_fraction (piso)")
+
+  ## os remedios de 30 replicas
+  f <- "wafc/cache/e92c/g2.csv"
+  g2 <- rd(f)
+  v <- function(m, cl, n, col) one(g2[g2[["method"]] == m & g2[["cell"]] == cl & g2[["n"]] == n, col])
+  add(nm("IntTrendMid"), fx(v("wafc.int.cv1se", "trend", 500, "ratio"), 2L),
+      paste(f, "ratio, wafc.int, trend 500"))
+  add(nm("IntTrendLarge"), fx(v("wafc.int.cv1se", "trend", 1000, "ratio"), 2L),
+      paste(f, "ratio, wafc.int, trend 1000"))
+  il <- g2[["vsper"]][g2[["method"]] == "wafc.int.cv1se" & g2[["cell"]] %in% c("smooth", "uneven", "null")]
+  add(nm("IntLoss"), pc(max(il) - 1), paste(f, "100 (max vsper - 1), wafc.int, smooth, uneven, null"))
+  pl <- g2[["vsper"]][g2[["method"]] == "wafc.poly2.cv1se" &
+                        g2[["cell"]] %in% c("smooth", "uneven", "inhomogeneous", "mixed", "null")]
+  add(nm("PolyLoss"), pc(max(pl) - 1), paste(f, "100 (max vsper - 1), wafc.poly2, celulas periodicas"))
+
+  ## VCBART
+  vr <- function(d, cl, n) {
+    s(cl, n, "vcbart", "rmse_f_mean", d) / s(cl, n, "wafc.cv1se", "rmse_f_mean", d)
+  }
+  add(nm("VcWeakInh"), pc(1 - vr(arm, "inhomogeneous.snr1", 1000)), paste(fs, "1 - V/W, inh.snr1"))
+  add(nm("VcWeakMix"), pc(1 - vr(arm, "mixed.snr1", 1000)), paste(fs, "1 - V/W, mixed.snr1"))
+  core_r <- function(cl) vapply(ns, function(n) vr(summ, cl, n), 0)
+  rough <- c(core_r("inhomogeneous"), core_r("mixed"),
+             vapply(c("inhomogeneous.urho", "inhomogeneous.xu", "mixed.urho", "mixed.xu", "scale"),
+                    vr, 0, d = arm, n = 1000))
+  sm <- c(core_r("smooth"), core_r("uneven"))
+  nl <- core_r("null")
+  stopifnot(all(rough > 1), all(sm > 1), all(nl > 1))
+  src_v <- "results/tables/{core,arms,scale}/summary.csv, V/W"
+  add(nm("VcRoughLow"), pc(min(rough) - 1), paste(src_v, "inh, mixed e bracos sem snr1, scale, menor"))
+  add(nm("VcRoughHigh"), pc(max(rough) - 1), paste(src_v, "idem, maior"))
+  add(nm("VcSmoothLow"), pc(min(sm) - 1), paste(src_v, "smooth e uneven, menor"))
+  add(nm("VcSmoothHigh"), pc(max(sm) - 1), paste(src_v, "idem, maior"))
+  add(nm("VcNullLow"), fx(min(nl), 1L), paste(src_v, "null, menor"))
+  add(nm("VcNullHigh"), fx(max(nl), 1L), paste(src_v, "null, maior"))
+  add(nm("VcTimeSmallLow"), sec(min(tm(250, "vcbart"))), paste(fs, "time_median vcbart 250, menor"))
+  add(nm("VcTimeSmallHigh"), sec(max(tm(250, "vcbart"))), paste(fs, "idem, maior"))
+  add(nm("VcTimeBigLow"), sec(min(tm(2000, "vcbart"))), paste(fs, "time_median vcbart 2000, menor"))
+  add(nm("VcTimeBigHigh"), sec(max(tm(2000, "vcbart"))), paste(fs, "idem, maior"))
+})
 
 ## ---- escrita --------------------------------------------------------------------------
 numbers_tex <- c(

@@ -62,7 +62,8 @@ although the street canyon suggested both, and leaves \texttt{nox:doy},
 \texttt{ws:hr} and \texttt{ws:doy} undecided. On the whole sample it sets
 \texttt{nox:doy} and \texttt{ws:hr} to zero, which both thresholded splines
 keep. Under $t_{\min}$ the thresholded cross-validated spline reaches the
-structure of the WAFC. The slope along the day of the year is kept in \numAppNoxDoyKeptWafc, \numAppNoxDoyKeptGamCv{}
+% E12.2h (D170): "under the same rule"; pela Tabela 4, as duas com t_min mantem os mesmos 8 blocos.
+structure of the WAFC under the same rule. The slope along the day of the year is kept in \numAppNoxDoyKeptWafc, \numAppNoxDoyKeptGamCv{}
 and \numAppNoxDoyKeptGamReml{} of the \numPartitions{} partitions by the WAFC and by the cross-validated and the
 REML splines, undecided in the first two.
 % D153 diz "instavel nos tres"; pelo criterio congelado (>= 18 de 20) o 19 do gam.reml e

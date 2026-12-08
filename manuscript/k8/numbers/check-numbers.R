@@ -36,6 +36,9 @@ for (k in names(numbers)) {
 ## Excecoes: constantes matematicas, literatura, nomes e o desenho fixado antes dos ajustes
 ## (desenho-E11.2c.md) ou os padroes do software.
 allow <- list(
+  ## E12.2h: o rosto (o \vspace e o corpo da fonte do template) e o n do desenho da §5
+  "ms-0-front.tex" = c("0.8", "11.5", "1000"),
+  "ms-1-introduction.tex" = c("500", "1000", "2000"),        # o n do desenho da §5
   "ms-2-model.tex" = "1993",                             # chave de citacao
   "ms-3-theory.tex" = "1000",                            # o n do exemplo (rem:wide)
   "ms-4-computation.tex" = c("5000", "1000"),            # regra do motor auto (D133)
@@ -45,6 +48,7 @@ allow <- list(
                             "3 of 16", "6 of 24", "0.9"),
   ## Carslaw 2005 (10% antes de 2002); o desenho (periodo, 30%); a unidade (100 ppb)
   "ms-6-application.tex" = c("10\\%", "30\\%", "100", "1998", "2002", "2004"),
+  "ms-7-discussion.tex" = c("500", "1000", "2000"),        # o n do desenho da §5 (E12.2i)
   "ms-8-back.tex" = c("2026", "4.0", "1.7"),             # atribuicao, licenca, \bibhang
   "supp-0-front.tex" = "11.5",                           # corpo da fonte
   "supp-S01-notation-objects.tex" = "2.3",               # secao do artigo
@@ -52,7 +56,13 @@ allow <- list(
   "supp-S03-approximation-wavelet-spaces.tex" = "1993",
   "supp-S05-oracle-inequality.tex" = c("1.6", "120", "192"),
   "supp-S06-rates.tex" = c("0.146", "120", "192", "384", "1.6", "3.2"),  # e equacoes do artigo
-  "supp-S07-recovery-block-structure-thresholding.tex" = c("256", "512"))
+  "supp-S07-recovery-block-structure-thresholding.tex" = c("256", "512"),
+  ## S9: o desenho (wafc/R/dgp.R, wafc-studies/config/), as grades e os padroes dos metodos,
+  ## a referencia do VCBART (D121)
+  "supp-S09-simulation.tex" = c(
+    "1.4", "0.4", "0.40", "0.10", "0.8", "0.72", "0.018", "3.5", "0.08", "0.92", "1.5", "0.5",
+    "0.62", "0.1", "2.3", "20261006", "2000", "1000", "500", "250", "256", "255", "249", "120",
+    "160", "240", "100", "6120", "10900", "2026", "281", "308", "5\\%", "95\\%"))
 res <- hits(paste0("\\d+ of (the )?\\d+|\\d+\\.\\d+(\\\\%)?|\\d+,\\d{3}|\\d+\\\\%|(?<![\\d{])\\d{3,}"))
 ## fora: enderecos, DOI e localizadores de citacao ou de resultado (S3.1, Section~3.6)
 for (i in seq_len(NROW(res))) {

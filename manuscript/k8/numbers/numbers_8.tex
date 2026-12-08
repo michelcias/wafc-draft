@@ -59,6 +59,8 @@
 \newcommand{\numAppTimeWafc}{4.98}
 % wafc-studies/results/application/tables/time-marylebone.csv, mediana de seconds, gam9.cv
 \newcommand{\numAppTimeGamCv}{9.38}
+% wafc-studies/results/application/tables/time-marylebone.csv, mediana de seconds, gam9.reml
+\newcommand{\numAppTimeGamReml}{3.53}
 % wafc-studies/results/application/tables/prediction-beijing.heat.csv razao ao melhor spline, menor
 \newcommand{\numBeijingBehindLow}{2.2}
 % wafc-studies/results/application/tables/prediction-beijing.heat.csv razao ao melhor spline, maior
@@ -129,3 +131,119 @@
 \newcommand{\numSimTimeRemlMixed}{430}
 % results/tables/scale/summary.csv, gam.reml, n = 1000
 \newcommand{\numSimTimeRemlLarge}{440}
+% results/tables/core/replicates.csv wafc.cv1se/gam.gcv - 1, inhomogeneous, n = 250 e 500
+\newcommand{\numSupSimGcvInh}{6}
+% results/tables/core/replicates.csv wafc.cv1se/gam.reml - 1, mixed, n = 250
+\newcommand{\numSupSimRemlMixSmall}{1}
+% results/tables/core/summary.csv exact_support, wafc.cv1se, n = 250, inhomogeneous
+\newcommand{\numSupSimExactInhSmall}{36}
+% results/tables/core/summary.csv exact_support, wafc.cv, n = 250, inhomogeneous
+\newcommand{\numSupSimExactInhSmallMin}{55}
+% results/tables/core/summary.csv exact_support, wafc.cv1se, n = 250, mixed
+\newcommand{\numSupSimExactMixSmall}{25}
+% results/tables/core/summary.csv exact_support, wafc.cv, n = 250, mixed
+\newcommand{\numSupSimExactMixSmallMin}{39}
+% results/tables/core/summary.csv exact_support, lasso.cv1se, mixed 500
+\newcommand{\numSupSimLassoExactMix}{69}
+% results/tables/core/summary.csv exact_support, wafc.cv1se, mixed 500
+\newcommand{\numSupSimWafcExactMix}{84}
+% results/tables/core/replicates.csv lasso.cv1se/wafc - 1, minimo, inh e mixed
+\newcommand{\numSupSimLassoInhMixLow}{3}
+% results/tables/core/replicates.csv idem, maximo
+\newcommand{\numSupSimLassoInhMixHigh}{11}
+% results/tables/core/replicates.csv idem, uneven, minimo
+\newcommand{\numSupSimLassoUnevenLow}{2}
+% results/tables/core/replicates.csv idem, uneven, maximo
+\newcommand{\numSupSimLassoUnevenHigh}{6}
+% results/tables/core/replicates.csv idem, null, maximo em modulo
+\newcommand{\numSupSimLassoNull}{2}
+% results/tables/core/replicates.csv 1 - lasso/wafc, smooth 250
+\newcommand{\numSupSimLassoSmoothSmall}{6}
+% results/tables/core/replicates.csv idem, smooth, n > 250, maximo em modulo
+\newcommand{\numSupSimLassoSmoothRest}{5}
+% results/tables/core/slopes.csv wafc.cv1se, inh e mixed (iguais a 2 casas)
+\newcommand{\numSupSimSlopeRough}{0.71}
+% results/tables/core/slopes.csv wafc.cv1se, demais, menor
+\newcommand{\numSupSimSlopeSmoothLow}{0.95}
+% results/tables/core/slopes.csv idem, maior
+\newcommand{\numSupSimSlopeSmoothHigh}{1.04}
+% results/tables/core/slopes.csv maior |wafc.cv1se - oracle|
+\newcommand{\numSupSimSlopeOracle}{0.06}
+% results/tables/core/summary.csv top_fraction maximo, wafc.cv1se
+\newcommand{\numSupSimTopWafc}{24}
+% results/tables/core/summary.csv top_fraction minimo, gam.gcv, inhomogeneous, n >= 500
+\newcommand{\numSupSimTopGcv}{99}
+% results/tables/core/summary.csv top gam.reml inh 500
+\newcommand{\numSupSimTopRemlInhMid}{71}
+% results/tables/core/summary.csv top gam.reml mixed 500
+\newcommand{\numSupSimTopRemlMixMid}{65}
+% results/tables/core/summary.csv top gam.reml inh 1000
+\newcommand{\numSupSimTopRemlInhLarge}{16}
+% results/tables/core/summary.csv top gam.reml mixed 1000
+\newcommand{\numSupSimTopRemlMixLarge}{97}
+% results/tables/core/summary.csv time_median wafc 250, menor
+\newcommand{\numSupSimTimeWafcSmallLow}{4}
+% results/tables/core/summary.csv idem, maior
+\newcommand{\numSupSimTimeWafcSmallHigh}{10}
+% results/tables/core/summary.csv time_median wafc 2000, menor
+\newcommand{\numSupSimTimeWafcBigLow}{130}
+% results/tables/core/summary.csv idem, maior
+\newcommand{\numSupSimTimeWafcBigHigh}{246}
+% results/tables/core/summary.csv time_median gam.reml 2000, maior (mixed)
+\newcommand{\numSupSimTimeRemlBig}{3806}
+% results/tables/core/summary.csv time_median gam.gcv 2000, menor
+\newcommand{\numSupSimTimeGcvBigLow}{340}
+% results/tables/core/summary.csv idem, maior
+\newcommand{\numSupSimTimeGcvBigHigh}{1007}
+% wafc-studies/outputs/e116-g1/structure.csv piso do menor fn do bsgl.mcp
+\newcommand{\numSupSimMcpDrop}{0.9}
+% wafc-studies/outputs/e116-g1/structure.csv rmse, mixed.snr1, gam.reml.cv1se
+\newcommand{\numSupSimMixOneReml}{1.332}
+% wafc-studies/outputs/e116-g1/structure.csv rmse, mixed.snr1, wafc.g1.cv1se
+\newcommand{\numSupSimMixOneWafc}{1.353}
+% wafc-studies/outputs/e116-g4/ratios.csv soma de failed
+\newcommand{\numSupSimAdFails}{33}
+% e116-g4/status, arquivos com timeout
+\newcommand{\numSupSimAdTimeout}{29}
+% e116-g4/tables/summary.csv, soma de failed
+\newcommand{\numSupSimAdNoDim}{3}
+% e116-g4/tables, mixed 500, sem k > 5 falho
+\newcommand{\numSupSimAdCleanRatio}{1.021}
+% idem, replicas
+\newcommand{\numSupSimAdCleanCount}{17}
+% e116-g4/tables, mixed 500, com k > 5 falho
+\newcommand{\numSupSimAdDirtyRatio}{0.929}
+% e116-g4/tables/summary.csv, menor top_fraction (piso)
+\newcommand{\numSupSimAdTop}{95}
+% wafc/cache/e92c/g2.csv ratio, wafc.int, trend 500
+\newcommand{\numSupSimIntTrendMid}{2.08}
+% wafc/cache/e92c/g2.csv ratio, wafc.int, trend 1000
+\newcommand{\numSupSimIntTrendLarge}{1.76}
+% wafc/cache/e92c/g2.csv 100 (max vsper - 1), wafc.int, smooth, uneven, null
+\newcommand{\numSupSimIntLoss}{32}
+% wafc/cache/e92c/g2.csv 100 (max vsper - 1), wafc.poly2, celulas periodicas
+\newcommand{\numSupSimPolyLoss}{6}
+% results/tables/core/summary.csv 1 - V/W, inh.snr1
+\newcommand{\numSupSimVcWeakInh}{5}
+% results/tables/core/summary.csv 1 - V/W, mixed.snr1
+\newcommand{\numSupSimVcWeakMix}{4}
+% results/tables/{core,arms,scale}/summary.csv, V/W inh, mixed e bracos sem snr1, scale, menor
+\newcommand{\numSupSimVcRoughLow}{2}
+% results/tables/{core,arms,scale}/summary.csv, V/W idem, maior
+\newcommand{\numSupSimVcRoughHigh}{21}
+% results/tables/{core,arms,scale}/summary.csv, V/W smooth e uneven, menor
+\newcommand{\numSupSimVcSmoothLow}{25}
+% results/tables/{core,arms,scale}/summary.csv, V/W idem, maior
+\newcommand{\numSupSimVcSmoothHigh}{85}
+% results/tables/{core,arms,scale}/summary.csv, V/W null, menor
+\newcommand{\numSupSimVcNullLow}{3.5}
+% results/tables/{core,arms,scale}/summary.csv, V/W null, maior
+\newcommand{\numSupSimVcNullHigh}{4.7}
+% results/tables/core/summary.csv time_median vcbart 250, menor
+\newcommand{\numSupSimVcTimeSmallLow}{2}
+% results/tables/core/summary.csv idem, maior
+\newcommand{\numSupSimVcTimeSmallHigh}{4}
+% results/tables/core/summary.csv time_median vcbart 2000, menor
+\newcommand{\numSupSimVcTimeBigLow}{13}
+% results/tables/core/summary.csv idem, maior
+\newcommand{\numSupSimVcTimeBigHigh}{18}
