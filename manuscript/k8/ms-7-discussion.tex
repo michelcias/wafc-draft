@@ -1,43 +1,4 @@
-% RASCUNHO E12.2i (2026-12-07): a §7 (Discussion) da k = 8, pelo esqueleto
-% (docs/esqueleto-k8.md §1, linha 43; D115, D123, D138, D140, D156, D158, D169, D170).
-% Base: manuscript/k7/ms-7-discussion.tex, reescrito. Sem marcacao de cor (D158).
-% Numeros so por macros de numbers/numbers_8.tex; referencias so de k8-skel/refs-keep.txt.
-%
-% Lista de conferencia (afirmacao -> fonte):
-%  (a) competitivo, nao uniformemente melhor -> D115; ms-1-introduction.tex (ultimo paragrafo).
-%  (b) smooth e uneven: splines \numSimSmoothLoss% e \numSimUnevenLoss% a frente em n = 1000 ->
-%      ms-5 §5.3, tab:sim-pred (make-sim.R); componentes infinitamente derivaveis -> ms-5 §5.3.
-%  (c) a quina da cubica periodizada, seff = 3/2 -> ms-5 §5.1 (sec:sim-design); k7/ms-7:15-18.
-%      A base do intervalo erra mais nas celulas smooth, uneven e null, ate \numSupSimIntLoss% ->
-%      supp-S09:292-297.
-%  (d) n = 2000: GAM (REML) a frente na inhomogeneous e na mixed -> ms-5 §5.3.
-%      n <= 500: GAM (GCV) a frente na inhomogeneous -> ms-5 §5.3; supp-S09:197-199 (~\numSupSimGcvInh%).
-%  (e) tendencias: GAM (REML) a frente na trend mesmo com d_P = 2; GAM (GCV) a frente na
-%      trend.inhom -> ms-5 §5.3, tab:sim-trend (Table 3); diario, bloco E11.6 fechada.
-%  (f) mixed 500, replicas sem dimensao que falhe: GAM (adaptive) a frente, \numSimAdCleanRatio ->
-%      ms-5 §5.3; pergunta 129; D123, D168.
-%  (g) razao 1: t_1se descarta blocos ativos; na mixed com razao 1 o gam.reml limiarizado erra menos
-%      -> ms-5 §5.3; supp-S09:254-257 (\numSupSimMixOneReml contra \numSupSimMixOneWafc); D169.
-%  (h) estrutura no modelo maior: WAFC so com t_1se; com t_min o bsgl, \numSimLargeMinExactBsgl%
-%      contra \numSimLargeMinExactWafc% -> ms-5 §5.3, tab:sim-struct; D169(c).
-%  (i) Marylebone: \numAppBehindOnese% atras do gam.cv com t_1se -> ms-6 §6.3, tab:app-pred.
-%      Beijing: \numBeijingBehindLow% a \numBeijingBehindHigh% atras do gam.cv -> ms-6 §6.3;
-%      supp-S10:88-90; D167.
-%  (j) nove blocos: gam.reml \numAppTimeGamReml s contra WAFC \numAppTimeWafc s; custo a favor so
-%      com muitos blocos (16 e 24) -> ms-6 §6.3; ms-1; ms-5 §5.3 (\numSimTimeRemlMixed,
-%      \numSimTimeRemlLarge); D137, D152, D170(f).
-%  (k) limiar sem teoria da escolha: a janela do cor:threshold(iii) depende de constantes
-%      desconhecidas; o Corollary S7.1 precifica qualquer limiar e nao diz qual a regra escolhe ->
-%      ms-3 §3.5 (paragrafos depois do cor:threshold).
-%  (l) p e q crescentes, CONJECTURA: Theorem thm:main exige p, q fixos (ms-3); a cota inferior
-%      tem ordem pq n^{-2s/(2s+1)} (ms-3, apos thm:main; Theorem S6.2); a condicao
-%      pq2^{J_n}log(pq2^{J_n})/n -> 0 e a da Proposition S6.1 (rem:wide); o regime de alta
-%      dimensao de Klopp-Pensky-2015 -> k7/ms-7:32-35. Sem prova: dito "we conjecture".
-%  (m) inferencia e bandas numa frase -> D140; a frequencia de cada bloco nas \numPartitions
-%      particoes -> ms-6 §6.1, tab:app-struct.
-%  (n) taxa com poly em aberto -> D138; ms-3 (ultimo paragrafo de sec:selection, Lemma S8.3);
-%      supp-S08:331-340 (menor autovalor da Gram do bloco de ordem 2^{-J(2d_P-1)}, Proposition S8.1;
-%      "No rate is claimed for the estimator with d_P >= 1").
+% k = 8: rascunho da E12.2i (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Discussion}
 \label{sec:discussion}
 
@@ -47,7 +8,7 @@ penalized splines, its error exceeds that of GAM (REML) by
 \numSimSmoothLoss\% and \numSimUnevenLoss\% at $n = 1000$
 (Table~\ref{tab:sim-pred}); periodization puts a corner in the cubic,
 $\seff = 3/2$, but a basis adapted to the interval errs more there
-(Section~S9). Splines also lead at $n = 2000$,
+(Section~\ref{sec:supp-sim}). Splines also lead at $n = 2000$,
 at $n \le 500$ in the inhomogeneous cell, and on trends, even with the
 polynomial term (Table~\ref{tab:sim-trend}); GAM (adaptive) leads in the
 mixed cell at $n = 500$ when none of its basis dimensions fails. With ratio 1,
@@ -61,15 +22,13 @@ saving in cost appears only with many blocks.
 
 Several questions are open. No theorem covers the rules that choose the
 threshold: the window of Corollary~\ref{cor:threshold} depends on unknown
-constants. The numbers of covariates and modulators are fixed; we conjecture
-that the rate of Theorem~\ref{thm:main}, times the factor $pq$ of the lower
-bound, holds when they grow so that
-$pq2^{J_n}\log(pq2^{J_n})/n \to 0$, as in the high dimensional regime of
-\citet{Klopp-Pensky-2015}, which would require the bound of
-Proposition~\ref{prop:gram} uniformly in $p$ and $q$. The fit gives no
+constants. The numbers of covariates and modulators are fixed; letting them
+grow with $n$, as in the high dimensional regime of
+\citet{Klopp-Pensky-2015}, would require the bound of
+Proposition~\ref{prop:gram} uniformly over the active blocks. The fit gives no
 confidence bands, and inference after the selection of blocks is a separate
 problem; the application reports instead how often each block is kept. Finally, with the polynomial term the smallest eigenvalue of the Gram
-matrix of a block decays with the resolution (Section~S8), and a rate for the
+matrix of a block decays with the resolution (Section~\ref{sec:supp-poly}), and a rate for the
 estimator with it is open.
 
 

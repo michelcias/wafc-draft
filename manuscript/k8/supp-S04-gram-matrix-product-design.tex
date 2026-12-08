@@ -1,7 +1,6 @@
-% RASCUNHO E12.2f (2026-12-07): S4 da k = 8, de manuscript/k7/supp-S04-gram-matrix-product-design.tex.
-% Renumeracao e enunciados que descem do corpo; provas sem mudanca de conteudo.
-% Sem marcacao de cor (D158); a revisao contra a k = 7 sai do latexdiff.
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{The Gram matrix of the product design}
+\label{sec:supp-gram}
 \setcounter{equation}{0}
 
 Recall $\bPsi(u) \in \R^{K}$, $K = 1+q\NJ$, the vector that collects the
@@ -9,7 +8,7 @@ constant and the wavelets of the $q$ modulators, and the identity
 $\bZ = \Pi\{\bX \otimes \bPsi(\bU)\}$, where $\Pi$ is the fixed permutation
 that moves the $p$ entries $X_{\cv}\cdot 1$ to the front. Since $\Pi$ is
 orthogonal, every statement about eigenvalues is invariant to the column
-order. Assumption 4 also gives a constant $C_\psi$, depending only on the
+order. Assumption~\ref{ass:basis} also gives a constant $C_\psi$, depending only on the
 family, with
 \begin{equation}
   \label{eq:pointwise}
@@ -21,7 +20,7 @@ $\norm{\wav{\lev}{\tsl}}_{\infty} = 2^{\lev/2}\norm{\psi}_{\infty}$, so the
 left side is at most
 $L\norm{\psi}^2_{\infty}\sum_{\lev<J}2^{\lev} \le L\norm{\psi}^2_{\infty}2^J$.
 
-\subsection*{Proof of Proposition 2}
+\subsection*{Proof of Proposition~\ref{prop:gram}}
 
 \emph{Part (i), the modulators.} For $a \in \R^{K}$ write
 $h_a(u) = a\T\bPsi(u) = a_0 + \sum_{\md}h_{a,\md}(u_{\md})$ with
@@ -32,7 +31,7 @@ periodized system, and across coordinates
 $\int\wav{\lev}{\tsl}(u_{\md})\wav{\lev'}{\tsl'}(u_{\md'})\,du =
 \int_0^1\wav{\lev}{\tsl}\int_0^1\wav{\lev'}{\tsl'} = 0$ for
 $\md \ne \md'$, because every wavelet integrates to zero. Hence
-$\int_{[0,1]^q}h_a^2 = \norm{a}_2^2$ and, by Assumption 3,
+$\int_{[0,1]^q}h_a^2 = \norm{a}_2^2$ and, by Assumption~\ref{ass:U},
 $c_U\norm{a}_2^2 \le \E\{h_a(\bU)^2\} \le C_U\norm{a}_2^2$, which is the claim
 since $a\T\Gram_{\bPsi}a = \E\{h_a(\bU)^2\}$.
 
@@ -45,7 +44,7 @@ By the tower property,
   = \E\bigl[\{\bX\T\Delta\bPsi(\bU)\}^2\bigr]
   = \E\bigl[\bPsi(\bU)\T\Delta\T\,\E(\bX\bX\T\mid\bU)\,\Delta\bPsi(\bU)\bigr].
 \]
-Assumption 2 bounds the inner quadratic form between
+Assumption~\ref{ass:X} bounds the inner quadratic form between
 $\kappa_1\norm{\Delta\bPsi(\bU)}_2^2$ and $\kappa_2\norm{\Delta\bPsi(\bU)}_2^2$
 almost surely, and
 $\E\norm{\Delta\bPsi(\bU)}_2^2 = \delta\T(I_p\otimes\Gram_{\bPsi})\delta$ lies
@@ -88,12 +87,12 @@ $\compat^2(S;\Gramhat) \ge \gamma/2$ for every support, by
 
 \begin{remark}[What the two assumptions exclude]
 \label{rem:excl}
-Assumption 2 fails exactly when a nontrivial linear combination of the linear
+Assumption~\ref{ass:X} fails exactly when a nontrivial linear combination of the linear
 covariates is almost surely a function of the modulators on a set of positive
 probability; in the canonical case $X_1\equiv1$ and $X_2 = h(U_1)$ the
 conditional second moment matrix has rank one and the population Gram matrix
 degenerates as $J$ grows, because $h(u_1)\wav{\lev}{\tsl}(u_1)$ is approached
-by the span of the basis. In Assumption 3 it is the joint density that is
+by the span of the basis. In Assumption~\ref{ass:U} it is the joint density that is
 bounded below: if $U_2 = U_1$ almost surely, both marginals are uniform but
 $\wav{\lev}{\tsl}(U_1)-\wav{\lev}{\tsl}(U_2) \equiv 0$ and
 $\Gram_{\bPsi}$ is singular. Independence between $\bX$ and $\bU$ buys the

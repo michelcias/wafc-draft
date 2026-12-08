@@ -1,5 +1,4 @@
-% RASCUNHO E12.2c (k = 8, Secao 4). Texto final do autor (D158). Sem marcacao de cor.
-% Base: k7/ms-4-computation.tex (D139: sem o lasso coordenado), wafc/R/, D89, D137, D138, D145.
+% k = 8: rascunho da E12.2c (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Computation and Tuning}
 \label{sec:computation}
 
@@ -13,7 +12,8 @@ resolution of a modulator is capped at the integer part of the binary logarithm
 of its number of distinct values. We solve
 \eqref{eq:estimator} by group descent \citep{Breheny-Huang-2015} with the
 \texttt{grpreg} package \citep{Breheny-Miller-grpreg-2026} of R
-\citep{RCoreTeam-2026}, which fits an intercept (the constant term of the constant covariate, if any),
+\citep{RCoreTeam-2026}, which fits an unpenalized intercept (the constant term $\lvl{1}$ when
+$X_{1} \equiv 1$; with no constant covariate, one constant added to \eqref{eq:estimator}),
 standardizes the columns, and orthonormalizes each chunk, so that what it minimizes is
 \[
   (2n)^{-1}\norm{\bY - \Amat\bc - \Bmat\btheta}_{2}^{2}
@@ -21,7 +21,7 @@ standardizes the columns, and orthonormalizes each chunk, so that what it minimi
 \]
 with $Q_{G}$ the Gram matrix of the centered columns of chunk $G$. The level
 $\pen$ is that of \eqref{eq:estimator}; for the factor $Q_{G}^{1/2}$, see
-Remark~S5.2 of the Supplementary Material.
+Remark~\ref{rem:white} of the Supplementary Material.
 
 % wafc/R/fit-gram.R; docs/desenho-E11.3.md; D89, D133, D145.
 Group descent reads the data only through inner products. When $n \ge 5000$ and
@@ -39,7 +39,7 @@ the boundary effect of periodization, the software offers a fixed margin, which
 keeps the data away from the ends at the price of a worse conditioned design,
 and the interval basis \citep{cohen1993wavelets}, which characterizes Besov
 regularity without periodicity \citep[Section~3.9]{Cohen-2003} but adds
-unpenalized coordinates. Neither is the default (Section~S9).
+unpenalized coordinates. Neither is the default (Section~\ref{sec:supp-sim}).
 
 \subsection{Resolution, penalty, and threshold}
 \label{sec:tuning}
@@ -65,4 +65,4 @@ refit after thresholding, and neither rule is covered by a theorem.
 % Opcao poly (D124, D138, D154); numeros na Tabela 3 da §5 e no S9 (D161, D169).
 For components that trend, we recommend the polynomial term of
 Section~\ref{sec:estimator} with $d_P = 2$ (Table~\ref{tab:sim-trend}). Because it
-raises the error on periodic components (Section~S9), the default remains $d_P = 0$.
+raises the error on periodic components (Section~\ref{sec:supp-sim}), the default remains $d_P = 0$.

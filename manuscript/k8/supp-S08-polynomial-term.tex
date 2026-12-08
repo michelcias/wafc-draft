@@ -1,9 +1,6 @@
-% RASCUNHO E12.2f (2026-12-07): S8 da k = 8, o termo polinomial nao penalizado.
-% derivations/10-termo-polinomial.tex: Lemas 18, 19 e 20 e Proposicao 9
-% (numeracao global; no supp, Lemmas S8.1 a S8.3 e Proposition S8.1), com a
-% auditoria E11.1c e a E11.1f como estao, a notacao local de D147 e D155 e a
-% frase de D154. A Proposicao 10 e o Corolario 17 ficam fora (D157, D160).
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{The unpenalized polynomial term}
+\label{sec:supp-poly}
 \setcounter{equation}{0}
 
 % macros locais desta secao (D155)
@@ -17,17 +14,17 @@
 \newcommand{\Gd}{G_{J,\dP}}
 \newcommand{\seam}{\mathrm{seam}}
 
-Section~2.3 of the paper allows each block $(\cv,\md)$ to gain the
+Section~\ref{sec:estimator} of the paper allows each block $(\cv,\md)$ to gain the
 unpenalized columns $X_{\cv}P_{k}(U_{\md})$, $k = 1,\dots,\dP$, and this
 section gives what these columns do to identification and to approximation,
 in a notation that is local to it: $\dP$, $\muPJ$, $\Pz$, $P_{k}$,
 $\Ber{k}$, $\QJ$, $\jmp{a}{\cdot}$, $\Lambda_{r}$, $a_{r}$, $K_{r}$,
 $\vt{r}$, $\nu_{\dP}$, $\kappa_{\dP}$, $M$ and $\Gd$, defined below, are not
 used elsewhere, and several of these letters have other meanings in the other
-sections. The basis is that of Assumption~4 with $N \ge 2$ vanishing moments
+sections. The basis is that of Assumption~\ref{ass:basis} with $N \ge 2$ vanishing moments
 and filter length $L$ ($L = 2N$ for Daubechies' wavelets and Symmlets), and
 we write $\operatorname{supp}\psi = [0,L-1]$, a convention that differs from
-that of Section~S3 by an integer translation, which nothing below sees. As
+that of Section~\ref{sec:supp-approximation} by an integer translation, which nothing below sees. As
 before, $\WJ$ is spanned by the periodized wavelets of levels
 $0 \le \lev < J$, $\VJ = \operatorname{span}\{\mathbf{1}\} \oplus \WJ$, and
 here $\PiJ$ is the orthogonal projection of $L_2[0,1]$ onto $\VJ$ and
@@ -244,7 +241,7 @@ before.
 
 \begin{proposition}[Identification and the Gram matrix of a block]
 \label{prop:gram-poly}
-Let the basis be as in Assumption~4 with $N \ge 2$, and $1 \le \dP \le N-1$.
+Let the basis be as in Assumption~\ref{ass:basis} with $N \ge 2$, and $1 \le \dP \le N-1$.
 Let $\Gd = \int_0^1 b(u)b(u)\T du$, with $b$ the vector of
 $P_{1},\dots,P_{\dP}$ and of the wavelets of level below $J$, the Gram matrix
 of the block in $L_2[0,1]$; let
@@ -259,7 +256,7 @@ Then:
 integral, so that every element of $\Pz\oplus\WJ$ satisfies
 $\int_0^1\gcomp{\cv}{\md} = 0$ with no restriction on the coefficients.
 \item[(ii)] (Independence.) $\Pz\cap\WJ = \{0\}$ for every $J$; hence $\Gd$ is
-positive definite, and the injectivity of Lemma~1 holds with the block
+positive definite, and the injectivity of Lemma~\ref{lem:basis} holds with the block
 \eqref{eq:block-poly}: the map from the coefficients (constant terms,
 polynomial, wavelet) to the regression function is injective in $L_2(P)$, and
 the population Gram matrix $\Gram$ is positive definite.
@@ -281,7 +278,7 @@ $c(\rho) = (\jmp{a}{\rho}/a!)_{a<\dP}$.
 
 \begin{proof}
 \emph{(i).} $\int_0^1P_{k} = \inner{P_{k}}{P_{0}} = 0$ for $k \ge 1$, and
-$\int_0^1\wav{\lev}{\tsl} = 0$ by Lemma~1.
+$\int_0^1\wav{\lev}{\tsl} = 0$ by Lemma~\ref{lem:basis}.
 
 \emph{(ii).} If $\rho + w = 0$ with $\rho\in\Pz$ and $w\in\WJ$, then
 $\rho\in\WJ\subseteq W_{J'}$ for every $J' \ge J$, and $Q_{J'}\rho = 0$. Take
@@ -293,11 +290,11 @@ vanishing is
 $\sum_{a<\dP}c_{a}(\rho)2^{-J'(a+1/2)}\vt{a} = 0$, and
 Lemma~\ref{lem:seam}(iii) gives $c(\rho) = 0$, that is $T_{\dP}(\rho) = 0$, so
 that $\rho = 0$ by Lemma~\ref{lem:bernoulli}, and $w = 0$. The proof of
-Lemma~1 (Section~S2) uses the orthonormality of the wavelets in a single step,
+Lemma~\ref{lem:basis} (Section~\ref{sec:supp-identification}) uses the orthonormality of the wavelets in a single step,
 $\sum(\btheta-\tilde\btheta)_{\lev\tsl}\wav{\lev}{\tsl} = 0 \Rightarrow
 \btheta = \tilde\btheta$, which is linear independence; with the block
 \eqref{eq:block-poly} the same step is what has just been proved, and
-Proposition~1 applies by (i).
+Proposition~\ref{prop:identif} applies by (i).
 
 \emph{(iii).} Since $\{P_{k}\}$ and $\{\wav{\lev}{\tsl}\}$ are orthonormal,
 $\Gd = \bigl[\begin{smallmatrix} I_{\dP} & M\\ M\T & I\end{smallmatrix}\bigr]$,
@@ -349,7 +346,7 @@ constants.
 
 \begin{lemma}[Approximation with the polynomial term]
 \label{lem:approx-poly}
-Let the basis be as in Assumption~4 with $N \ge 2$, let $0 \le \dP \le N-1$,
+Let the basis be as in Assumption~\ref{ass:basis} with $N \ge 2$, let $0 \le \dP \le N-1$,
 let $g : [0,1]\to\R$ have $\int_0^1 g = 0$, and let $2^{J} > L-1$.
 \begin{enumerate}
 \item[(i)] (H\"older, $s > \dP$.) If $g\in C^{s}[0,1]$ with $\dP < s \le N$,
@@ -386,7 +383,7 @@ $1 \le \pi, r \le \infty$ (the Besov indices, not the $\pi_{g}$ of
   E_{J,\dP}(g)^{2} \;\le\; C\,2^{-2J\seff} + C_{\seam}\,2^{-J(2\dP+1)},
   \qquad \seff = s-(1/\pi-1/2)_{+},
 \]
-with $C$ as in Proposition~S3.1 and $C_{\seam}$ as in (i), finite by the
+with $C$ as in Proposition~\ref{prop:periodization} and $C_{\seam}$ as in (i), finite by the
 embedding $\Besov{s}{\pi}{r}[0,1]\subset C^{\dP}[0,1]$, valid for
 $s-1/\pi > \dP$ \citep[Chapter 3]{Triebel-1983} [VERIFICAR the section]. The
 order is $\min(\seff,\dP+1/2)$, and it is $\dP+1/2$ whenever $\pi \le 2$,
@@ -398,7 +395,7 @@ and $\jmp{\dP}{g} \ne 0$,
   \Bigl(\frac{\jmp{\dP}{g}}{\dP!}\Bigr)^{2}\kappa_{\dP}^{2} \;>\; 0,
 \]
 with $\kappa_{\dP}$ of Lemma~\ref{lem:seam}(iii). With $\dP = 0$ it is the
-exact order of Proposition~S3.1, with the constant
+exact order of Proposition~\ref{prop:periodization}, with the constant
 $2\jmp{0}{g}^{2}K_{0}$.
 \end{enumerate}
 \end{lemma}
@@ -424,7 +421,7 @@ $\jmp{a}{h} = 0$ for $a < \dP$, and
 $h^{(\dP)} = g^{(\dP)}-\jmp{\dP-1}{g} = g^{(\dP)}-\int_0^1g^{(\dP)}$;
 Lemma~\ref{lem:seam}(i) with $F = h$ and $n = \dP-1$ (for $\dP = 0$, the
 direct bound $|\theta| \le \norm{g}_{\infty}\norm{\psi}_12^{-\lev/2}$ of the
-proof of Proposition~S3.1) gives
+proof of Proposition~\ref{prop:periodization}) gives
 $\norm{\theta^{\seam}_{\lev}(h)}_{\infty} \le
 (\omega_{\dP}/\dP!)\{(L-1)2^{-\lev}\}^{\dP}\norm{\psi}_12^{-\lev/2}$, and with
 at most $L-1$ coefficients per level the tail is at most
@@ -447,7 +444,7 @@ $2^{\lev}$ per level.
 \emph{(iii).} The seam is that of (i), with
 $\omega_{\dP} \le 2\norm{g^{(\dP)}}_{\infty} < \infty$ by the embedding. The
 interior coefficients of $h$ are those of $g$, and the interior step of the
-proof of Proposition~S3.1 (the extension operator and the characterization of
+proof of Proposition~\ref{prop:periodization} (the extension operator and the characterization of
 $\Besov{s}{\pi}{r}(\R)$, which needs only $N > s$) gives the bound
 $C2^{-2J\seff}$ [VERIFICAR that step].
 

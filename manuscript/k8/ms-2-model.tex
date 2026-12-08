@@ -1,8 +1,4 @@
-% RASCUNHO E12.2a (2026-12-07): o §2 (Model and Wavelet Approximation Space) da k = 8,
-% pelo esqueleto (docs/esqueleto-k8.md §1, §2; D156, D158, D159). Pela RV1 R1 o texto
-% final e do autor. Os enunciados sao os da k = 7 (manuscript/k7/ms-2-model.tex); as
-% mudancas e a lista de conferencia estao em docs/handoff-E12.2a.md.
-% Sem marcacao de cor (D158): a revisao contra a k = 7 sai do latexdiff da E12.4.
+% k = 8: rascunho da E12.2a (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Model and Wavelet Approximation Space}
 \label{sec:model}
 
@@ -38,7 +34,7 @@ components $\gcomp{\cv}{\md} \in L_2[0,1]$ are determined by $f$: the constant t
 uniquely, and each component up to a Lebesgue null set.
 \end{proposition}
 
-Dependence between $\bX$ and $\bU$ is allowed (proofs in Section~S2).
+Dependence between $\bX$ and $\bU$ is allowed (proofs in Section~\ref{sec:supp-identification}).
 
 \subsection{The wavelet \texorpdfstring{approximation space}{approximation space}}
 \label{sec:sieve}
@@ -80,7 +76,7 @@ each block, that matrix is singular with nullity exactly $pq$.
 \end{lemma}
 
 If a component differs at the two ends of $[0,1]$, its projection error
-stalls at order $2^{-J/2}$ in $L_2$ (Proposition~S3.1); the remedies are a
+stalls at order $2^{-J/2}$ in $L_2$ (Proposition~\ref{prop:periodization}); the remedies are a
 rescaling of $\bU$, the interval basis of \citet*{cohen1993wavelets}
 (Section~\ref{sec:computation}), and the polynomial term below.
 
@@ -123,7 +119,7 @@ weights $w_{G}$. The WAFC estimator is
 \end{equation}
 with $\pen > 0$, $b = \bn = \lceil\log n\rceil$ and $w_{G} = |G|^{1/2}$. The ratio
 $\varrho$ of the largest to the smallest weight then has $\varrho^{2} \le 3$
-(Proposition~S5.1), and the constant terms are not penalized. The fitted
+(Proposition~\ref{prop:balanced}), and the constant terms are not penalized. The fitted
 components are
 $\widehat{g}_{\cv\md} = \sum_{\lev,\tsl}
 \widehat{\theta}_{\cv\md,\lev\tsl}\wav{\lev}{\tsl}$, and
@@ -138,6 +134,8 @@ equal weights and penalized constant terms.
 % derivations/10-termo-polinomial.tex, eq. (bloco-poly); d_P de notacao.md §12 (D136, D138, D147, D154).
 For components that trend, each block may gain the unpenalized columns
 $X_{\cv}P_{k}(U_{\md})$, $k = 1,\dots,d_P \le N-1$, with $P_{k}$ the orthonormal
-Legendre polynomial of degree $k$ on $[0,1]$. They are part of the component,
-and the threshold of Section~\ref{sec:selection} removes them with it. The
+Legendre polynomial of degree $k$ on $[0,1]$. These columns keep the centering in
+\eqref{eq:additive} and are linearly independent of the wavelets of the block, so that
+the model stays identified and its population Gram matrix positive definite (Proposition~\ref{prop:gram-poly} of the Supplementary
+Material). They are part of the component, and the threshold of Section~\ref{sec:selection} removes them with it. The
 theory below is for the default, $d_P = 0$.

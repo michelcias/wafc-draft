@@ -1,10 +1,9 @@
-% RASCUNHO E12.2f (2026-12-07): S2 da k = 8, de manuscript/k7/supp-S02-identification-periodized-basis.tex.
-% Renumeracao e enunciados que descem do corpo; provas sem mudanca de conteudo.
-% Sem marcacao de cor (D158); a revisao contra a k = 7 sai do latexdiff.
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Identification and the periodized basis}
+\label{sec:supp-identification}
 \setcounter{equation}{0}
 
-\subsection*{Proof of Proposition 1}
+\subsection*{Proof of Proposition~\ref{prop:identif}}
 
 \emph{Levels and components are determined by the coefficients.} Let $\beta$
 and $\tilde\beta$ be measurable maps from $[0,1]^q$ to $\R^p$ with
@@ -39,17 +38,17 @@ $\delta_{\md}(u_{\md}) = 0$ for almost every $u_{\md}$. \qed
 \label{rem:centering}
 If the centering $\int_0^1 \gcomp{\cv}{\md} = 0$ is replaced by
 $\E\{\gcomp{\cv}{\md}(U_{\md})\} = 0$, the same proof applies under the
-two sided density bound of Assumption 3, since then $L_2[0,1]$ and
+two sided density bound of Assumption~\ref{ass:U}, since then $L_2[0,1]$ and
 $L_2(P_{U_{\md}})$ coincide as sets: the step that uses Fubini's theorem
 yields $\delta_{\md}$ constant almost everywhere, and the constant is its
 mean, which is zero. The two parametrizations are related by
 $\lvl{\cv} \mapsto \lvl{\cv} + \sum_{\md}\E\{\gcomp{\cv}{\md}(U_{\md})\}$, as
-stated in Section 2.1 of the paper. The difference is not cosmetic for the
-estimator: the design of Section 2.3, which omits the constant scaling
+stated in Section~\ref{sec:model-def} of the paper. The difference is not cosmetic for the
+estimator: the design of Section~\ref{sec:estimator}, which omits the constant scaling
 function, estimates the version centered with respect to Lebesgue measure.
 \end{remark}
 
-\subsection*{Proof of Lemma 1}
+\subsection*{Proof of Lemma~\ref{lem:basis}}
 
 \emph{The basis.} The periodization of the scaling function is
 $\phi^{\rm per}_{00}(u) = \sum_{\iota}\phi(u+\iota)$, a finite sum at each $u$
@@ -69,7 +68,7 @@ the set of elements of $\VJ$ with zero integral.
 function almost surely. The functions
 $\beta^J_{\cv}(u) = \lvl{\cv}+\sum_{\md}g^J_{\cv\md}(u_{\md})$, with
 $g^J_{\cv\md} = \sum_{\lev\tsl}\coef{\cv}{\md}{\lev}{\tsl}\wav{\lev}{\tsl}$,
-are measurable and bounded, so the first part of Proposition 1 gives
+are measurable and bounded, so the first part of Proposition~\ref{prop:identif} gives
 $\beta^J_{\cv} = \tilde\beta^J_{\cv}$ almost surely; each $g^J_{\cv\md}$ has
 zero integral by the previous paragraph, so the second part gives
 $\lvl{\cv} = \tilde{c}_{\cv}$ and
@@ -87,7 +86,7 @@ the other lie in the kernel and are linearly independent. There are no others:
 a kernel vector defines
 $\sum_{\cv}X_{\cv}\{a_{\cv} + \sum_{\md}(\alpha_{\cv\md} +
 \sum_{\lev\tsl}a_{\cv\md,\lev\tsl}\wav{\lev}{\tsl}(U_{\md}))\} = 0$ almost
-surely; by Proposition 1 applied to the part with zero integral,
+surely; by Proposition~\ref{prop:identif} applied to the part with zero integral,
 $a_{\cv\md,\lev\tsl} = 0$ and $a_{\cv}+\sum_{\md}\alpha_{\cv\md} = 0$, which
 is the space of dimension $pq$ spanned by those vectors. \qed
 
@@ -102,7 +101,7 @@ do not: the constant is the combination $1 = \sum_{\tsl}\mu_{\tsl}
 $\mu_{\tsl} = \int_0^1\phi^{\rm int}_{\jzero\tsl}$, and the subspace with zero
 integral is $\{\mu\T\alpha = 0\}$. Keeping the $2^{\jzero}$ scaling columns of
 each block unrestricted repeats the constant and makes $\Gram$ singular with
-nullity $pq$, as in the last part of Lemma 1; reparametrizing
+nullity $pq$, as in the last part of Lemma~\ref{lem:basis}; reparametrizing
 $\alpha_{\cv\md} = Q\gamma_{\cv\md}$ with $Q$ an orthonormal basis of
 $\{\mu\T\alpha = 0\}$ restores injectivity, at the price of
 $pq(2^{\jzero}-1)$ unpenalized parameters.

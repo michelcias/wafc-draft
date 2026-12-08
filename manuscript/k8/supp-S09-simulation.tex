@@ -1,23 +1,8 @@
-% RASCUNHO E12.2g2 (2026-12-07): o S9 do supp da k = 8, de
-% manuscript/k7/supp-S09-simulation-study-details-further.tex e do que desceu da §5.2 da k = 7
-% (manuscript/k7/ms-5-simulation.tex:92-198), pelo esqueleto (docs/esqueleto-k8.md §1, §4; D97,
-% D123, D126, D139, D141, D152, D154, D163, D168, D169, pergunta 129). Pela RV1 R1 o texto final
-% e do autor. Sem marcacao de cor (D158).
-% Tabelas: manuscript/k8/tables/make-supp-sim.R (--check confere tambem as afirmacoes sem numero).
-% Macros \numSupSim*: manuscript/k8/numbers/. A supp_8 que juntar ms e supp deve decidir onde
-% entra o numbers_8.tex (aqui, por ora).
-% Conferir:
-%  [ ] o desenho e os metodos contra wafc/R/dgp.R, wafc/R/competitors.R e wafc-studies/config/
-%  [ ] as frases sobre o VCBART (a da k = 7 dizia "menor dos tres" nos dois bracos de razao 1;
-%      na mixed o GAM (REML) erra menos) e a atribuicao a Deshpande et al. (D121; sem entrada
-%      no .bib)
-%  [ ] a pergunta 129 (a mixed 500 do gam.ad) enquanto nao tem resposta
-%  [ ] os numeros historicos da grade do gam.reml em n = 1000 (0,3% e 1,2% da k = 7) sairam
-\input{k8/numbers/numbers_8}
+% k = 8: rascunho da E12.2g2 (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{The simulation study: details and further results}
 \label{sec:supp-sim}
 
-This section completes Section 5 of the paper, in the same order: the design,
+This section completes Section~\ref{sec:simulation} of the paper, in the same order: the design,
 the methods and the measures, and further results.
 
 \subsection*{The design}
@@ -56,7 +41,7 @@ The standard deviation of the error is $s_n(f)/\mathrm{SNR}$, where $s_n(f)$
 is the sample standard deviation of the regression function over the $n$
 observations of the replicate. It depends on the whole sample of covariates
 and modulators, so that the errors, which are Gaussian given the design, are
-not independent across observations as Assumption~1 of the paper requires. In
+not independent across observations as Assumption~\ref{ass:sample} of the paper requires. In
 the null cell, whose regression function has no varying part, the standard
 deviation is fixed at $0.62$. The correlated modulators are
 $U_m = \Phi(Z_m)$, where $(Z_1, \dots, Z_q)$ is a standard Gaussian vector
@@ -203,7 +188,7 @@ $n = 250$ the WAFC recovers the exact structure in only
 \numSupSimExactInhSmall\% and \numSupSimExactMixSmall\% of the replicates of the
 inhomogeneous and mixed cells with $t_{\rm 1se}$, and in
 \numSupSimExactInhSmallMin\% and \numSupSimExactMixSmallMin\% with $t_{\min}$.
-Figure~\ref{fig:sim-bands} adds to Figure~1 of the paper the pointwise
+Figure~\ref{fig:sim-bands} adds to Figure~\ref{fig:sim} of the paper the pointwise
 quantiles over the replicates.
 
 % D139, R6: so a comparacao numerica.
@@ -244,7 +229,7 @@ in the mixed cell, and that of GAM (GCV) is \numSupSimTimeGcvBigLow{} to
 \subsection*{The same threshold for the competitors}
 
 % wafc-studies/outputs/e116-g1 (D97, D141) e wafc/cache/e91c (30 replicas).
-Table~\ref{tab:supp-sim-threshold} completes Table~2 of the paper with the
+Table~\ref{tab:supp-sim-threshold} completes Table~\ref{tab:sim-struct} of the paper with the
 active blocks dropped and the prediction error, and
 Table~\ref{tab:supp-sim-threshold-pairs} compares the WAFC with each competitor
 under the same rule. For the WAFC, $t_{\min}$ lowers the error with respect to
@@ -304,8 +289,8 @@ option and not the default.
 
 % k7/supp-S09:91-104; D121 (Deshpande et al., 2026, Bayesian Analysis 21, 281-308).
 Table~\ref{tab:supp-sim-vcbart} adds VCBART, the Bayesian additive regression
-trees for varying coefficients of Deshpande et al.\ (2026, \emph{Bayesian
-Analysis} 21, 281--308), a competitor with no additive restriction on the
+trees for varying coefficients of \citet{Deshpande-Bai-Balocchi-Starling-Weiss-2026},
+a competitor with no additive restriction on the
 coefficient surfaces, run with 50 trees per coefficient, 500 burn-in and 500
 retained draws. Its error is below that of the WAFC only in the two arms with
 signal to noise ratio one, by \numSupSimVcWeakInh\% and \numSupSimVcWeakMix\%,
@@ -340,7 +325,7 @@ Its median time goes from \numSupSimVcTimeSmallLow{} to
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{figures/sim-bands.pdf}
-\caption{Inhomogeneous cell, $n = 1000$, the components of Figure~1 of the
+\caption{Inhomogeneous cell, $n = 1000$, the components of Figure~\ref{fig:sim} of the
 paper: the pointwise median (solid line) and the 5\% and 95\% quantiles (band)
 over the 100 replicates of the WAFC (top) and of GAM (REML) (bottom), with the
 truth (dashed line).}

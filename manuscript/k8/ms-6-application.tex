@@ -1,9 +1,4 @@
-% RASCUNHO E12.2d (2026-12-07): o §6 (Application) da k = 8, pelo esqueleto
-% (docs/esqueleto-k8.md §1, §3; D149, D150, D152, D153, D156, D158). Pela RV1 R1 o texto final
-% e do autor. Base: docs/desenho-E11.2c.md (o desenho congelado e o criterio), wafc/cache/e112c/
-% (E11.2c, E11.2d), manuscript/k7/ms-6-application.tex:4-70. Lista de conferencia em
-% docs/handoff-E12.2d.md. Sem marcacao de cor (D158).
-% Tabelas e figura geradas: manuscript/k8/tables/make-app.R, manuscript/k8/figures/make-app.R.
+% k = 8: rascunho da E12.2d (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Application}
 \label{sec:application}
 
@@ -33,7 +28,7 @@ wind speed WS in m/s, and the wind direction, the hour, and the day of the
 year as periodic modulators: nine blocks, written as \texttt{nox:doy} for
 $\gcomp{2}{3}$. The model, the methods, and the rule for reading the
 structure were fixed in a time-stamped document before the first fit
-(Section~S10).
+(Section~\ref{sec:supp-app}).
 % AUTOR: o desenho congelado as 06:59 de 2026-12-07 (correcao de redacao as 07:01), o primeiro
 % ajuste as 07:02 (diario, E11.2c). A hora no texto, ou so no S10?
 
@@ -101,5 +96,5 @@ and the REML spline \numAppNineRemlLoss\% worse.
 A fit of the WAFC takes
 \numAppTimeWafc~s with the Gram engine of Section~\ref{sec:solver}, on
 an idle machine, against \numAppTimeGamCv~s for the cross-validated spline.
-Section~S10 adds the tuning choices, the four-block model, and Beijing, where
+Section~\ref{sec:supp-app} adds the tuning choices, the four-block model, and Beijing, where
 the WAFC is \numBeijingBehindLow\% to \numBeijingBehindHigh\% behind the cross-validated spline.

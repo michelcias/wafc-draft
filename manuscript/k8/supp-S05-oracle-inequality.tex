@@ -1,20 +1,19 @@
-% RASCUNHO E12.2f (2026-12-07): S5 da k = 8, de manuscript/k7/supp-S05-oracle-inequality.tex.
-% Renumeracao e enunciados que descem do corpo; provas sem mudanca de conteudo.
-% Sem marcacao de cor (D158); a revisao contra a k = 7 sai do latexdiff.
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{The oracle inequality}
+\label{sec:supp-oracle}
 \setcounter{equation}{0}
 
 
 
 
 A proposition on the partition into chunks and four lemmas
-precede the proof of Theorem~2.
+precede the proof of Theorem~\ref{thm:oracle}.
 
 % derivations/08-blocos.tex, Proposicao 7 (numeracao global).
 
 \begin{proposition}[The partition into chunks]
 \label{prop:balanced}
-Let $\Gcal$ be the partition of Section~2.3 of the paper with $b \ge 2$ and
+Let $\Gcal$ be the partition of Section~\ref{sec:estimator} of the paper with $b \ge 2$ and
 $J \ge 1$, and let $\jst = \max\{\lev \ge 0 : 2^{\lev} < b\}$.
 \begin{enumerate}
 \item[(i)] Every chunk of a fine level, $\lev > \jst$, is contained in that
@@ -96,10 +95,10 @@ adding a convex function preserves strict convexity.
 
 \begin{lemma}[Calibration of the penalty over chunks]
 \label{lem:calib-blocks}
-Under Assumption~1, let $\Gcal$ be any partition of the penalized coordinates
+Under Assumption~\ref{ass:sample}, let $\Gcal$ be any partition of the penalized coordinates
 and $\alpha \in (0,1)$.
 \begin{enumerate}
-\item[(i)] With $\lamz{G}$ as in Theorem~2, the event
+\item[(i)] With $\lamz{G}$ as in Theorem~\ref{thm:oracle}, the event
 $\Ecal = \{\norm{(\Btil\T\bveps/n)_{G}}_{2} \le \lamz{G} \text{ for every } G\}$
 has $\Prob(\Ecal\mid\bX,\bU) \ge 1-\alpha$. Consequently, for any weights $w$
 and every $\pen \ge \pen_{w}$, $\Ecal \subseteq \Tw$ and
@@ -112,7 +111,7 @@ $\lamz{G} \le \lamzbar{G}$ for every $G$, with
   \lamzbar{G} \;=\; \frac{\sigma}{\sqrt{n}}\Bigl\{B_X\sqrt{2C_U|G|}
   + \sqrt{2\Lambda\log(|\Gcal|/\alpha)}\Bigr\},
 \]
-which is deterministic and is the quantity of equation (3.1) of the paper.
+which is deterministic and is the quantity of equation~(\ref{eq:lambda}) of the paper.
 \item[(iii)] (The price of the weights.) With
 $\lamG = 2\max_{G}\lamzbar{G}/w_{G}$ and $\lamGone = 2\max_{G}\lamzbar{G}$,
 $\lamG w_{G} \le \varrho\lamGone$ for every $G$, and therefore
@@ -133,7 +132,7 @@ constants and the sub-Gaussian version of the level of
 
 \begin{proof}
 \emph{(i).} Condition on $(\bX,\bU)$. Then $\Btil$ is fixed and, by
-Assumption~1, the errors are independent with
+Assumption~\ref{ass:sample}, the errors are independent with
 $\E\{\exp(a_{i}\varepsilon_{i})\mid\bX,\bU\} \le \exp(\sigma^{2}a_{i}^{2}/2)$,
 so that $\E\{\exp(a\T\bveps)\mid\bX,\bU\} \le \exp(\sigma^{2}\norm{a}_{2}^{2}/2)$
 for every $a \in \R^{n}$, which is the condition of
@@ -180,7 +179,7 @@ $\lamz{G}$.
 
 \begin{lemma}[Empirical column norms]
 \label{lem:columns}
-Under Assumptions 2 to 4, every penalized column has
+Under Assumptions~\ref{ass:X} to \ref{ass:basis}, every penalized column has
 $\E\{(\Gramhat)_{aa}\} \le B_X^2C_U$ and, for every $t>0$, with
 $R'_J = B_X^2\norm{\psi}^2_{\infty}2^{J-1}$,
 \[
@@ -203,29 +202,9 @@ gives the display. With $t = B_X^2C_U$ the exponent is
 $-3nB_X^2C_U/(8R'_J)$ and $R'_J \asymp 2^J$.
 \end{proof}
 
-\begin{lemma}[The $\ell_1$ norm of the oracle]
-\label{lem:l1}
-Under Assumption 5, for every pair $(\cv,\md)$ and every level,
-$\sum_{\tsl}|\coefs{\cv}{\md}{\lev}{\tsl}| \le
-2^{\lev(1-1/\pi)}\norm{\theta^{*}_{\cv\md,\lev\cdot}}_{\pi} \le
-C_g2^{\lev(1/2-s)}$, with no dependence on $\pi$, and therefore
-$\norm{\thetastar}_1 \le pqC_g\sum_{\lev<J}2^{\lev(1/2-s)}$, which is
-$O(1)$ if $s>1/2$, of order $J$ if $s = 1/2$ and of order
-$2^{J(1/2-s)}$ if $s<1/2$.
-\end{lemma}
-
-\begin{proof}
-Hölder's inequality in $\R^{2^{\lev}}$ gives
-$\norm{a}_1 \le (2^{\lev})^{1-1/\pi}\norm{a}_{\pi}$, and Assumption 5 bounds
-the $\ell_\pi$ norm of the level by $C_g2^{-\lev(s+1/2-1/\pi)}$; the resulting
-exponent is $\lev(1-1/\pi)-\lev(s+1/2-1/\pi) = \lev(1/2-s)$, in which $\pi$
-has disappeared. Summing over the levels below $J$ and over the $pq$ blocks
-gives the three regimes of the geometric sum.
-\end{proof}
-
 % derivations/08-blocos.tex, prova do Teorema 3 (numeracao global).
 
-\subsection*{Proof of Theorem 2}
+\subsection*{Proof of Theorem~\ref{thm:oracle}}
 
 The event $\Tw$ has probability at least $1-\alpha$ whenever
 $\pen \ge \pen_{w}$, by Lemma~\ref{lem:calib-blocks}(i). Fix a comparator
@@ -326,7 +305,7 @@ $\Tw\cap\{\gtil > 0\}$,
 \label{rem:nocone-blocks}
 The step that dispenses with the cone is Step 5: profiling removes the levels
 from the problem, and
-the full smallest eigenvalue of Proposition 2 controls
+the full smallest eigenvalue of Proposition~\ref{prop:gram} controls
 $\norm{\vbar_{\Gbar}} \le (\bar\Wcal/\gtil)^{1/2}\normn{\Btil\vbar}$ over the
 whole space, by \eqref{eq:cs-blocks}.
 \citet{Lounici-Pontil-vandeGeer-Tsybakov-2011} need a restricted eigenvalue
@@ -349,7 +328,7 @@ $\norm{M_{1}\Bmat_{G}\btheta_{G}}_{2} = n^{1/2}\norm{Q_{G}^{1/2}\btheta_{G}}_{2}
 this is the standardized group lasso of
 \citet[eq.~1.4]{Simon-Tibshirani-2012}, which penalizes the fit of each
 chunk rather than its coefficients and which they show to be equivalent to
-orthonormalizing within groups (their Section~2). Theorem~2 holds with any
+orthonormalizing within groups (their Section~\ref{sec:model}). Theorem~\ref{thm:oracle} holds with any
 $Q_{G}$ positive definite and measurable with respect to the covariates, with
 three changes: the event becomes
 $\{\max_{G}\norm{Q_{G}^{-1/2}(\Btil\T\bveps/n)_{G}}_{2}/w_{G} \le \pen/2\}$, by
@@ -369,14 +348,14 @@ is at most $|G|$ and its norm at most one, and
 \]
 which is pivotal, with neither $\smax$ nor $\Lambda$; and
 $q_{\max} \le \lmaxx(\Gramhat) \le \Lambda$ on $\ESig$, since
-$Q_{G} \preceq \Gramhat_{GG}$. The rates of Section~S6 hold for this estimator
+$Q_{G} \preceq \Gramhat_{GG}$. The rates of Section~\ref{sec:supp-rates} hold for this estimator
 with the constant multiplied by $\Lambda$.
 \end{remark}
 
 % derivations/08-blocos.tex, Corolario 9 (numeracao global).
 \begin{corollary}[The ideal risk form]
 \label{cor:ideal}
-In the conditions of Theorem~2, on the event $\Tw\cap\{\gtil > 0\}$, let
+In the conditions of Theorem~\ref{thm:oracle}, on the event $\Tw\cap\{\gtil > 0\}$, let
 $\Lambda' \ge \lmaxx(\Gramhat)$, for instance $\Lambda' = \Lambda$ on $\ESig$,
 and
 \[
@@ -414,7 +393,7 @@ $\normn{\widehat{f}-f}^{2} \le 192\pen^{2}\bar\Wcal/\gtil + 60\normn{\bbar}^{2}
 + 3\normn{\PA\bveps}^{2} \le 120\Lambda'\{\eta|T| +
 \sum_{G\notin T}\norm{\thetastar_{G}}_{2}^{2}\} + 120\normn{\bb}^{2} +
 3\normn{\PA\bveps}^{2}$, and the term in braces is exactly
-$\Rid(\thetastar;\eta)$. For the coefficients, Theorem~2(ii) gives
+$\Rid(\thetastar;\eta)$. For the coefficients, Theorem~\ref{thm:oracle}(ii) gives
 $\norm{\vbar}_{2}^{2} \le 64\pen^{2}\bar\Wcal/\gtil^{2} +
 16\normn{\bbar}^{2}/\gtil \le (40\Lambda'\eta|T| + 32\normn{\bb}^{2} +
 32\Lambda'\sum_{G\notin T}\norm{\thetastar_{G}}_{2}^{2})/\gtil \le
@@ -425,7 +404,7 @@ $\norm{\thetahat-\thetastar}_{2}^{2} \le 2\norm{\vbar}_{2}^{2} +
 \lmaxx(\Gramhat) \le \Lambda'$, the Schur complement being dominated by the
 block, $2\Rid \le 2\Lambda'\Rid/\gtil$, which gives the second bound. The last
 statement is Lemma~\ref{lem:calib-blocks}(iii) and the two properties of
-$\Rid$ in Section~S1.
+$\Rid$ in Section~\ref{sec:supp-notation}.
 \end{proof}
 
 

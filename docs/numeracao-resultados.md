@@ -43,3 +43,43 @@ A notação está congelada (E1.1): `ψ_{jk}` com nível `j` e translação `k`,
 covariável linear `X_ℓ`, moduladora `U_m`, coeficiente `θ_{ℓm,jk}`. As
 macros de `derivations/macros.tex` implementam isso e são o único lugar onde
 uma macro é definida.
+
+## Mapa `k = 7` → `k = 8` do manuscrito (D162, E12.4)
+
+Gerado dos `.aux` (`ms_7`, `supp_7`, `ms_8`, `supp_8`; 2026-12-07); só os rótulos cujo número muda. Os que não aparecem mantêm o número (Theorems 1 e 2, Propositions 1 e 2, Lemma 1, as Assumptions). "(sai)": o enunciado não está na `k = 8` (o LASSO coordenado da S8 antiga, D139 e D157; o Lemma S5.4, sem uso, D162).
+
+| Rótulo | `k = 7` | `k = 8` |
+|---|---|---|
+| `cor:threshold` | Corollary 2 | Corollary 1 |
+| `cor:components` | Corollary 1 | Corollary S6.1 |
+| `cor:thrisk` | Corollary 3 | Corollary S7.1 |
+| `cor:lasso-components` | Corollary S8.1 | (sai) |
+| `cor:lasso-threshold` | Corollary S8.2 | (sai) |
+| `cor:instant` | Corollary S8.3 | (sai) |
+| `lem:bias` | Lemma 2 | Lemma S3.1 |
+| `lem:sup` | Lemma S3.1 | Lemma S3.2 |
+| `lem:weak` | Lemma 3 | Lemma S6.1 |
+| `lem:regime` | Lemma S6.1 | Lemma S6.2 |
+| `lem:count` | Lemma S6.2 | Lemma S6.3 |
+| `lem:hypercube` | Lemma S6.3 | Lemma S6.4 |
+| `lem:bernoulli` | (nao existia) | Lemma S8.1 |
+| `lem:seam` | (nao existia) | Lemma S8.2 |
+| `lem:approx-poly` | (nao existia) | Lemma S8.3 |
+| `lem:lasso-weak` | Lemma S8.1 | (sai) |
+| `lem:comparator` | Lemma S8.3 | (sai) |
+| `lem:l1` | Lemma S5.4 | (sai) |
+| `lem:calib` | Lemma S8.2 | (sai) |
+| `prop:slow` | Proposition 3 | Proposition S6.1 |
+| `prop:slow-ceiling` | Proposition S6.1 | Proposition S6.2 |
+| `prop:truncated` | Proposition S6.2 | Proposition S6.3 |
+| `prop:gram-poly` | (nao existia) | Proposition S8.1 |
+| `prop:lasso-truncated` | Proposition S8.2 | (sai) |
+| `prop:lasso-slow` | Proposition S8.1 | (sai) |
+| `rem:s0` | Remark S8.3 | (sai) |
+| `rem:nocone` | Remark S8.1 | (sai) |
+| `rem:ceiling` | Remark S8.2 | (sai) |
+| `thm:sieve` | Theorem 3 | Theorem S6.1 |
+| `thm:lower` | Theorem S6.1 | Theorem S6.2 |
+| `thm:lasso-linear` | Theorem S8.2 | (sai) |
+| `thm:lasso-oracle` | Theorem S8.1 | (sai) |
+| `thm:lasso-main` | Theorem S8.3 | (sai) |

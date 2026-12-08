@@ -1,7 +1,6 @@
-% RASCUNHO E12.2f (2026-12-07): S6 da k = 8, de manuscript/k7/supp-S06-rates.tex.
-% Renumeracao e enunciados que descem do corpo; provas sem mudanca de conteudo.
-% Sem marcacao de cor (D158); a revisao contra a k = 7 sai do latexdiff.
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Rates}
+\label{sec:supp-rates}
 \setcounter{equation}{0}
 
 
@@ -11,7 +10,7 @@ $\kappa_2$, $C_g$, $s$, $\pi$, $r$ and $\alpha$ are fixed as $n$ grows,
 $J = J_n \to \infty$, $d_n = pq(2^{J_n}-1)$,
 $2^{J_n} \le 2n$,
 $\bn = \lceil\log n\rceil$ with $n \ge 3$, so that $\bn \ge 2$, $\Gcal_{n}$ is
-the partition of Section~2.3 of the paper with $b = \bn$, the weights have
+the partition of Section~\ref{sec:estimator} of the paper with $b = \bn$, the weights have
 ratio $\varrho \le \bar\varrho$ for a fixed $\bar\varrho$, and $\pen = \lamG$
 is as in (3.1).  The statements in $O_p$
 are proved by exhibiting, for each $\epsilon > 0$, an event of probability at
@@ -19,16 +18,16 @@ least $1-\epsilon$ for $n$ large, built with the confidence levels
 $\alpha = \alpha' = \alpha'' = \epsilon/4$ for the noise, the bias and the
 levels, on which the error is at most a constant $M_\epsilon$ times the rate.
 The constant $\Lambda = \kappa_2C_U + \gamma/2$ and the event $\ESig$ are those
-of Section~S1.
+of Section~\ref{sec:supp-notation}.
 
 % derivations/08-blocos.tex, Lema 15 (numeracao global) e a sua prova. Na
 % k = 7 o enunciado era o Lemma 3 do corpo (ms-3-theory.tex).
 \begin{lemma}[Besov regularity bounds the ideal risk over chunks]
 \label{lem:weak}
-Under Assumptions~4 and~5, let $b \ge 1$ and let $\Gcal$ be a partition in
+Under Assumptions~\ref{ass:basis} and~5, let $b \ge 1$ and let $\Gcal$ be a partition in
 which, in each block, the levels with $2^{\lev} < b$ form at most one chunk and
 every level with $2^{\lev} \ge b$ is cut into chunks contained in it with at
-least $b$ coefficients each, as the partition of Section~2.3 of the paper is.
+least $b$ coefficients each, as the partition of Section~\ref{sec:estimator} of the paper is.
 Then, for every $J$ and every $\eta > 0$,
 \[
   \Rid(\thetastar;\eta) \;\le\; pq\Bigl\{\AG\,C_g^{\tau}
@@ -60,7 +59,7 @@ for $\pi \le 2$; hence the second bound,
   \;\le\; \eta^{1-\pi/2}\norm{\theta_{\lev}}_{\pi}^{\pi}
   \;\le\; \eta^{1-\pi/2}C_g^{\pi}2^{-\lev(a-1)},
 \]
-by Assumption~5, because the chunks of $\Gcal_{\lev}$ are disjoint and
+by Assumption~\ref{ass:besov}, because the chunks of $\Gcal_{\lev}$ are disjoint and
 contained in the level. Define $x \in \R$ by
 $2^{xa} = bC_g^{\pi}\eta^{-\pi/2}$, so that the two bounds agree at
 $\lev = x$, with common value
@@ -128,27 +127,27 @@ $\lmaxx(\Gramhat) < \Lambda$; \eqref{eq:schur} gives $\gtil > \gamma/2$, and
 $\lmin(\Amat\T\Amat/n) \ge \lmin(\Gramhat) > 0$ gives the rank. Finally
 $\Prob(\smax^{2} \le 2B_X^{2}C_U) \to 1$ by Lemma~\ref{lem:columns}, which asks
 $2^{J}\log d/n \to 0$, and $\Prob(\ESig) \to 1$ when
-$pq2^{J_n}\log(pq2^{J_n})/n \to 0$ (Section~S1); the second condition implies
+$pq2^{J_n}\log(pq2^{J_n})/n \to 0$ (Section~\ref{sec:supp-notation}); the second condition implies
 the first.
 \end{proof}
 
 
 
-We also record that, on the event of Proposition 2(ii) with $t = \gamma/2$,
+We also record that, on the event of Proposition~\ref{prop:gram}(ii) with $t = \gamma/2$,
 \begin{equation}
   \label{eq:lmax}
   \normn{\Bmat\delta}^2 \le \lmaxx(\Gramhat)\norm{\delta}_2^2
   \quad\text{and}\quad \lmaxx(\Gramhat) \le \Lambda,
 \end{equation}
 the first because $\Bmat\T\Bmat/n$ is a principal submatrix of $\Gramhat$ and
-the second by Weyl's inequality and Proposition 2(i).
+the second by Weyl's inequality and Proposition~\ref{prop:gram}(i).
 
 % derivations/08-blocos.tex, a contagem (eq. contagem-lenta) e a prova do
 % Corolario 14 (numeracao global); D47(c), D49(b).
 
 \begin{lemma}[The norm of the oracle over chunks]
 \label{lem:count}
-Under Assumptions~4 and 5, let $\Gcal$ be the partition of Section~2.3 of the
+Under Assumptions~\ref{ass:basis} and \ref{ass:besov}, let $\Gcal$ be the partition of Section~\ref{sec:estimator} of the
 paper with $b \ge 2$, and let $\vartheta_{\pi} = \min(1-1/\pi,\,1/2)$, with
 $\vartheta_{\infty} = 1/2$. Then, for every $J$,
 \begin{equation}
@@ -163,7 +162,7 @@ chunk when $\pi \le 2$.
 
 \begin{proof}
 Fix a block and write $\theta_{\lev}$ for its coefficients of level $\lev$.
-By Assumption~5, $\norm{\theta_{\lev}}_{2} \le
+By Assumption~\ref{ass:besov}, $\norm{\theta_{\lev}}_{2} \le
 2^{\lev(1/2-1/\pi)_{+}}\norm{\theta_{\lev}}_{\pi} \le C_g2^{-\lev\seff}$, by
 Hölder's inequality in $\R^{2^{\lev}}$ if $\pi \ge 2$ and by
 $\norm{\cdot}_{2} \le \norm{\cdot}_{\pi}$ if $\pi \le 2$. The coarse chunk
@@ -200,11 +199,11 @@ The next proposition dispenses with the design condition altogether.
 
 \begin{proposition}[Slow rate, no design condition]
 \label{prop:slow}
-Let Assumptions~1, 4 and~5 hold, together with the upper bounds in
-Assumptions~2 and~3
+Let Assumptions~\ref{ass:sample}, \ref{ass:basis} and~5 hold, together with the upper bounds in
+Assumptions~\ref{ass:X} and~3
 ($\max_{\cv}|X_{\cv}| \le B_X$, $\lmaxx\{\E(\bX\bX\T\mid\bU)\} \le \kappa_2$ and
 $p_{\bU} \le C_U$), with $\Amat$ of rank $p$, the weights as in
-Theorem~1, $\pen = \lamG$ as in (3.1) with any constant
+Theorem~\ref{thm:main}, $\pen = \lamG$ as in (3.1) with any constant
 $\Lambda > \kappa_2C_U$, $2^{J_n} \le 2n$ and
 $pq2^{J_n}\log(pq2^{J_n})/n \to 0$. Then
 \[
@@ -230,7 +229,7 @@ choice $2^{J_n} \asymp \{n/\bn^{(2/\pi-1)_{+}}\}^{1/(1-2s+4\seff)}$ gives
   (\log n)^{(2/\pi-1)_{+}2\seff/(1-2s+4\seff)}\bigr\} ,
 \]
 which, when $\pi \ge 2$, is $n^{-2s/(2s+1)}$, the rate of
-Theorem~1 and Theorem~\ref{thm:sieve}, with no logarithmic factor.
+Theorem~\ref{thm:main} and Theorem~\ref{thm:sieve}, with no logarithmic factor.
 \end{enumerate}
 The proof uses no lower bound on $\Gramhat$, and no property of $\Gramhat$
 other than an upper bound on $\lmaxx(\Gramhat)$.
@@ -238,18 +237,18 @@ other than an upper bound on $\lmaxx(\Gramhat)$.
 
 \subsection*{Proof of Proposition \ref{prop:slow}}
 
-\emph{The nonasymptotic bound.} On $\Tw$, Theorem~2(i) with the comparator
+\emph{The nonasymptotic bound.} On $\Tw$, Theorem~\ref{thm:oracle}(i) with the comparator
 $\bar\bbeta = \betastar$, so that $\bbar = \bb$ and
 $\vbar = v = \thetahat-\thetastar$, gives
 $\normn{\Btil v}^{2} \le 6\pen\nGw{\thetastar} + 4\normn{\bb}^{2}$, and the
-first part of Theorem~2(iii), with $(x+y+z)^{2} \le 3(x^{2}+y^{2}+z^{2})$, gives
+first part of Theorem~\ref{thm:oracle}(iii), with $(x+y+z)^{2} \le 3(x^{2}+y^{2}+z^{2})$, gives
 \begin{equation}
   \label{eq:slow-nonasymptotic}
   \normn{\widehat{f}-f}^{2} \;\le\; 18\pen\nGw{\thetastar}
   + 24\normn{\bb}^{2} + 3\normn{\PA\bveps}^{2}
   \qquad\text{on } \Tw .
 \end{equation}
-Steps 1 to 3 and 6 of the proof of Theorem~2, the only ones used, do not
+Steps 1 to 3 and 6 of the proof of Theorem~\ref{thm:oracle}, the only ones used, do not
 involve $\Gramhat$. With $\pen \ge \pen_{w}$, calibrated on the covariates by
 Lemma~\ref{lem:calib-blocks}(i), the bound holds with probability at least
 $1-\alpha$ in any design in which $\Amat$ has rank $p$, including designs with
@@ -264,15 +263,15 @@ uses only $|X_{\cv}| \le B_X$ and $p_{\bU} \le C_U$. For the second,
 $\Prob\{\lmaxx(\Gramhat) \le \Lambda\} \ge
 \Prob\{\opnorm{\Gramhat-\Gram} < \Lambda - \kappa_2C_U\}$ by Weyl's inequality,
 since $\lmaxx(\Gram) \le \kappa_2C_U$, and the matrix Bernstein bound in the
-proof of Proposition~2(ii), with $t = \Lambda - \kappa_2C_U$, sends it to one;
+proof of Proposition~\ref{prop:gram}(ii), with $t = \Lambda - \kappa_2C_U$, sends it to one;
 that bound uses only $\norm{\bZ_{i}}_{2}^{2} \le R_J$ and
-$\lmaxx(\Gram) \le \kappa_2C_U$, the upper half of Proposition~2(i), and
+$\lmaxx(\Gram) \le \kappa_2C_U$, the upper half of Proposition~\ref{prop:gram}(i), and
 neither $c_U$ nor $\kappa_1$, so that any $\Lambda > \kappa_2C_U$ serves. Both
 probabilities tend to one when $pq2^{J_n}\log(pq2^{J_n})/n \to 0$. Fix
 $\epsilon > 0$, take $\alpha = \alpha' = \alpha'' = \epsilon/4$ and intersect
 $\Acal^{+}$, $\Ecal$, $\{\normn{\bb}^{2} \le \mathcal{B}_{J_n}^{2}/\alpha'\}$
 and $\{\normn{\PA\bveps}^{2} \le \sigma^{2}p/(n\alpha'')\}$, the last two by
-Markov's inequality, Lemma~\ref{lem:bias} and Theorem~2(iii); for $n$ large the
+Markov's inequality, Lemma~\ref{lem:bias} and Theorem~\ref{thm:oracle}(iii); for $n$ large the
 intersection has probability at least $1-\epsilon$, and on it
 $\normn{\widehat{f}-f}^{2} \le 18\lamG\nGw{\thetastar} +
 24\mathcal{B}_{J_n}^{2}/\alpha' + 3\sigma^{2}p/(n\alpha'')$, which is the first
@@ -326,7 +325,7 @@ finest level take values up to $2^{(J-1)/2}\norm{\psi}_{\infty}$ and have one
 or two sample points in their support, so that $\smax^{2}$ and
 $\lmaxx(\Gramhat)$ grow with $2^{J}/n$, and the deterministic level (3.1) is
 no longer admissible. With $D = p + d$, $\xi = \Lambda - \kappa_2C_U > 0$,
-$C_\psi$ as in Proposition~2(ii) and $\norm{\psi}_{\infty}$ as in
+$C_\psi$ as in Proposition~\ref{prop:gram}(ii) and $\norm{\psi}_{\infty}$ as in
 Lemma~\ref{lem:columns}, write
 \begin{equation}
   \label{eq:mu-blocks}
@@ -387,7 +386,7 @@ O_p[\{(\log n)^{1+1/\pi}/n\}^{4\seff/(1+4\seff)}]$.
 \end{enumerate}
 The proof uses no lower bound on $\Gramhat$, and no property of $\Gramhat$
 other than the upper bound $\lmaxx(\Gramhat) \le \Lambda\mu^{\Gcal}_{J_n}$, which
-holds with probability tending to one under the upper bounds of Assumptions~2
+holds with probability tending to one under the upper bounds of Assumptions~\ref{ass:X}
 and~3 alone, with no condition on $J_n$.
 \end{proposition}
 
@@ -409,7 +408,7 @@ $2B_X^{2}C_U + (7/3)R'_J\log d/n = 2B_X^{2}C_U(1 + c_{\psi}2^{J}\log d/n)$,
   \qquad\text{for every } J,
 \end{equation}
 and $c_{\psi}2^{J}\log d \le c_{\mu}2^{J}\log(2D)$. For the second, the matrix
-Bernstein bound in the proof of Proposition~2(ii),
+Bernstein bound in the proof of Proposition~\ref{prop:gram}(ii),
 $\Prob(\opnorm{\Gramhat-\Gram} \ge t) \le
 2D\exp\{-nt^{2}/(2R_J(\kappa_2C_U + 2t/3))\}$, holds for every $J$ and every
 $t > 0$. With $x = 2\log(2D)$ and
@@ -493,19 +492,19 @@ the estimation term is $2^{J_n/2}(\log n)^{1+1/\pi}/n \asymp
 
 % derivations/08-blocos.tex, Teorema 4 (numeracao global). Na k = 7 era o
 % Theorem 3 do corpo (ms-3-theory.tex).
-Read at the oracle, Theorem~2 gives the rate of linear approximation, with no
+Read at the oracle, Theorem~\ref{thm:oracle} gives the rate of linear approximation, with no
 logarithmic factor.
 
 \begin{theorem}[Rate of linear approximation]
 \label{thm:sieve}
-Let Assumptions~1 to~5 hold with $p$, $q$ and the constants fixed, let the
-weights be as in Theorem~1, and take
+Let Assumptions~\ref{ass:sample} to~5 hold with $p$, $q$ and the constants fixed, let the
+weights be as in Theorem~\ref{thm:main}, and take
 \begin{equation}
   \label{eq:Jn}
   J_n = \min\bigl\{J \in \mathbb{N} :\;
   2^{J} \ge n^{1/(2\seff+1)}\bigr\}.
 \end{equation}
-Then the requirement of Proposition~2(ii) holds along $J_n$,
+Then the requirement of Proposition~\ref{prop:gram}(ii) holds along $J_n$,
 being of order $n^{-2\seff/(2\seff+1)}\log n$, and, with $\pen = \lamG$ as in
 (3.1),
 \[
@@ -514,7 +513,7 @@ being of order $n^{-2\seff/(2\seff+1)}\log n$, and, with $\pen = \lamG$ as in
 \]
 At this resolution the estimation term, of order $pq(\bn + 2^{J_n})/n$, and
 the bias term are of the same order, and the term $\sigma^{2}p/n$ of
-Theorem~2(iii) is of strictly smaller order.
+Theorem~\ref{thm:oracle}(iii) is of strictly smaller order.
 \end{theorem}
 
 % derivations/08-blocos.tex, Corolario 10 (numeracao global). Na k = 7 era o
@@ -539,14 +538,14 @@ By the definition of $J_n$, $n^{1/(2\seff+1)} \le 2^{J_n} <
 2n^{1/(2\seff+1)} \le 2n$, so the setting of this section holds, and
 $pq2^{J_n}\log(pq2^{J_n})/n \asymp n^{1/(2\seff+1)-1}\log n =
 n^{-2\seff/(2\seff+1)}\log n \to 0$, which is the requirement of
-Proposition~2(ii); by Lemma~\ref{lem:regime}, $\Prob(\Acal) \to 1$. Fix
+Proposition~\ref{prop:gram}(ii); by Lemma~\ref{lem:regime}, $\Prob(\Acal) \to 1$. Fix
 $\epsilon > 0$, take $\alpha = \alpha' = \alpha'' = \epsilon/4$, and intersect
 $\Acal$, the event $\Ecal$ of Lemma~\ref{lem:calib-blocks}(i),
 $\{\normn{\bb}^{2} \le \mathcal{B}_{J_n}^{2}/\alpha'\}$ (Markov's inequality,
 since $\E\normn{\bb}^{2} = \norm{f-f_{J_n}}_{L_2(P)}^{2} \le
 \mathcal{B}_{J_n}^{2}$ by Lemma~\ref{lem:bias}) and
 $\{\normn{\PA\bveps}^{2} \le \sigma^{2}p/(n\alpha'')\}$ (Markov's inequality and
-Theorem~2(iii)); for $n$ large the intersection has probability at least
+Theorem~\ref{thm:oracle}(iii)); for $n$ large the intersection has probability at least
 $1-\epsilon$. On it $\Tw$ holds, and \eqref{eq:oracle-min-blocks} with
 $\bar\bbeta = \betastar$ gives
 \[
@@ -577,7 +576,7 @@ Lemma~\ref{lem:bias},
 $\sum_{\cv,\md}\lVert\widehat{g}_{\cv\md}-\gcomp{\cv}{\md}\rVert^{2}_{L_2[0,1]}
 \le 2\norm{\thetahat-\thetastar}_{2}^{2} +
 2pqC_g^{2}(1-2^{-2\seff})^{-1}2^{-2J_n\seff}$. On the event of the proof of
-Theorem~\ref{thm:sieve}, Theorem~2(ii) with $\bar\bbeta = \betastar$ gives
+Theorem~\ref{thm:sieve}, Theorem~\ref{thm:oracle}(ii) with $\bar\bbeta = \betastar$ gives
 $\norm{\thetahat-\thetastar}_{2}^{2} \le
 64(\lamG)^{2}\Wcal(\Gcal_{n})/\gtil^{2} + 16\normn{\bb}^{2}/\gtil$, with
 $\gtil > \gamma/2$: the two terms have the order of those of Theorem~\ref{thm:sieve}, with
@@ -594,13 +593,13 @@ $\lVert\widehat{\fcoef{\cv}}-\fcoef{\cv}\rVert_{L_2([0,1]^q)} \le
 \gcomp{\cv}{\md}\rVert_{L_2[0,1]}$, with $q$ fixed. \qed
 
 % derivations/08-blocos.tex, prova do Corolario 11 (numeracao global); D47(a).
-\subsection*{Proof of Theorem 1}
+\subsection*{Proof of Theorem~\ref{thm:main}}
 
 \emph{The window.} Since $\seff \le s$,
 $s/\{(2s+1)\seff\} \ge 1/(2s+1)$, and the window is nonempty if and only if
 $s/\{(2s+1)\seff\} < 1$, that is $\seff > s/(2s+1)$. With $c < 1$,
 $2^{J_n} \le 2n^{c} \le 2n$, so the setting of this section holds; the
-requirement of Proposition~2(ii) is $pq2^{J_n}\log(pq2^{J_n})/n \asymp
+requirement of Proposition~\ref{prop:gram}(ii) is $pq2^{J_n}\log(pq2^{J_n})/n \asymp
 n^{c-1}\log n \to 0$, and $\Prob(\Acal) \to 1$ by Lemma~\ref{lem:regime}.
 
 \emph{The rate.} Fix $\epsilon > 0$ and the event of the proof of Theorem~\ref{thm:sieve}.
@@ -634,15 +633,15 @@ Lemma~\ref{lem:bias} give the same rate, as in the proof of Corollary~\ref{cor:c
 \emph{Uniformity over the class.} The events $\Acal$ and $\Ecal$ and the
 event for $\normn{\PA\bveps}^{2}$ do not depend on $f$; the event for
 $\normn{\bb}^{2}$ does, but its probability is at least $1-\alpha'$ for every
-$f$ whose components satisfy Assumption~5, because the bound
+$f$ whose components satisfy Assumption~\ref{ass:besov}, because the bound
 $\mathcal{B}_{J_n}^{2}$ on $\E\normn{\bb}^{2}$ of Lemma~\ref{lem:bias} depends on $f$ only
 through $C_g$. On the event, the bound depends on $f$ only through $C_g$, by
 Lemmas~\ref{lem:bias} and~\ref{lem:weak}, and not on the levels $\bc$, since $\bb = f - f_{J_n}$ does
 not involve them. Hence
 $\sup_{f}\Prob_{f}\{\normn{\widehat{f}-f}^{2} > M_\epsilon r_n\} < \epsilon$
 for $n$ large, with $\Prob_{f}$ the law of the sample when the regression
-function is $f$ and the supremum over the functions of Assumption~5 with any
-levels, and the same holds for the components: the bound of Theorem~1 is
+function is $f$ and the supremum over the functions of Assumption~\ref{ass:besov} with any
+levels, and the same holds for the components: the bound of Theorem~\ref{thm:main} is
 uniform over the class, which is the form that Theorem~\ref{thm:lower} below
 is compared with.
 
@@ -666,18 +665,18 @@ $\log|\Gcal_{n}|$ coefficients. \qed
 \subsection*{A minimax lower bound}
 
 The rates of this section are upper bounds. For a lower bound, fix any law
-$P$ of $(\bX,\bU)$ that satisfies Assumptions~2 and~3, with $\bX$ allowed to
+$P$ of $(\bX,\bU)$ that satisfies Assumptions~\ref{ass:X} and~3, with $\bX$ allowed to
 depend on $\bU$, and let the errors be Gaussian,
 \begin{equation}
   \label{eq:gauss}
   \varepsilon_i \sim N(0,\sigma^{2}),\ \text{independent of } (\bX_i,\bU_i),
 \end{equation}
-which satisfy Assumption~1. Write $\Prob_f$ and $\E_f$ for the law and the
+which satisfy Assumption~\ref{ass:sample}. Write $\Prob_f$ and $\E_f$ for the law and the
 expectation of the sample when the regression function is $f$, and
 $\mathcal{F} = \mathcal{F}(s,\pi,C_g)$ for the set of the functions
 $f(x,u) = \sum_{\cv}x_{\cv}\{\lvl{\cv} + \sum_{\md}\gcomp{\cv}{\md}(u_{\md})\}$
 with $\bc \in \R^{p}$ arbitrary and every component satisfying the centering
-and the bound of Assumption~5; by Proposition~1, $f$ determines its levels and
+and the bound of Assumption~\ref{ass:besov}; by Proposition~\ref{prop:identif}, $f$ determines its levels and
 its components. An estimator is any measurable function of the sample: for
 prediction, $\widehat{f}$ with values in $L_2(P)$, or only its values
 $\widehat{f}(\bX_i,\bU_i)$, and for the components,
@@ -688,7 +687,7 @@ components in $\Kcal$ is
   L_{\Kcal}(\widehat{g},f) \;=\; \sum_{(\cv,\md)\in\Kcal}
   \lVert\widehat{g}_{\cv\md} - \gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2} .
 \]
-With $\gamma = \kappa_1c_U$ as in Section~S1 and
+With $\gamma = \kappa_1c_U$ as in Section~\ref{sec:supp-notation} and
 $\cA = (1-2^{-1/2})/2 \approx 0.146$, put, for
 $n \ge n_{0} = \lceil 2\sigma^{2}/(C_g^{2}B_X^{2}C_U)\rceil$,
 \begin{equation}
@@ -706,9 +705,9 @@ $\rlow^{2}$, of order $n^{-2s/(2s+1)}$, is the rate of the lower bound.
 
 \begin{theorem}[Minimax lower bound]
 \label{thm:lower}
-Let $P$ be any law of $(\bX,\bU)$ that satisfies Assumptions~2 and~3, with
+Let $P$ be any law of $(\bX,\bU)$ that satisfies Assumptions~\ref{ass:X} and~3, with
 $q \ge 1$ and $\bX$ possibly dependent on $\bU$, let the basis satisfy
-Assumption~4, and let the errors be Gaussian, as in \eqref{eq:gauss}. For
+Assumption~\ref{ass:basis}, and let the errors be Gaussian, as in \eqref{eq:gauss}. For
 every $s > 0$, every $1 \le \pi \le \infty$, every nonempty set $\Kcal$ of
 blocks and every $n \ge n_{0}$, with $\rlow$ as in \eqref{eq:lower-choices}:
 \begin{enumerate}
@@ -726,7 +725,7 @@ $|\Kcal|\rlow^{2}$;
 \item[(iii)] (prediction, empirical norm) if moreover $n \ge n_{1}$, the
 smallest integer from which on
 $2D\exp[-n\gamma^{2}/\{8R_{J}(\kappa_2C_U + \gamma/3)\}] \le \cA/4$, with
-$J = \lev_n + 1$ and $D = p + pq\NJ$ and $R_J$ as in Proposition~2(ii), then
+$J = \lev_n + 1$ and $D = p + pq\NJ$ and $R_J$ as in Proposition~\ref{prop:gram}(ii), then
 \begin{gather*}
   \inf_{\widehat{f}}\sup_{f\in\mathcal{F}}\E_{f}\normn{\widehat{f}-f}^{2}
   \;\ge\; \frac{\cA}{32}\,\gamma|\Kcal|\,\rlow^{2},
@@ -745,16 +744,16 @@ $|\Kcal| = pq$, the bound is proportional to $pq$.
 \end{theorem}
 
 The bound is not asymptotic, and it holds for every pair $(s,\pi)$, in
-particular for every pair that Assumption~5 allows. It has the form of the
+particular for every pair that Assumption~\ref{ass:besov} allows. It has the form of the
 lower bound of \citet[Theorem~5]{Donoho-Johnstone-1998} for Besov bodies in
 the Gaussian sequence model, with radius $C_g$ and noise level
 $\sigma(nB_X^{2}C_U)^{-1/2}$ per coordinate. Since Gaussian errors satisfy
-Assumption~1, it holds a fortiori over the models of Assumptions~1 to~5, and
+Assumption~\ref{ass:sample}, it holds a fortiori over the models of Assumptions~\ref{ass:sample} to~5, and
 the form in probability is the one to compare with the upper bounds, which are
-stated in $O_p$ and are uniform over the class (proof of Theorem~1 above).
+stated in $O_p$ and are uniform over the class (proof of Theorem~\ref{thm:main} above).
 Hence, when $\pi \ge 2$, $n^{-2s/(2s+1)}$ is the minimax rate in the
 prediction norm and for the components, for every $q$ and with covariates
-that depend on the modulators, and the estimator of Theorem~1 attains it
+that depend on the modulators, and the estimator of Theorem~\ref{thm:main} attains it
 uniformly over the class; when $\pi < 2$ and $\seff > s/(2s+1)$ it attains it
 up to the factor $(\log n)^{(2/\pi-1)/(2s+1)}$, which the lower bound does not
 carry
@@ -852,16 +851,16 @@ through the conditional second moment $\E(X_{\cv}^{2}\mid\bU)$, which is why
 the covariates may depend on the modulators at no cost. The separation of the
 components uses no property of the design; that of the prediction uses the
 smallest eigenvalue, and it is there that the cross terms between modulators
-and between covariates enter, through Proposition~2(i).
+and between covariates enter, through Proposition~\ref{prop:gram}(i).
 
 \subsection*{Proof of Lemma~\ref{lem:hypercube}}
 
 \emph{Part (i).} By the orthonormality of $\{\mathbf{1}\}\cup\{\wav{\lev}{\tsl}\}$
-in $L_2[0,1]$ (Section~S2), the coefficients of $\gcomp{\cv}{\md}^{\omega}$
+in $L_2[0,1]$ (Section~\ref{sec:supp-identification}), the coefficients of $\gcomp{\cv}{\md}^{\omega}$
 are $\theta_{\cv\md,\lev'\tsl} = \zeta\omega_{\cv\md,\tsl}\mathbf{1}\{\lev' =
 \lev\}$, and $\int_0^1\gcomp{\cv}{\md}^{\omega} = 0$ because
 $\int_0^1\wav{\lev}{\tsl} = 0$. Only the level $\lev$ is nonzero, so the bound
-of Assumption~5 reduces to that level, whatever the index $r$. For
+of Assumption~\ref{ass:besov} reduces to that level, whatever the index $r$. For
 $\pi < \infty$, $\norm{\theta_{\cv\md,\lev\cdot}}_{\pi} =
 \zeta(\sum_{\tsl}\omega_{\cv\md,\tsl})^{1/\pi} \le \zeta2^{\lev/\pi}$, with
 equality at $\omega \equiv 1$; for $\pi = \infty$ it is $\zeta$ if
@@ -882,14 +881,14 @@ $f_{\omega}-f_{\omega'} = \zeta z_{\mathcal{C}}\T(\omega-\omega')$ gives the
 quadratic form. For a neighbor, $\E\{(f_{\omega}-f_{\omega'})^{2}\} =
 \zeta^{2}\E\{\E(X_{\cv}^{2}\mid\bU)\wav{\lev}{\tsl}(U_{\md})^{2}\}$, with
 $\E(X_{\cv}^{2}\mid\bU) \le B_X^{2}$ and $\E(X_{\cv}^{2}\mid\bU) =
-e_{\cv}\T\E(\bX\bX\T\mid\bU)e_{\cv} \le \kappa_2$ by Assumption~2, and
+e_{\cv}\T\E(\bX\bX\T\mid\bU)e_{\cv} \le \kappa_2$ by Assumption~\ref{ass:X}, and
 $\E\{\wav{\lev}{\tsl}(U_{\md})^{2}\} \le C_U\int_0^1\wav{\lev}{\tsl}^{2} = C_U$,
-because the density of $U_{\md}$ inherits the bound $C_U$ of Assumption~3.
+because the density of $U_{\md}$ inherits the bound $C_U$ of Assumption~\ref{ass:U}.
 
 \emph{Part (iii).} For $v \in \R^{\mathcal{C}}$ and $\tilde v$ its completion
 with zeros, $v\T\Gram_{\mathcal{C}\mathcal{C}}v = \tilde v\T\Gram\tilde v \ge
 \lmin(\Gram)\norm{v}_{2}^{2} \ge \gamma\norm{v}_{2}^{2}$, by
-Proposition~2(i). Since $\omega-\omega' \in \{-1,0,1\}^{\mathcal{C}}$,
+Proposition~\ref{prop:gram}(i). Since $\omega-\omega' \in \{-1,0,1\}^{\mathcal{C}}$,
 $\norm{\omega-\omega'}_{2}^{2} = d_{H}(\omega,\omega')$, and
 $\norm{f_{\omega}-f_{\omega'}}_{L_2(P)}^{2} =
 \zeta^{2}(\omega-\omega')\T\Gram_{\mathcal{C}\mathcal{C}}(\omega-\omega') \ge
@@ -949,7 +948,7 @@ n(\gamma/2)\norm{a-\zeta\omega}_{2}^{2}$; off it the right side of (c) is
 zero. Finally $\Gramhat_{\mathcal{C}\mathcal{C}}$ is a principal submatrix of
 $\Gramhat$ at resolution $J = \lev+1$, so that
 $\lmin(\Gramhat_{\mathcal{C}\mathcal{C}}) \ge \lmin(\Gramhat)$, and
-$\mathcal{E}_{\mathcal{C}}$ contains the event of Proposition~2(ii), which
+$\mathcal{E}_{\mathcal{C}}$ contains the event of Proposition~\ref{prop:gram}(ii), which
 gives the bound on its complement. \qed
 
 \subsection*{Proof of Theorem~\ref{thm:lower}}
@@ -1025,9 +1024,9 @@ blocks. \qed
 % cor:truncada-blocos) e a sua prova, dentro do grupo azul de k = 4.
 \subsection*{The slow rate through a truncated comparator}
 
-Proposition~\ref{prop:slow} reads Theorem~2(i) at the comparator $\betastar$ only, and pays
+Proposition~\ref{prop:slow} reads Theorem~\ref{thm:oracle}(i) at the comparator $\betastar$ only, and pays
 $\pen w_{G}\norm{\thetastar_{G}}_{2}$ for every chunk, including the chunks
-whose energy would cost less as bias. Theorem~2 holds for every comparator on
+whose energy would cost less as bias. Theorem~\ref{thm:oracle} holds for every comparator on
 the same event, and the comparator truncated chunk by chunk,
 \begin{equation}
   \label{eq:truncated-blocks}
@@ -1085,19 +1084,19 @@ $\tau = (s+1/2)^{-1}$: if $s < 1/2$,
   \Bigl(\frac{1}{1-2^{s-1/2}} + \frac{1}{1-2^{-\min(\pi,2)\seff}}\Bigr)\Bigr\};
 \end{equation}
 if $s \ge 1/2$, nothing is gained in order: $\RGone(\thetastar;t) \le
-t\nGone{\thetastar}$, and for $t \le C_g$ the class of Assumption~5 contains a
+t\nGone{\thetastar}$, and for $t \le C_g$ the class of Assumption~\ref{ass:besov} contains a
 $\thetastar$ with $\RGone(\thetastar;t) \ge tC_g$ if $s > 1/2$, and, if
 $s = 1/2$, one in which every fine level $\lev < J$ with
 $2^{\lev} \le C_gb^{1-\vartheta_{\pi}}/t$ contributes at least
 $tC_gb^{-\vartheta_{\pi}}/2$ to $\RGone(\thetastar;t)$, the order of
 Lemma~\ref{lem:count}.
 \item[(iii)] If $s < 1/2$ and $\seff > s/(2s+1)$, then with
-$J_n = \lceil c\log_2 n\rceil$ and $c$ in the window (3.2) of Theorem~1,
+$J_n = \lceil c\log_2 n\rceil$ and $c$ in the window (3.2) of Theorem~\ref{thm:main},
 \[
   \normn{\widehat{f}-f}^{2}
   \;=\; O_p\bigl\{n^{-2s/(2s+1)}(\log n)^{(2/\pi-1)_{+}/(2s+1)}\bigr\},
 \]
-the prediction rate of Theorem~1.
+the prediction rate of Theorem~\ref{thm:main}.
 \item[(iv)] If $s < 1/2$ and $\seff \le s/(2s+1)$, which forces $\pi < 2$,
 then with $\lamGp$ in the estimator and the choice
 $2^{J_n} \asymp \{n^{2s}\bn^{-(2s+2/\pi-1)/2}\}^{1/\{s+\seff(2s+1)\}}$, which
@@ -1118,7 +1117,7 @@ on $\lmaxx(\Gramhat)$ that makes the level admissible, it uses only
 $\lmaxx(\Gram) \le \kappa_2C_U$, in the new bias, and the components still
 need the design condition (Corollary~\ref{cor:components}). When $s < 1/2$ and $\pi < 2$ it
 improves on Proposition~\ref{prop:slow}(ii) and on Proposition~\ref{prop:slow-ceiling}(iii)(b)
-in every pair: (iii) gives the rate of Theorem~1 in the window of that
+in every pair: (iii) gives the rate of Theorem~\ref{thm:main} in the window of that
 theorem, and (iv) replaces Proposition~\ref{prop:slow-ceiling}(iii)(b) and the
 part of Proposition~\ref{prop:slow}(ii) with $s/2 < \seff \le s/(2s+1)$. When $\pi \ge 2$
 the rate is that of Proposition~\ref{prop:slow}(ii), $n^{-2s/(2s+1)}$, now for every
@@ -1134,7 +1133,7 @@ and we do not pursue it.
 
 \subsection*{Proof of Proposition~\ref{prop:truncated}}
 
-\emph{Part (i).} Theorem~2(i) and (iii) with $\bar\bbeta = (\bc,\thbar)$ give,
+\emph{Part (i).} Theorem~\ref{thm:oracle}(i) and (iii) with $\bar\bbeta = (\bc,\thbar)$ give,
 as in the proof of \eqref{eq:slow-nonasymptotic},
 $\normn{\widehat{f}-f}^{2} \le 18\pen\nGw{\thbar} + 24\normn{\bbar}^{2} +
 3\normn{\PA\bveps}^{2}$, and $\bbar = f - \Amat\bc - \Bmat\thbar = \bb +
@@ -1143,7 +1142,7 @@ $\normn{\widehat{f}-f}^{2} \le 18\pen\nGw{\thbar} + 24\normn{\bbar}^{2} +
 so is $u = \thetastar-\thbar$, and $\E\normn{\Bmat u}^{2} =
 u\T\E(\Bmat\T\Bmat/n)u \le \lmaxx(\Gram)\norm{u}_{2}^{2} \le
 \kappa_2C_U\norm{u}_{2}^{2}$, because $\E(\Bmat\T\Bmat/n)$ is a principal
-submatrix of $\Gram$, by the upper half of Proposition~2(i). On the chunks with
+submatrix of $\Gram$, by the upper half of Proposition~\ref{prop:gram}(i). On the chunks with
 $\norm{\thetastar_{G}}_{2} > \pen w_{G}$ the minimum in \eqref{eq:RG} is
 $\pen w_{G}\norm{\thetastar_{G}}_{2}$, and on the others it is
 $\norm{\thetastar_{G}}_{2}^{2}$; summing gives the bound by
@@ -1201,17 +1200,17 @@ $pq$ blocks gives \eqref{eq:count-truncated}.
 \emph{Part (ii), $s \ge 1/2$.} The first statement is
 $\min(ty,y^{2}) \le ty$. If $s > 1/2$, the block with
 $\theta^{*}_{\cv\md,00} = C_g$ and all its other coefficients zero satisfies
-Assumption~5, and its coarse chunk, of norm $C_g$, contributes
+Assumption~\ref{ass:besov}, and its coarse chunk, of norm $C_g$, contributes
 $\min(tC_g,C_g^{2}) = tC_g$. If $s = 1/2$, take a fine level $\lev$ with
 $2^{\lev} \le C_gb^{1-\vartheta_{\pi}}/t$, and let $k_{\lev}$ be the number of
 its chunks, so that $2^{\lev}/(2b) \le k_{\lev} \le 2^{\lev}/b$. If
 $\pi \le 2$, put a spike of height
 $y_{\lev} = C_g2^{-\lev(1-1/\pi)}k_{\lev}^{-1/\pi}$ in each chunk, which
-saturates Assumption~5 at that level; since $k_{\lev} \le 2^{\lev}/b$,
+saturates Assumption~\ref{ass:besov} at that level; since $k_{\lev} \le 2^{\lev}/b$,
 $y_{\lev} \ge C_g2^{-\lev}b^{1/\pi} \ge t$, and the level contributes
 $k_{\lev}ty_{\lev} = tC_g2^{-\lev(1-1/\pi)}k_{\lev}^{1-1/\pi} \ge
 tC_g(2b)^{-(1-1/\pi)}$. If $\pi \ge 2$, set all the coefficients of the level
-equal to $C_g2^{-\lev}$, which again saturates Assumption~5: each chunk has
+equal to $C_g2^{-\lev}$, which again saturates Assumption~\ref{ass:besov}: each chunk has
 norm $|G|^{1/2}C_g2^{-\lev} \ge b^{1/2}C_g2^{-\lev} \ge t$, and the level
 contributes $tC_g2^{-\lev}\sum_{G}|G|^{1/2} \ge tC_g2^{-\lev}k_{\lev}b^{1/2}
 \ge tC_gb^{-1/2}/2$. In both cases the contribution is at least
@@ -1224,7 +1223,7 @@ $\RGone(\thetastar;\lamGone) \lesssim (\bn/n)^{1/2} +
 (\bn/n)^{2s/(2s+1)}\bn^{\{(2/\pi-1)_{+}-2s\}/(2s+1)} = (\bn/n)^{1/2} +
 n^{-2s/(2s+1)}\bn^{(2/\pi-1)_{+}/(2s+1)}$, and the first term is of smaller
 order because $2s/(2s+1) < 1/2$. The bias and the conditions on $J_n$ are
-those of the proof of Theorem~1: $c \ge s/\{(2s+1)\seff\}$ gives
+those of the proof of Theorem~\ref{thm:main}: $c \ge s/\{(2s+1)\seff\}$ gives
 $\mathcal{B}_{J_n}^{2} \lesssim n^{-2s/(2s+1)}$, and $c < 1$ gives
 $2^{J_n} \le 2n$ and $pq2^{J_n}\log(pq2^{J_n})/n \to 0$.
 

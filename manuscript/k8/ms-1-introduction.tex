@@ -1,36 +1,4 @@
-% RASCUNHO E12.2h (2026-12-07): o §1 (Introduction) da k = 8, pela RV1 R4 (D137) e pelo
-% esqueleto (docs/esqueleto-k8.md §1, §5). Pela RV1 R1 o texto final e do autor.
-% Sem marcacao de cor (D158): a revisao contra a k = 7 sai do latexdiff da E12.4.
-% So chaves de manuscript/k8-skel/refs-keep.txt (15, as do item 5); nenhum numero digitado (macros \num*).
-% Medida (copia do esqueleto, measure.sh full): 2,88 paginas de 2,88; 0 erros.
-%
-% Lista de conferencia (afirmacao -> fonte; linhas dos rascunhos de 2026-12-07):
-%  P1 a pergunta da aplicacao (a fracao de NOx emitida como NO2; nove blocos) -> ms-6:6-33;
-%     o modelo aditivo de coeficientes -> ms-2:24-27.
-%  P2 splines/nucleos com suavidade global, wavelets e l1, os usos anteriores -> k7/ms-1:18-33;
-%     Klopp e Pensky (um modulador, covariaveis independentes, s' > 1/2) -> k7/ms-1:35-62, ms-3:105-118.
-%  P3 o estimador (pedacos de ordem log n, constantes sem penalidade, razao dos pesos) -> ms-2:104-132.
-%  (1) cruzados e dependencia, sem Kronecker -> prop:gram (ms-3:136-156, 145); o autovalor no lugar da
-%     compatibilidade, constantes perfiladas -> thm:oracle e ms-3:209-214; a taxa nao linear numa
-%     janela com s' > s/(2s+1) -> thm:main (ms-3:87-114, 93); s' = 1/2 onde a componente salta ->
-%     ms-5:31; fora de Klopp e Pensky (s' > 1/2) -> k7/ms-1:59-64; a cota inferior para todo q, (X,U)
-%     dependentes, otima com pi >= 2 -> Theorem S6.2, ms-3:113-118.
-%  (2) triagem sem separacao, recuperacao -> cor:threshold e ms-3:293; guarda a taxa -> Corollary S7.1
-%     (ms-3:308-311); nos concorrentes -> ms-5:60, tab:sim-struct; t_1se a frente no modelo maior,
-%     com t_min o bsgl (\numSimLargeMinExactBsgl contra \numSimLargeMinExactWafc) -> ms-5:112-113 (D169);
-%     a aplicacao: t_1se zera nox:doy e ws:hr, que os dois splines limiarizados mantem -> ms-6:63,
-%     tab:app-struct (as adagas; D153).
-%  (3) software de group lasso, as mesmas dobras -> ms-4:14, 51-53; custo so com muitos blocos (R4,
-%     D137): ate \numSimTimeWafcHigh s com 16 e 24 blocos contra \numSimTimeRemlMixed e
-%     \numSimTimeRemlLarge s; nao com 6 (gam.reml \numSimTimeRemlLow a \numSimTimeRemlHigh s) ->
-%     ms-5:140-145; nove blocos: \numAppTimeWafc entre \numAppTimeGamReml (gam.reml) e
-%     \numAppTimeGamCv (gam.cv) s -> tab:app-pred e time-marylebone.csv (D170).
-%  A notacao (\lmin, \lmaxx, \opnorm, \norm{}_\pi) foi ao §2, junto de \normn (D170).
-%  P5 predicao qualificada (D115): \numSimInhRemlGain e \numSimMixRemlGain abaixo do gam.reml em
-%     n = 1000 -> ms-5:82, tab:sim-pred; perde nas suaves, em n = 2000 e com n <= 500 na inhomogeneous
-%     -> ms-5:85-90; aplicacao: empata com t_min, \numAppBehindOnese atras com t_1se -> ms-6:93-95.
-%  O que o texto nao diz (D169): que o WAFC lidera a estrutura em geral; nada da mixed.snr1, da
-%     trend e da Beijing, que a §5, a §6 e o S10 dizem contra ele.
+% k = 8: rascunho da E12.2h (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Introduction}
 \label{sec:intro}
 
@@ -73,12 +41,12 @@ nonlinear wavelet approximation whenever the effective smoothness $\seff$
 exceeds $s/(2s+1)$ (Theorem~\ref{thm:main}); the regime
 $s/(2s+1) < \seff \le 1/2$, which contains components with jumps, is outside
 the result of Klopp and Pensky. A lower bound for any number of modulators
-and dependent covariates (Theorem~S6.2) makes
+and dependent covariates (Theorem~\ref{thm:lower}) makes
 the rate minimax optimal when the Besov integrability index is at least two.
 
 Second, a threshold on the norms of the fitted components removes null
 components without a separation condition, recovers the structure under one
-(Corollary~\ref{cor:threshold}), and keeps the rate (Corollary~S7.1).
+(Corollary~\ref{cor:threshold}), and keeps the rate (Corollary~\ref{cor:thrisk}).
 Applied to splines and two group lassos, it shows that which method
 recovers the structure most often depends on the rule: in the larger model of
 Section~\ref{sec:simulation}, the WAFC under the default $t_{\rm 1se}$, the

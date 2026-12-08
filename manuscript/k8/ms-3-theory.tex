@@ -1,11 +1,4 @@
-% RASCUNHO E12.2b (2026-12-07): o §3 (Theory) da k = 8, pelo esqueleto
-% (docs/esqueleto-k8.md §1, §2; D156, D158). Pela RV1 R1 o texto final e do autor.
-% Os enunciados sao os da k = 7 (manuscript/k7/ms-3-theory.tex), auditados na E10.4,
-% renumerados pela tabela do §2 do esqueleto; as mudancas estao em docs/handoff-E12.2b.md.
-% Sem marcacao de cor (D158): a revisao contra a k = 7 sai do latexdiff da E12.4.
-% A prosa e a minima que o orcamento de 7,8 paginas admite; a versao longa (k = 7,
-% ms-3-theory.tex:50-64, 116-161, 225-241, 308-345, 386-397, 452-509, 532-584,
-% 646-692, 723-728) e a fonte se o autor quiser devolver uma leitura.
+% k = 8: rascunho da E12.2b (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Theory}
 \label{sec:theory}
 
@@ -113,7 +106,7 @@ $2\seff/(2\seff+1)$ of linear approximation; the two separate when $\pi < 2$,
 where the penalty pays for itself. With Gaussian errors and any law of
 $(\bX,\bU)$ under Assumptions~\ref{ass:X} and~\ref{ass:U}, the minimax risk
 over the class of Assumption~\ref{ass:besov} is at least of order
-$pq\,n^{-2s/(2s+1)}$ for every $\pi$ (Theorem~S6.2 in the Supplementary
+$pq\,n^{-2s/(2s+1)}$ for every $\pi$ (Theorem~\ref{thm:lower} in the Supplementary
 Material), the regression counterpart of
 \citet[Theorem~5]{Donoho-Johnstone-1998} and an extension of
 \citet[Theorem~1]{Klopp-Pensky-2015} to several modulators that depend on the
@@ -126,7 +119,7 @@ whether it is necessary is not known.
 \label{sec:approx}
 
 The squared bias of $\WJ$ is of order $2^{-2J\seff}$ whatever the dependence
-between $\bX$ and $\bU$ (Lemma~S3.1); the dependence enters through the
+between $\bX$ and $\bU$ (Lemma~\ref{lem:bias}); the dependence enters through the
 design. Let $\bPsi(u) \in \R^{K}$, $K = 1 + q\NJ$, collect the constant and the
 wavelets of the modulators, so that a row of $\bZ$ is a permutation of
 $\bX \otimes \bPsi(\bU)$, and write $\Gram = \E(\bZ\bZ\T)$,
@@ -210,19 +203,19 @@ The cone of the usual analysis \citep[Chapter~6]{buhlmann2011statistics} is
 avoided by the design condition, which cannot hold when $p + d > n$; the
 constant terms are profiled out, and $\gtil \ge \lmin(\Gramhat)$ by the Schur
 complement. The penalty is calibrated chunk by chunk by the tail bound of
-\citet[Theorem~2.1]{Hsu-Kakade-Zhang-2012} (Lemma~S5.2), and
+\citet[Theorem~2.1]{Hsu-Kakade-Zhang-2012} (Lemma~\ref{lem:calib-blocks}), and
 \eqref{eq:lambda} dominates $\pen_{w}$ with probability tending to one.
 Theorem~\ref{thm:main} follows from part~(iii) at the comparator that keeps
 the chunks of $\thetastar$ with squared norm above a level of order $\bn/n$:
-the bound is the ideal risk over chunks (Corollary~S5.1), which
+the bound is the ideal risk over chunks (Corollary~\ref{cor:ideal}), which
 Assumption~\ref{ass:besov} controls with no further condition
-(Lemma~S6.1). Read at the oracle, the theorem gives the rate
+(Lemma~\ref{lem:weak}). Read at the oracle, the theorem gives the rate
 $n^{-2\seff/(2\seff+1)}$ of linear approximation when $2^{J_n}$ is the least
-power of two not below $n^{1/(2\seff+1)}$ (Theorem~S6.1), and the rate
-$\rhoG = n^{-\seff/(2\seff+1)}$ for the components (Corollary~S6.1). The
+power of two not below $n^{1/(2\seff+1)}$ (Theorem~\ref{thm:sieve}), and the rate
+$\rhoG = n^{-\seff/(2\seff+1)}$ for the components (Corollary~\ref{cor:components}). The
 components need the design condition; the prediction rate of
-Theorem~\ref{thm:main} needs it only when $s \ge 1/2$ (Proposition~S6.3), and
-without it Proposition~S6.1 gives a slower one.
+Theorem~\ref{thm:main} needs it only when $s \ge 1/2$ (Proposition~\ref{prop:truncated}), and
+without it Proposition~\ref{prop:slow} gives a slower one.
 
 \begin{remark}[More columns than observations]
 \label{rem:wide}
@@ -233,7 +226,7 @@ $\normn{\widehat{f}-f}^{2} \le 18\pen\nGw{\thbar} + 24\normn{\bbar}^{2} + 3\norm
 for every comparator, also when $p + d > n$ and $\Gramhat$ is singular. This
 is the situation of the mixed cell of Section~\ref{sec:simulation}, where
 already $J = 6$ gives $d = \numMixedColumns$ penalized columns for $n = 1000$.
-Proposition~S6.1 in the Supplementary Material turns the bound into a rate
+Proposition~\ref{prop:slow} in the Supplementary Material turns the bound into a rate
 with the deterministic penalty \eqref{eq:lambda}, which needs
 $\lmaxx(\Gramhat) \le \Lambda$; its condition
 $pq2^{J_n}\log(pq2^{J_n})/n \to 0$, which makes $d/n$ tend to zero, enters
@@ -285,7 +278,7 @@ components, on which $\widehat{\mathcal{S}}(t) = \mathcal{S}$ for every $t$
 with  $\bar{\Delta}^{\Gcal}_n \le t < \nu_{\min,n} - \bar{\Delta}^{\Gcal}_n$; here
  $\bar{\Delta}^{\Gcal}_n \le c(\alpha,\alpha')\rhoG$ is an explicit bound on
 $\max_{(\cv,\md)}\lVert \widehat{g}_{\cv\md} - \gcomp{\cv}{\md}
-\rVert_{L_2[0,1]}$, given in the proof (Section~S7 of the Supplementary
+\rVert_{L_2[0,1]}$, given in the proof (Section~\ref{sec:supp-recovery} of the Supplementary
 Material).
 \end{enumerate}
 \end{corollary}
@@ -308,9 +301,9 @@ $\widehat{f}^{(t)} = \Amat\chat + \Bmat\thetahat^{(t)}$.
 This estimator costs nothing in rate: its error, in prediction and for the
 components, is $O_p\{(\rhoG)^{2} + t_n^{2}\}$ with no separation, and under
 Assumption~\ref{ass:sep}, with $\limsup_n t_n/\nu_{\min,n} < 1$, it keeps the
-rate $(\rhoG)^{2}$ of the unthresholded fit (Corollary~S7.1 in the
+rate $(\rhoG)^{2}$ of the unthresholded fit (Corollary~\ref{cor:thrisk} in the
 Supplementary Material). The result prices any threshold; it does not say
 which one a data-driven rule selects. A polynomial term of degree $d_P$ (Section~\ref{sec:tuning})
 raises the order of approximation of a nonperiodic component in $C^{s}[0,1]$
-from $\min(s, 1/2)$ to $\min(s, d_P + 1/2)$ (Lemma~S8.3); a rate for the
+from $\min(s, 1/2)$ to $\min(s, d_P + 1/2)$ (Lemma~\ref{lem:approx-poly}); a rate for the
 estimator with it is open (Section~\ref{sec:discussion}).

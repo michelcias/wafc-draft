@@ -6,10 +6,7 @@ O plano é o [`plano-fase2.md`](plano-fase2.md), ratificado (D83 a D90).
 **Etapa corrente:** lote de 2026-12-05: L15 e E10.5 fechadas, L16 parcial;
 E9.1a, E10.4a e E9.3a fechadas; E9.1b pronta à espera do aviso; cartões de
 E10.3, E10.4 b a e e E10.7.
-**Versão viva do manuscrito:** `k = 7` (`manuscript/ms_7.tex`, `supp_7.tex`,
-`references_7.bib`; o texto em `manuscript/k7/`, uma seção por arquivo). É o
-texto limpo da `k = 6`, com a rodada `colR1` aceita (D86), mais a `colR2`
-em curso (E10.7, E10.3b): **73 e 114 páginas**, contra o teto de 40. As versões 1 a 6 ficam intactas.
+**Versão viva do manuscrito:** `k = 8` (`manuscript/ms_8.tex`, `supp_8.tex`, `references_8.bib`; o texto em `manuscript/k8/`, uma seção por arquivo; reescrita inteira pelo esqueleto da E12.1, D156, D158): **40 e 118 páginas**, no teto de 40. A revisão do autor contra a `k = 7` está em `manuscript/diff/ms_7-vs-8.pdf` (pergunta 128). As versões 1 a 7 ficam intactas.
 **Cor da rodada corrente:** `colR2`.
 
 Este arquivo é a cabeça: diz onde o trabalho está, não como chegou lá. Tem
@@ -114,7 +111,7 @@ aberta e ainda sem cartão.
 | E12.2e, g2, h, i: §5; supp S9; resumo e §1; §7 (`docs/esqueleto-k8.md` §7) | e **fechada** (7,11 de 7,23 páginas, D169); g2 **fechada** (S9 com 27 páginas, supp com 119, D170); h **fechada** (1,17 e 2,88 páginas); i **fechada** (314 palavras, pergunta 130); com todos os rascunhos, 41 páginas (D171) | ver o esqueleto | E12.1; d: E11.3c; e: E11.6; f: E12.2b; g: d, e; h: a-e; i: todas |
 | ~~E12.3a~~, números em macros nos rascunhos feitos | **fechada** em 2026-12-07: 30 macros, `check-numbers.R` OK, páginas iguais; D164 | sonnet/medium | |
 | E12.3b, o resto (§5, S9, S10, resumo, §1, §7) e a conferência inteira | **fechada** (114 macros, nenhuma entrada fora do repositório, D172; o custo do `gam.ad` passa à E12.4) | sonnet/medium | E11.6, E12.2e, g, h, i |
-| E12.4, compilação, páginas, passada de coerência | **aberta** na Reserva 03 (`docs/tarefas/E12.4.md`) | opus/medium | E12.2, E12.3 |
+| E12.4, compilação, páginas, passada de coerência | **fechada**: `ms_8` 40 páginas, `supp_8` 118, 0 erros e 0 indefinidos; sem cortes da D171; VCBART verificado; falta a D170 a (E11.8) | opus/medium | E12.2, E12.3 |
 | E12.5, leitura das provas | | autor e coautor | E12.2 |
 | E7, submissão (com a declaração da L16 e a D119) | | autor | E12 |
 
@@ -144,11 +141,9 @@ A 127 virou D154 (2026-12-07). As de 119 a 126 (RV1) e a 116 viraram D137 a D145
 
 ## 5. Próximo passo
 
-1. **Em curso:** E12.4 (juntar `ms_8`, `supp_8`, `references_8`; cortar pela D171; arremates da D160 a D172 e da pergunta 130; `latexdiff`; Reserva 03) e E11.8 (o custo do `gam.ad`, Reserva 15).
+1. **Em curso:** E11.8 (o custo do `gam.ad`, Reserva 15); ao fechar, a D170 a entra no `ms_8` (uma oração da §5, a folga é de meia página) e no S9. Depois, a E12 está fechada: E12.5 (leitura humana, pergunta 118) e E7 são do autor.
 2. **D123 lembrada ao autor** na leitura do G4 (pergunta 110). O `renv.lock` já tem o `WaveBased` 2.10-1 (D112).
-3. **Ao regerar tabela ou figura para a `k = 7`:** os geradores
-   (`manuscript/tables/make-*.R`, `figures/make-*.R`) ainda escrevem
-   `\color{colR1}` no float; trocar por `colR2` ou tirar (E12.3).
+3. **Os geradores da `k = 8`** estão em `manuscript/k8/tables/` e `k8/figures/` e leem só `results/` (D172); os da `k = 7` ficam como estão.
 4. **Sem bloquear, herdadas da fase 1:** as perguntas 12, 13, 14, 21, 27,
    32, 35, 36 e 39, em `estado/perguntas.md`.
 

@@ -1,8 +1,4 @@
-% RASCUNHO E12.2g1 (2026-12-07): o S10 do supp da k = 8, de
-% manuscript/k7/supp-S10-applications-further-results.tex, pelo esqueleto (docs/esqueleto-k8.md
-% §1, §3; D85, D146, D156, D163, D164). Sem marcacao de cor (D158). O Marylebone com a data sai.
-% Tabelas e macros geradas: manuscript/k8/tables/make-supp-app.R (--check confere as afirmacoes
-% abaixo). O tempo por ajuste nao entra (D152).
+% k = 8: rascunho da E12.2g1 (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \input{k8/tables/supp-app-numbers}
 \section{The application: further results}
 \label{sec:supp-app}
@@ -10,7 +6,7 @@
 \subsection*{The record of the design and the tuning of the nine-block fits}
 
 % D163(c); docs/desenho-E11.2c.md e o diario da E11.2c.
-The model, the methods and the rule for reading the structure in Section 6 of
+The model, the methods and the rule for reading the structure in Section~\ref{sec:application} of
 the paper were written in a document stamped \sappFreezeDate{} at
 \sappFreezeTime{} (UTC$-3$), before any fit to the response. Its wording was
 corrected at \sappWordingTime{}, and the first fit started at
@@ -28,7 +24,7 @@ smallest ones.
 
 \subsection*{The four-block model}
 
-The four-block model of Section 6 of the paper has the same data, response and
+The four-block model of Section~\ref{sec:application} of the paper has the same data, response and
 splits, with the background and the slope on NOx modulated by the wind
 direction and the hour of the day only. The splines are cyclic, with $k$
 chosen by REML, by GCV or by cross-validation, and one fit by REML has AR(1)
@@ -73,13 +69,13 @@ the hour as a fraction of the day, and the relative humidity, computed from
 the temperature and the dew point by the Magnus formula. Every coefficient is
 modulated by both, so that $p = 4$, $q = 2$ and the model has eight blocks.
 
-The partitions and the folds are blocks of weeks, as in Section 6 of the
+The partitions and the folds are blocks of weeks, as in Section~\ref{sec:application} of the
 paper. The WAFC takes $J \in \{2,\dots,8\}$, with the day of the year periodic,
 as the periodized basis is. The splines are the thin plate regression splines
 of \texttt{mgcv}, not constrained to be periodic, with $k \le 80$ per modulator
 chosen by REML, by GCV or by cross-validation over the same folds as the WAFC;
 the last row of the comparison is the model with constant coefficients. The
-adaptive spline of the simulation study of Section 5 of the paper was not run
+adaptive spline of the simulation study of Section~\ref{sec:simulation} of the paper was not run
 on these data: the application keeps the splines with which it was studied, and
 the comparison therefore does not cover a locally adaptive smoother.
 

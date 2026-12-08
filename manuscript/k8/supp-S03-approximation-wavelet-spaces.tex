@@ -1,21 +1,20 @@
-% RASCUNHO E12.2f (2026-12-07): S3 da k = 8, de manuscript/k7/supp-S03-approximation-wavelet-spaces.tex.
-% Renumeracao e enunciados que descem do corpo; provas sem mudanca de conteudo.
-% Sem marcacao de cor (D158); a revisao contra a k = 7 sai do latexdiff.
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section[\texorpdfstring{Approximation by the wavelet spaces $\WJ$}{Approximation by the wavelet spaces W\_J}]{Approximation by the wavelet \texorpdfstring{spaces $\WJ$}{spaces W\_J}}
+\label{sec:supp-approximation}
 \setcounter{equation}{0}
 
 % derivations/02-aproximacao-besov.tex, Lema 2 e Corolario 1 (numeracao
 % global). Na k = 7 era o Lemma 2 do corpo (ms-3-theory.tex).
 \begin{lemma}[Approximation bias]
 \label{lem:bias}
-Under Assumptions 4 and 5, for every pair $(\cv,\md)$ and every $J \ge 0$,
+Under Assumptions~\ref{ass:basis} and \ref{ass:besov}, for every pair $(\cv,\md)$ and every $J \ge 0$,
 \[
   \bigl\lVert \gcomp{\cv}{\md} - \PiJ\gcomp{\cv}{\md}
   \bigr\rVert_{L_2[0,1]}^{2}
   \;=\; \sum_{\lev \ge J}\norm{\theta^{*}_{\cv\md,\lev\cdot}}_{2}^{2}
   \;\le\; \frac{C_g^{2}}{1-2^{-2\seff}}\,2^{-2J\seff} .
 \]
-If in addition Assumptions 2 and 3 hold, then, with
+If in addition Assumptions~\ref{ass:X} and \ref{ass:U} hold, then, with
 $f_J(x,u) = \sum_{\cv}x_{\cv}\{\lvl{\cv} +
 \sum_{\md}(\PiJ\gcomp{\cv}{\md})(u_{\md})\}$,
 \begin{equation}
@@ -44,7 +43,7 @@ $\norm{a}_2 \le \norm{a}_{\pi}$ when $\pi \le 2$, and
 $\norm{a}_2 \le (2^{\lev})^{1/2-1/\pi}\norm{a}_{\pi}$ by Hölder's inequality
 when $\pi > 2$. In both cases $\norm{\theta_{\lev\cdot}}_2 \le
 2^{\lev(1/2-1/\pi)_{+}}\norm{\theta_{\lev\cdot}}_{\pi}$, and
-Assumption 5 gives
+Assumption~\ref{ass:besov} gives
 \[
   \norm{\theta_{\lev\cdot}}_2 \;\le\;
   C_g\,2^{-\lev\{s+1/2-1/\pi-(1/2-1/\pi)_{+}\}}
@@ -76,7 +75,7 @@ Markov's inequality.
 
 \begin{lemma}[Uniform approximation error]
 \label{lem:sup}
-Under Assumptions 4 and 5 with $s > 1/\pi$, each component has a continuous
+Under Assumptions~\ref{ass:basis} and \ref{ass:besov} with $s > 1/\pi$, each component has a continuous
 version and, for every $J \ge 0$,
 \[
   \norm{\gcomp{\cv}{\md}-\PiJ\gcomp{\cv}{\md}}_{\infty}
@@ -102,13 +101,13 @@ is the geometric sum of the displayed bounds, and the statement for $f-f_J$ is
 the triangle inequality over the $pq$ terms.
 \end{proof}
 
-The next proposition is the one referred to in Section 2.2 of the paper: it
+The next proposition is the one referred to in Section~\ref{sec:sieve} of the paper: it
 quantifies what the periodized basis charges for a component that does not
 match at the two ends of the interval.
 
 \begin{proposition}[Cost of periodization]
 \label{prop:periodization}
-Let the basis be as in Assumption 4 and let
+Let the basis be as in Assumption~\ref{ass:basis} and let
 $g \in \Besov{s}{\pi}{r}[0,1]$, the Besov space of the interval and not of the
 circle, with $s > 1/\pi$, $N > s$ and $\int_0^1 g = 0$. Then there is a
 constant $C$ depending on $g$, on $\psi$ and on $(s,\pi)$ such that, for every
@@ -151,8 +150,8 @@ boundary contribution of the level is of order $2^{-\lev}$. The failure of
 uniform convergence is that of any wavelet series at a jump.
 \end{proof}
 
-Under Assumption 5 nothing changes, since that assumption is already a
-periodic one; what Proposition S3.1 gives is the price of its failure. With
+Under Assumption~\ref{ass:besov} nothing changes, since that assumption is already a
+periodic one; what Proposition~\ref{prop:periodization} gives is the price of its failure. With
 the basis of \citet*{cohen1993wavelets} the space $\VJ$ reproduces polynomials
 of degree below $N$ and its basis characterizes $\Besov{s}{\pi}{r}[0,1]$
 without periodicity \citep[Section 3.9]{Cohen-2003}, so Lemma \ref{lem:bias} holds with

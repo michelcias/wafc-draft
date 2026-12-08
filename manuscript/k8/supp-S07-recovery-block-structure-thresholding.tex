@@ -1,11 +1,10 @@
-% RASCUNHO E12.2f (2026-12-07): S7 da k = 8, de manuscript/k7/supp-S07-recovery-block-structure-thresholding.tex.
-% Renumeracao e enunciados que descem do corpo; provas sem mudanca de conteudo.
-% Sem marcacao de cor (D158); a revisao contra a k = 7 sai do latexdiff.
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Recovery of the block structure by thresholding}
+\label{sec:supp-recovery}
 \setcounter{equation}{0}
 
 Throughout this section $\nu_{\cv\md}$, $\widehat{\nu}_{\cv\md}$, $\mathcal{S}$,
-$\widehat{\mathcal{S}}(t)$,  $\rhoG$ and $\nu_{\min,n}$ are as in Section 3.5 of the paper,
+$\widehat{\mathcal{S}}(t)$,  $\rhoG$ and $\nu_{\min,n}$ are as in Section~\ref{sec:selection} of the paper,
 with $\widehat{\nu}_{\cv\md} = \lVert\widehat{g}_{\cv\md}\rVert_{L_2[0,1]}$,
 $\nu_{\min} = \min_{(\cv,\md)\in \mathcal{S}}\nu_{\cv\md}$ for a fixed sample size, and
 \[
@@ -150,7 +149,7 @@ $\ESig$ is smaller than $2\Lambda/\gamma$.
 
 % derivations/06-selecao-limiar.tex, provas do Corolario 12, da Observacao
 % rem:adaptativa-blocos e do Corolario 13 (adendo de E1.12).
-\subsection*{Proof of Corollary 1}
+\subsection*{Proof of Corollary~\ref{cor:threshold}}
 
 \emph{A nonasymptotic bound on $\Delta$.} Work at $J = J_n$ and
 $\pen = \lamG$, and intersect $\Acal$, the event $\Ecal$ of
@@ -159,7 +158,7 @@ $\{\normn{\bb}^{2} \le \mathcal{B}_{J_n}^{2}/\alpha'\}$; the intersection has
 probability at least $1 - \alpha - \alpha' - \Prob(\Acal^{c})$, by
 Lemma~\ref{lem:calib-blocks}, Markov's inequality and Lemma~\ref{lem:bias}. On $\Acal$,
 $\Ecal \subseteq \Tw$ and $\gtil > \gamma/2$ (Lemma~\ref{lem:regime}), and
-Theorem~2(ii) with the comparator $\betastar$ and
+Theorem~\ref{thm:oracle}(ii) with the comparator $\betastar$ and
 $\Wcal(\Gzero(\thetastar)) \le \Wcal(\Gcal_{n})$ gives, with
 $v = \thetahat - \thetastar$,
 \[
@@ -183,11 +182,11 @@ $C_g^2(1-2^{-2\seff})^{-1}2^{-2J_n\seff}$. By $(x+y)^2 \le 2x^2 + 2y^2$,
 with $(\lamG)^{2}\Wcal(\Gcal_{n}) \le \varrho^{2}(\lamGone)^{2}|\Gcal_{n}|$ by
 Lemma~\ref{lem:calib-blocks}(iii). The residual probability
 $\Prob(\Acal^{c})$ tends to zero by Lemma~\ref{lem:regime} and does not depend
-on the components; it is the $\omega_n$ of Corollary~1(iii), and by
-Lemma~S7.1(iii) this paragraph is the proof of that part. The bound
+on the components; it is the $\omega_n$ of Corollary~\ref{cor:threshold}(iii), and by
+Lemma~\ref{lem:sandwich}(iii) this paragraph is the proof of that part. The bound
 $\bar{\Delta}^{\Gcal}_n$ depends on the components only through the constants
-of Assumption~5, so everything above holds uniformly over the class, which is
-what allows the target to vary with $n$ in Assumption~6.
+of Assumption~\ref{ass:besov}, so everything above holds uniformly over the class, which is
+what allows the target to vary with $n$ in Assumption~\ref{ass:sep}.
 
 \emph{The order of $\bar{\Delta}^{\Gcal}_n$.} By the proof of Theorem~\ref{thm:sieve},
 $(\lamG)^{2}\Wcal(\Gcal_{n}) \le \bar\varrho^{2}C_{\pen}\sigma^{2}pq(\bn +
@@ -201,30 +200,30 @@ $\Prob\{\Delta > c(\epsilon/4,\epsilon/4)\rhoG\} < \epsilon$, that is
 $\Delta = O_p(\rhoG)$, uniformly over the class.
 
 \emph{Part (i).} If $t_n/\rhoG \to \infty$, then $\Prob(\Delta \le t_n) \to 1$,
-and on that event Lemma~S7.1(i) with $\bar{\Delta} = \Delta$ gives
+and on that event Lemma~\ref{lem:sandwich}(i) with $\bar{\Delta} = \Delta$ gives
 $\widehat{\mathcal{S}}(t_n) \subseteq \mathcal{S}$. No property of
 $\nu_{\min,n}$ has been used.
 
 \emph{Part (ii).} If $\mathcal{S}$ is empty, part (ii) is part (i). Otherwise,
 the condition $\limsup_n t_n/\nu_{\min,n} < 1$ gives $\eta > 0$ and $n_0$ with
-$\nu_{\min,n} - t_n \ge \eta\,\nu_{\min,n}$ for $n \ge n_0$, and Assumption~6
+$\nu_{\min,n} - t_n \ge \eta\,\nu_{\min,n}$ for $n \ge n_0$, and Assumption~\ref{ass:sep}
 gives $(\nu_{\min,n} - t_n)/\rhoG \ge \eta\,\nu_{\min,n}/\rhoG \to \infty$.
 Hence $\Prob(\Delta \le t_n) \to 1$ and
 $\Prob(\Delta < \nu_{\min,n} - t_n) \to 1$, and on the intersection of the two
-events Lemma~S7.1(iii) with $\bar{\Delta} = \Delta$ gives
+events Lemma~\ref{lem:sandwich}(iii) with $\bar{\Delta} = \Delta$ gives
 $\widehat{\mathcal{S}}(t_n) = \mathcal{S}$. For the existence,
 $t_n = (\rhoG\nu_{\min,n})^{1/2}$ has
 $t_n/\rhoG = (\nu_{\min,n}/\rhoG)^{1/2} \to \infty$ and
 $t_n/\nu_{\min,n} = (\rhoG/\nu_{\min,n})^{1/2} \to 0$. \qed
 
-\emph{At the resolution of Theorem~1.} Theorem~1 gives
+\emph{At the resolution of Theorem~\ref{thm:main}.} Theorem~\ref{thm:main} gives
 $\sum_{\cv,\md}\lVert\widehat{g}_{\cv\md}-\gcomp{\cv}{\md}\rVert^2_{L_2[0,1]}
-= O_p\{(\rhoGt)^{2}\}$, with $\rhoGt$ as in Section~3.5 of the paper, hence
+= O_p\{(\rhoGt)^{2}\}$, with $\rhoGt$ as in Section~\ref{sec:selection} of the paper, hence
 $\Delta = O_p(\rhoGt)$, and the bound in its proof depends on the components
-only through the constants of Assumption~5 and of the design, so that this
+only through the constants of Assumption~\ref{ass:besov} and of the design, so that this
 holds uniformly over the class. The proofs of parts (i) and (ii) above use
 nothing about $\Delta$ beyond $\Delta = O_p(\rhoG)$ uniformly over the class,
-together with Lemma~S7.1 and Assumption~6, and they go through verbatim with
+together with Lemma~\ref{lem:sandwich} and Assumption~\ref{ass:sep}, and they go through verbatim with
 $\rhoGt$ in place of $\rhoG$.
 
 % derivations/06-selecao-limiar.tex, Lema 16 e Corolario 13 (numeracao
@@ -232,19 +231,19 @@ $\rhoGt$ in place of $\rhoG$.
 \subsection*{The risk of the thresholded estimator}
 
 The next result prices any threshold, with $\thetahat^{(t)}$,
-$\widehat{g}^{(t)}_{\cv\md}$ and $\widehat{f}^{(t)}$ as in Section~3.5 of the
+$\widehat{g}^{(t)}_{\cv\md}$ and $\widehat{f}^{(t)}$ as in Section~\ref{sec:selection} of the
 paper.
 
 \begin{corollary}[Risk of the thresholded estimator]
 \label{cor:thrisk}
-Let $(\chat,\thetahat)$ be the fit of Corollary~1, let
+Let $(\chat,\thetahat)$ be the fit of Corollary~\ref{cor:threshold}, let
 $r_n = \rhoG$, and let $t_n \ge 0$.
 \begin{enumerate}
 \item[(i)] With no further assumption,
 $\sum_{\cv,\md}\lVert\widehat{g}^{(t_n)}_{\cv\md}-\gcomp{\cv}{\md}\rVert_{L_2[0,1]}^{2}
 = O_p(r_n^{2} + t_n^{2})$ and
 $\normn{\widehat{f}^{(t_n)}-f}^{2} = O_p(r_n^{2} + t_n^{2})$.
-\item[(ii)] If Assumption~6 holds
+\item[(ii)] If Assumption~\ref{ass:sep} holds
 and $\limsup_n t_n/\nu_{\min,n} < 1$, then with probability tending to one
 $\mathcal{S} \subseteq \widehat{\mathcal{S}}(t_n)$,
 \[
@@ -289,7 +288,7 @@ every $t$,
 with $\normn{\widehat{f}-f_{J_n}}^{2} \le 2\normn{\widehat{f}-f}^{2} +
 2\normn{\bb}^{2} = O_p(r_n^{2})$.
 
-\emph{Part (ii).} By Lemma~S7.1(ii), $\mathcal{S} \subseteq
+\emph{Part (ii).} By Lemma~\ref{lem:sandwich}(ii), $\mathcal{S} \subseteq
 \widehat{\mathcal{S}}(t_n)$ whenever $t_n < \nu_{\min,n} - \Delta$. With
 $\limsup_n t_n/\nu_{\min,n} < 1$ there are $\eta > 0$ and $n_0$ with
 $\nu_{\min,n} - t_n \ge \eta\nu_{\min,n}$ for $n \ge n_0$, and since
@@ -300,6 +299,6 @@ $\mathcal{S}_{J_n} \subseteq \mathcal{S}$, so does the second case of
 Lemma~\ref{lem:thrisk}(iii), which on $\ESig$ gives
 $\normn{\widehat{f}^{(t_n)}-f}^{2} \le
 (4\Lambda/\gamma)\normn{\widehat{f}-f_{J_n}}^{2} + 2\normn{\bb}^{2}$. If
-moreover $t_n/r_n \to \infty$, part (ii) of Corollary~1 gives
+moreover $t_n/r_n \to \infty$, part (ii) of Corollary~\ref{cor:threshold} gives
 $\Prob\{\widehat{\mathcal{S}}(t_n) = \mathcal{S}\} \to 1$, and
 Lemma~\ref{lem:thrisk}(ii) concludes. \qed

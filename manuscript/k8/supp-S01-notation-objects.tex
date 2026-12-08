@@ -1,9 +1,8 @@
-% RASCUNHO E12.2f (2026-12-07): S1 da k = 8, de manuscript/k7/supp-S01-notation-objects.tex.
-% Renumeracao e enunciados que descem do corpo; provas sem mudanca de conteudo.
-% Sem marcacao de cor (D158); a revisao contra a k = 7 sai do latexdiff.
+% k = 8: rascunho da E12.2f (2026-12-07), montado na E12.4; a lista de conferencia esta no cabecalho da versao do commit 222a482.
 \section{Notation and objects}
+\label{sec:supp-notation}
 
-The model, the basis and the estimator are those of Sections 2.1 to 2.3 of the
+The model, the basis and the estimator are those of Sections~\ref{sec:model-def} to \ref{sec:estimator} of the
 paper. We write $\bZ = [\Amat\;\Bmat]$ for the design matrix of equation
 (2.4), with $\Amat \in \R^{n\times p}$ the unpenalized block and
 $\Bmat \in \R^{n\times d}$, $d = pq\NJ$, the block of products; $\bY$, $f$ and
@@ -24,8 +23,8 @@ finally $\smax^2 = \max_a(\Gramhat)_{aa}$, the maximum being over the $d$
 penalized columns.
 
 
-For the penalty of equation (2.5), $\Gcal$ is the partition of the $d$
-penalized coordinates into the chunks of Section 2.3 of the paper, $|\Gcal|$
+For the penalty of equation~(\ref{eq:estimator}), $\Gcal$ is the partition of the $d$
+penalized coordinates into the chunks of Section~\ref{sec:estimator} of the paper, $|\Gcal|$
 the number of chunks, $\btheta_{G}$ and $|G|$ the subvector and the size of a
 chunk $G$, $w_{G} > 0$ its weight and $\varrho = \max_{G}w_{G}/\min_{G}w_{G}$
 the ratio of the weights; $\nGw{\btheta} = \sum_{G}w_{G}\norm{\btheta_{G}}_{2}$,
@@ -47,13 +46,13 @@ $\eta > 0$; it is nondecreasing in $\eta$, and, since
 $\min(u,\kappa\eta) \le \kappa\min(u,\eta)$ for $\kappa \ge 1$,
 $\Rid(\btheta;\kappa\eta) \le \kappa\Rid(\btheta;\eta)$. Finally
 $\gamma = \kappa_{1}c_{U}$, $\Lambda = \kappa_{2}C_{U} + \gamma/2$ is the
-constant of equation (3.1), and
+constant of equation~(\ref{eq:lambda}), and
 \[
   \ESig \;=\; \bigl\{\opnorm{\Gramhat - \Gram} < \gamma/2\bigr\};
 \]
-on $\ESig$, Weyl's inequality and Proposition 2(i) give
+on $\ESig$, Weyl's inequality and Proposition~\ref{prop:gram}(i) give
 $\lmin(\Gramhat) > \gamma/2$ and $\lmaxx(\Gramhat) < \Lambda$, and the matrix
-Bernstein bound in the proof of Proposition 2(ii), Section S4, gives
+Bernstein bound in the proof of Proposition~\ref{prop:gram}(ii), Section~\ref{sec:supp-gram}, gives
 $\Prob(\ESig) \to 1$ whenever $pq2^{J}\log(pq2^{J})/n \to 0$.
 
 
