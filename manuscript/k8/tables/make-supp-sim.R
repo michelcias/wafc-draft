@@ -2,11 +2,11 @@
 ## manuscript/tables/make-sim-supp.R e make-sim-vcbart.R (k = 7) e de make-sim.R (k = 8).
 ## Le:
 ##   results/tables/{core,arms,scale}/{summary,replicates,slopes}.csv  a producao E4.4
-##   wafc-studies/outputs/e116-g1/{structure,pairs}.csv                o limiar, 100 replicas
-##   wafc-studies/outputs/e116-g2/{ratios.csv,tables/summary.csv}      as trends, 100 replicas
-##   wafc-studies/outputs/e116-g4/{ratios.csv,tables/}                 o gam.ad
-##   wafc/cache/e91c/g1-table.csv e wafc/cache/e92c/g2.csv             os gates, 30 replicas
-## Os de wafc-studies/outputs/ e wafc/cache/ nao sao versionados.
+##   results/tables/e116/g1/{structure,pairs}.csv                o limiar, 100 replicas
+##   results/tables/e116/g2/{ratios.csv,tables/summary.csv}      as trends, 100 replicas
+##   results/tables/e116/g4/{ratios.csv,tables/}                 o gam.ad
+##   results/tables/e91c-e92c/g1-table.csv e results/tables/e91c-e92c/g2.csv             os gates, 30 replicas
+## Os de results/tables/{e116,e91c-e92c}/ sao copias versionadas dos da rodada (D170 e).
 ## Escreve tab-supp-sim-*.tex nesta pasta. Os tempos sao so os da E4.4 (D152).
 ## Uso (da raiz do repositorio ou de qualquer pasta):
 ##   Rscript manuscript/k8/tables/make-supp-sim.R
@@ -25,17 +25,17 @@ arms <- rbind(rd("results/tables/arms/summary.csv"), rd("results/tables/scale/su
 slopes <- rd("results/tables/core/slopes.csv")
 creps <- ok(rd("results/tables/core/replicates.csv"))
 areps <- ok(rd("results/tables/arms/replicates.csv"))
-g1 <- rd("wafc-studies/outputs/e116-g1/structure.csv")
-g1p <- rd("wafc-studies/outputs/e116-g1/pairs.csv")
-g2s <- rd("wafc-studies/outputs/e116-g2/tables/summary.csv")
-g2r <- rd("wafc-studies/outputs/e116-g2/ratios.csv")
-g2reps <- ok(rd("wafc-studies/outputs/e116-g2/tables/replicates.csv"))
-g4 <- rd("wafc-studies/outputs/e116-g4/ratios.csv")
-adsum <- rd("wafc-studies/outputs/e116-g4/tables/summary.csv")
-adreps <- ok(rd("wafc-studies/outputs/e116-g4/tables/replicates.csv"))
-adk <- rd("wafc-studies/outputs/e116-g4/tables/gam_k.csv")
-t30 <- rd("wafc/cache/e91c/g1-table.csv")
-p30 <- rd("wafc/cache/e92c/g2.csv")
+g1 <- rd("results/tables/e116/g1/structure.csv")
+g1p <- rd("results/tables/e116/g1/pairs.csv")
+g2s <- rd("results/tables/e116/g2/tables/summary.csv")
+g2r <- rd("results/tables/e116/g2/ratios.csv")
+g2reps <- ok(rd("results/tables/e116/g2/tables/replicates.csv"))
+g4 <- rd("results/tables/e116/g4/ratios.csv")
+adsum <- rd("results/tables/e116/g4/tables/summary.csv")
+adreps <- ok(rd("results/tables/e116/g4/tables/replicates.csv"))
+adk <- rd("results/tables/e116/g4/tables/gam_k.csv")
+t30 <- rd("results/tables/e91c-e92c/g1-table.csv")
+p30 <- rd("results/tables/e91c-e92c/g2.csv")
 
 ## ---- auxiliares ---------------------------------------------------------------------
 val <- function(d, cell, n, m, v) {
@@ -282,7 +282,7 @@ r0 <- vapply(sp, `[[`, 0, "r0"); r1 <- vapply(sp, `[[`, 0, "r1")
 n0 <- vapply(sp, `[[`, 0, "n0"); n1 <- vapply(sp, `[[`, 0, "n1")
 stopifnot(r0[4L] > 1, all(r0[-4L][n0[-4L] > 0] < 1), all(r1[n1 > 0] < 1))
 ## o motivo das falhas: arquivos de status da rodada
-st_dir <- file.path(root, "wafc-studies/outputs/e116-g4/status")
+st_dir <- file.path(root, "results/tables/e116/g4/status")
 status <- list.files(st_dir, "\\.csv$", full.names = TRUE)
 st <- do.call(rbind, lapply(status, function(f) {
   l <- readLines(f, warn = FALSE)

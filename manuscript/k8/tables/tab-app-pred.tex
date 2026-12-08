@@ -1,8 +1,8 @@
 % Tabela 5 da k = 8 (E12.2d), gerada por manuscript/k8/tables/make-app.R de
-% wafc/cache/e112c/e112c-splits.csv e gthr.cv-splitNN.rds (E11.2c, E11.2d). Nao editar a mao.
+% results/tables/e112c/e112c-splits.csv e gthr.cv-splitNN.rds (E11.2c, E11.2d). Nao editar a mao.
 % Tempo: mediana das particoes 1 a 3, wafc-studies/results/application/tables/time-marylebone.csv.
 \begin{table}[tp]
-\caption{Marylebone Road: test RMSE (ppb) over 20 partitions; mean ratio to the best nine-block spline; partitions below it; time per fit.}
+\caption{Marylebone Road: test RMSE (ppb) over 20 partitions; mean ratio to the best nine-block spline; partitions below it by a relative margin over $10^{-6}$; time per fit.}
 \label{tab:app-pred}\centering\small
 \begin{tabular}{llcccc}\hline
 Model & Method & RMSE & Ratio & Wins & Time (s) \\ \hline
@@ -13,7 +13,7 @@ Nine blocks & WAFC, $t_{\rm 1se}$ & 13.38 & 1.023 & 3 & 4.98 \\
  & GAM (CV) & 13.08 & 1.000 & -- & 9.38 \\
  & GAM (AR1) & 14.05 & 1.074 & -- & 4.75 \\
  & GAM (CV), $t_{\rm 1se}$ & 13.33 & 1.019 & 0 & 10.4 \\
- & GAM (CV), $t_{\min}$ & 13.08 & 1.000 & 7 & 10.4 \\
+ & GAM (CV), $t_{\min}$ & 13.08 & 1.000 & 4 & 10.4 \\
 \hline Four blocks & WAFC, $t_{\rm 1se}$ & 13.89 & 1.062 & 0 & 1.70 \\
  & WAFC, $t_{\min}$ & 13.65 & 1.043 & 0 & 1.70 \\
  & GAM (REML) & 13.64 & 1.043 & 0 & 0.839 \\

@@ -62,11 +62,7 @@ The default is $t_{\rm 1se}$, which favors a smaller structure; we recommend
 $t_{\min}$, which is aimed at prediction, when the signal is weak. There is no
 refit after thresholding, and neither rule is covered by a theorem.
 
-% Opcao poly (D124, D138, D154); numeros do G2 (30 replicas), wafc/cache/e92c/g2.csv.
+% Opcao poly (D124, D138, D154); numeros na Tabela 3 da §5 e no S9 (D161, D169).
 For components that trend, we recommend the polynomial term of
-Section~\ref{sec:estimator} with $d_P = 2$. In \numPolyReplicates{} replicates with monotone components, at $n = \numPolyNsmall$ and
-$\numPolyNlarge$, the root mean squared error relative to that of a generalized additive
-model fitted by restricted maximum likelihood averaged $\numPolyRatioDegZeroNsmall$ and $\numPolyRatioDegZeroNlarge$ with
-$d_P = 0$, $\numPolyRatioDegOneNsmall$ and $\numPolyRatioDegOneNlarge$ with $d_P = 1$, and $\numPolyRatioDegTwoNsmall$ and $\numPolyRatioDegTwoNlarge$ with
-$d_P = 2$. On periodic components, $d_P = 2$ raised the error by up to $\numPolyPeriodicLoss\%$, so
-the default remains $d_P = 0$.
+Section~\ref{sec:estimator} with $d_P = 2$ (Table~\ref{tab:sim-trend}). Because it
+raises the error on periodic components (Section~S9), the default remains $d_P = 0$.

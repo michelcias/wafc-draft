@@ -1,10 +1,10 @@
 ## E12.2e (2026-12-07): as Tabelas 1 a 3 da k = 8, a simulacao (docs/esqueleto-k8.md §4;
 ## D97, D124, D125, D141, D151, D168). Le:
 ##   results/tables/{core,scale}/{summary,replicates}.csv   a producao E4.4 (100 replicas)
-##   wafc-studies/outputs/e116-g4/tables/summary.csv        o gam.ad (E11.6)
-##   wafc-studies/outputs/e116-g1/structure.csv             a estrutura sob o limiar (E11.6)
-##   wafc-studies/outputs/e116-g2/ratios.csv                as celulas trend (E11.6)
-## Os tres ultimos nao sao versionados (como o wafc/cache/ da aplicacao).
+##   results/tables/e116/g4/tables/summary.csv        o gam.ad (E11.6)
+##   results/tables/e116/g1/structure.csv             a estrutura sob o limiar (E11.6)
+##   results/tables/e116/g2/ratios.csv                as celulas trend (E11.6)
+## Os tres ultimos sao copias versionadas dos da rodada (D170 e).
 ## Escreve tab-sim-pred.tex, tab-sim-struct.tex e tab-sim-trend.tex nesta pasta.
 ## Uso (da raiz do repositorio ou de qualquer pasta):
 ##   Rscript manuscript/k8/tables/make-sim.R
@@ -20,7 +20,7 @@ ok <- function(x) x[is.na(x[["error"]]) | x[["error"]] == "", ]
 summ <- rbind(rd("results/tables/core/summary.csv"), rd("results/tables/scale/summary.csv"))
 reps <- ok(rbind(rd("results/tables/core/replicates.csv"),
                  rd("results/tables/scale/replicates.csv")))
-ad <- rd("wafc-studies/outputs/e116-g4/tables/summary.csv")
+ad <- rd("results/tables/e116/g4/tables/summary.csv")
 
 ## ---- Tabela 1: predicao -------------------------------------------------------------
 cells <- c("smooth", "uneven", "inhomogeneous", "mixed", "scale", "null")
@@ -87,7 +87,7 @@ tab1 <- c(head1,
   "\\hline\\end{tabular}\\end{table}")
 
 ## ---- Tabela 2: estrutura ------------------------------------------------------------
-st <- rd("wafc-studies/outputs/e116-g1/structure.csv")
+st <- rd("results/tables/e116/g1/structure.csv")
 stopifnot(all(st[["reps"]] == 100L))
 scells <- c("scale", "inhomogeneous.snr1", "mixed.snr1")
 sget <- function(m) {
@@ -117,7 +117,7 @@ tab2 <- c(sub("Tabela 1", "Tabela 2", head1),
   "\\hline\\end{tabular}\\end{table}")
 
 ## ---- Tabela 3: trend ------------------------------------------------------------------
-tr <- rd("wafc-studies/outputs/e116-g2/ratios.csv")
+tr <- rd("results/tables/e116/g2/ratios.csv")
 stopifnot(all(tr[["reps"]] == 100L), all(tr[["pairs"]] == 100L))
 tm <- list(c("WAFC, $d_P = 0$", "wafc.cv1se"), c("WAFC, $d_P = 1$", "wafc.poly.cv1se"),
            c("WAFC, $d_P = 2$", "wafc.poly2.cv1se"), c("GAM (GCV)", "gam.gcv"))

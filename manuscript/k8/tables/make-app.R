@@ -1,5 +1,5 @@
 ## E12.2d (2026-12-07): as Tabelas 4 e 5 da k = 8, a aplicacao de nove blocos (D149, D150, D153).
-## Le os resultados da E11.2c e da E11.2d em wafc/cache/e112c/:
+## Le os resultados da E11.2c e da E11.2d em results/tables/e112c/:
 ##   e112c-blocks.csv   frequencias e amostra inteira do WAFC e do gam.reml limiarizado (por regra)
 ##   e112c-gthrcv.csv   o mesmo com o gam.cv limiarizado (extensao declarada, D150)
 ##   e112c-splits.csv   o RMSE de teste por particao (nove blocos; e os de quatro, pareados)
@@ -12,7 +12,7 @@
 args <- commandArgs(trailingOnly = FALSE)
 here <- dirname(normalizePath(sub("^--file=", "", args[grep("^--file=", args)])))
 root <- normalizePath(file.path(here, "..", "..", ".."))
-cache <- file.path(root, "wafc", "cache", "e112c")
+cache <- file.path(root, "results", "tables", "e112c")
 rd <- function(f) utils::read.csv(file.path(cache, f), stringsAsFactors = FALSE)
 
 blk <- rd("e112c-blocks.csv")
@@ -52,7 +52,7 @@ stopifnot(all(has(ext[["whole.cv1se"]], "W") == blk[["whole.wafc.cv1se"]]),
           all(has(ext[["whole.cv"]], "R") == blk[["whole.gam.cv"]]))
 tab4 <- c(
   "% Tabela 4 da k = 8 (E12.2d), gerada por manuscript/k8/tables/make-app.R de",
-  "% wafc/cache/e112c/e112c-gthrcv.csv (E11.2c, E11.2d). Nao editar a mao.",
+  "% results/tables/e112c/e112c-gthrcv.csv (E11.2c, E11.2d). Nao editar a mao.",
   "\\begin{table}[tp]",
   paste0("\\caption{Marylebone Road, nine blocks: the partitions, of 20, in which ",
          "each block is kept, by rule; a dagger marks the blocks kept on the whole ",
@@ -111,7 +111,7 @@ time_s <- vapply(keys, function(k) {
 rows5 <- character(length(R))
 for (i in seq_along(R)) {
   x <- R[[i]][[3L]]
-  wins <- if (is_spline9[i]) "--" else sprintf("%d", sum(x < best))
+  wins <- if (is_spline9[i]) "--" else sprintf("%d", sum(x < best * (1 - 1e-6)))
   rows5[i] <- sprintf("%s & %s & %.2f & %.3f & %s & %s \\\\",
                       R[[i]][[1L]], R[[i]][[2L]], mean(x), mean(x / best), wins,
                       time_s[i])
@@ -119,11 +119,12 @@ for (i in seq_along(R)) {
 rows5[9L] <- paste0("\\hline ", rows5[9L])
 tab5 <- c(
   "% Tabela 5 da k = 8 (E12.2d), gerada por manuscript/k8/tables/make-app.R de",
-  "% wafc/cache/e112c/e112c-splits.csv e gthr.cv-splitNN.rds (E11.2c, E11.2d). Nao editar a mao.",
+  "% results/tables/e112c/e112c-splits.csv e gthr.cv-splitNN.rds (E11.2c, E11.2d). Nao editar a mao.",
   "% Tempo: mediana das particoes 1 a 3, wafc-studies/results/application/tables/time-marylebone.csv.",
   "\\begin{table}[tp]",
   paste0("\\caption{Marylebone Road: test RMSE (ppb) over 20 partitions; mean ",
-         "ratio to the best nine-block spline; partitions below it; time per fit.}"),
+         "ratio to the best nine-block spline; partitions below it by a relative margin "
+         , "over $10^{-6}$; time per fit.}"),
   "\\label{tab:app-pred}\\centering\\small",
   "\\begin{tabular}{llcccc}\\hline",
   "Model & Method & RMSE & Ratio & Wins & Time (s) \\\\ \\hline",

@@ -27,7 +27,7 @@ add("numMixedColumns", sprintf("%d", as.integer(cell[["p"]] * cell[["q"]] * (2^J
     "pq(2^6 - 1), p e q da celula mixed em wafc-studies/config/core.yaml")
 
 ## ---- §4: a conferencia dos motores (D89, D145) ----------------------------------------
-f <- "wafc/cache/e113b/d89/d89.csv"
+f <- "results/tables/e113b-d89/d89.csv"
 d89 <- rd(f)
 d89 <- d89[d89[["split"]] > 0, ]  # a particao 0 e a amostra inteira
 stopifnot(all(d89[["same.J"]]), all(d89[["same.blocks"]]))
@@ -39,34 +39,8 @@ dmax <- max(unlist(d89[, rel]), na.rm = TRUE)
 add("numEngineDiffExp", sprintf("%d", as.integer(ceiling(log10(dmax)))),
     paste(f, "teto do log10 do maximo de", paste(rel, collapse = ", ")))
 
-## ---- §4: o termo polinomial (G2) ------------------------------------------------------
-f <- "wafc/cache/e92c/g2.csv"
-g2 <- rd(f)
-g <- function(method, cell, n, col) {
-  one(g2[g2[["method"]] == method & g2[["cell"]] == cell & g2[["n"]] == n, col])
-}
-meth <- c(Zero = "wafc.cv1se", One = "wafc.poly.cv1se", Two = "wafc.poly2.cv1se")
-add("numPolyReplicates", sprintf("%d", one(unique(g2[g2[["cell"]] == "trend", "R"]))),
-    paste(f, "R, cell trend"))
-ns <- sort(unique(g2[g2[["cell"]] == "trend", "n"]))
-stopifnot(length(ns) == 2L)
-add("numPolyNsmall", sprintf("%d", ns[1L]), paste(f, "n"))
-add("numPolyNlarge", sprintf("%d", ns[2L]), paste(f, "n"))
-for (k in names(meth)) {
-  for (i in 1:2) {
-    add(paste0("numPolyRatioDeg", k, c("Nsmall", "Nlarge")[i]),
-        fx(g(meth[[k]], "trend", ns[i], "ratio"), if (k == "Zero") 1L else 2L),
-        sprintf("%s ratio, %s, trend, n = %d", f, meth[[k]], ns[i]))
-  }
-}
-per <- c("smooth", "inhomogeneous", "mixed", "null", "uneven")
-v <- g2[g2[["method"]] == "wafc.poly2.cv1se" & g2[["cell"]] %in% per, "vsper"]
-stopifnot(length(v) == 10L)
-add("numPolyPeriodicLoss", fx(100 * (max(v) - 1), 0L),
-    paste(f, "100 (max vsper - 1), wafc.poly2, celulas periodicas"))
-
 ## ---- §6: a aplicacao de nove blocos ---------------------------------------------------
-dir <- "wafc/cache/e112c"
+dir <- "results/tables/e112c"
 w0 <- readRDS(src(dir, "wafc-split00.rds"))
 spl <- rd(file.path(dir, "e112c-splits.csv"))
 ext <- rd(file.path(dir, "e112c-gthrcv.csv"))
@@ -197,7 +171,7 @@ add("numSimArmLow", fx(min(r), 2L), paste(fa, "menor media wafc.cv1se/gam.reml, 
 add("numSimArmHigh", fx(max(r), 2L), paste(fa, "maior media wafc.cv1se/gam.reml, urho e xu"))
 
 ## o gam.ad (E11.6, G4; D168): razao, falhas e o intervalo com elas imputadas
-f <- "wafc-studies/outputs/e116-g4/ratios.csv"
+f <- "results/tables/e116/g4/ratios.csv"
 g4 <- rd(f)
 g4 <- g4[order(g4[["cell"]], g4[["n"]]), ]
 stopifnot(identical(g4[["cell"]], rep(c("inhomogeneous", "mixed"), c(3L, 2L))),
@@ -212,22 +186,22 @@ for (i in 1:5) {
       sprintf("%s failed, %s, n = %d", f, g4[["cell"]][i], g4[["n"]][i]))
 }
 ## pergunta 129: a mixed 500 nas replicas sem candidato k > 5 falho (a regra do read.R)
-gk <- rd("wafc-studies/outputs/e116-g4/tables/gam_k.csv")
+gk <- rd("results/tables/e116/g4/tables/gam_k.csv")
 gk <- gk[gk[["cell"]] == "mixed" & gk[["n"]] == 500, ]
 bad <- !is.na(gk[["error"]]) & gk[["error"]] != "" & gk[["k"]] != 5 &
   !grepl("^not fitted", gk[["error"]])
 clean <- setdiff(gk[["rep"]], gk[["rep"]][bad])
-ad <- sok(rd("wafc-studies/outputs/e116-g4/tables/replicates.csv"))
+ad <- sok(rd("results/tables/e116/g4/tables/replicates.csv"))
 ad <- ad[ad[["cell"]] == "mixed" & ad[["n"]] == 500 & ad[["rep"]] %in% clean, ]
 wm <- core[core[["cell"]] == "mixed" & core[["n"]] == 500 & core[["method"]] == "wafc.cv1se", ]
 r <- wm[["rmse_f"]][match(ad[["rep"]], wm[["rep"]])] / ad[["rmse_f"]]
 stopifnot(length(r) > 0L, !anyNA(r), mean(r) > 1)
 add("numSimAdCleanCount", sprintf("%d", length(r)),
-    "e116-g4/tables, mixed 500, replicas com gam.ad ajustado e sem k > 5 falho")
+    "results/tables/e116/g4/tables, mixed 500, replicas com gam.ad ajustado e sem k > 5 falho")
 add("numSimAdCleanRatio", fx(mean(r), 2L), "idem, media wafc.cv1se/gam.ad")
 
 ## a estrutura sob o mesmo limiar (E11.6, G1)
-f <- "wafc-studies/outputs/e116-g1/structure.csv"
+f <- "results/tables/e116/g1/structure.csv"
 st <- rd(f)
 ex <- function(cell, method) {
   one(st[st[["cell"]] == cell & st[["method"]] == method, "exact"])
@@ -243,7 +217,7 @@ for (cl in w) {
 stopifnot(ex("scale", "bsgl.cv") > ex("scale", "wafc.g1.cv"))
 add("numSimLargeMinExactBsgl", pct(ex("scale", "bsgl.cv")), paste(f, "scale, bsgl.cv"))
 add("numSimLargeMinExactWafc", pct(ex("scale", "wafc.g1.cv")), paste(f, "scale, wafc.g1.cv"))
-f <- "wafc-studies/outputs/e116-g1/pairs.csv"
+f <- "results/tables/e116/g1/pairs.csv"
 pr <- rd(f)
 cellrule <- c(scale = "cv1se", inhomogeneous.snr1 = "cv", mixed.snr1 = "cv")
 pr <- pr[pr[["R"]] == 100 & pr[["rule"]] == cellrule[pr[["cell"]]] & pr[["comp"]] != "bsgl.mcp", ]
@@ -252,7 +226,7 @@ add("numSimThrRatioLow", fx(min(pr[["ratio"]]), 2L), paste(f, "R = 100, regra da
 add("numSimThrRatioHigh", fx(max(pr[["ratio"]]), 2L), paste(f, "R = 100, regra da celula, maior"))
 
 ## as trends (E11.6, G2)
-f <- "wafc-studies/outputs/e116-g2/ratios.csv"
+f <- "results/tables/e116/g2/ratios.csv"
 tr <- rd(f)
 tg <- function(method, cell) {
   x <- tr[tr[["method"]] == method & tr[["cell"]] == cell, ]
@@ -377,7 +351,7 @@ local({
   add(nm("TimeGcvBigHigh"), sec(max(tg)), paste(fs, "idem, maior"))
 
   ## o limiar comum (100 replicas)
-  f <- "wafc-studies/outputs/e116-g1/structure.csv"
+  f <- "results/tables/e116/g1/structure.csv"
   st <- rd(f)
   gv <- function(cl, m, col) one(st[st[["cell"]] == cl & st[["method"]] == m, col])
   add(nm("McpDrop"), fx(floor(10 * min(st[["fn"]][st[["method"]] == "bsgl.mcp"])) / 10, 1L),
@@ -388,35 +362,35 @@ local({
       paste(f, "rmse, mixed.snr1, wafc.g1.cv1se"))
 
   ## o gam.ad
-  f <- "wafc-studies/outputs/e116-g4/ratios.csv"
+  f <- "results/tables/e116/g4/ratios.csv"
   g4 <- rd(f)
-  adsum <- rd("wafc-studies/outputs/e116-g4/tables/summary.csv")
-  files <- list.files(src("wafc-studies/outputs/e116-g4/status"), "\\.csv$", full.names = TRUE)
+  adsum <- rd("results/tables/e116/g4/tables/summary.csv")
+  files <- list.files(src("results/tables/e116/g4/status"), "\\.csv$", full.names = TRUE)
   timeout <- sum(vapply(files, function(x) any(grepl(",timeout,", readLines(x, warn = FALSE))), TRUE))
   nofit <- sum(adsum[["failed"]])
   stopifnot(sum(g4[["failed"]]) - timeout - nofit == 1L, sum(g4[["fits"]] + g4[["failed"]]) == 500L)
   add(nm("AdFails"), sprintf("%d", as.integer(sum(g4[["failed"]]))), paste(f, "soma de failed"))
-  add(nm("AdTimeout"), sprintf("%d", as.integer(timeout)), "e116-g4/status, arquivos com timeout")
-  add(nm("AdNoDim"), sprintf("%d", as.integer(nofit)), "e116-g4/tables/summary.csv, soma de failed")
-  gk <- rd("wafc-studies/outputs/e116-g4/tables/gam_k.csv")
+  add(nm("AdTimeout"), sprintf("%d", as.integer(timeout)), "results/tables/e116/g4/status, arquivos com timeout")
+  add(nm("AdNoDim"), sprintf("%d", as.integer(nofit)), "results/tables/e116/g4/tables/summary.csv, soma de failed")
+  gk <- rd("results/tables/e116/g4/tables/gam_k.csv")
   gk <- gk[gk[["cell"]] == "mixed" & gk[["n"]] == 500, ]
   bad <- !is.na(gk[["error"]]) & gk[["error"]] != "" & gk[["k"]] != 5 &
     !grepl("^not fitted", gk[["error"]])
-  ad <- rd("wafc-studies/outputs/e116-g4/tables/replicates.csv")
+  ad <- rd("results/tables/e116/g4/tables/replicates.csv")
   ad <- ad[(is.na(ad[["error"]]) | ad[["error"]] == "") & ad[["cell"]] == "mixed" & ad[["n"]] == 500, ]
   wm <- reps[reps[["cell"]] == "mixed" & reps[["n"]] == 500 & reps[["method"]] == "wafc.cv1se", ]
   r <- wm[["rmse_f"]][match(ad[["rep"]], wm[["rep"]])] / ad[["rmse_f"]]
   clean <- !ad[["rep"]] %in% gk[["rep"]][bad]
-  add(nm("AdCleanRatio"), fx(mean(r[clean]), 3L), "e116-g4/tables, mixed 500, sem k > 5 falho")
+  add(nm("AdCleanRatio"), fx(mean(r[clean]), 3L), "results/tables/e116/g4/tables, mixed 500, sem k > 5 falho")
   add(nm("AdCleanCount"), sprintf("%d", sum(clean)), "idem, replicas")
-  add(nm("AdDirtyRatio"), fx(mean(r[!clean]), 3L), "e116-g4/tables, mixed 500, com k > 5 falho")
+  add(nm("AdDirtyRatio"), fx(mean(r[!clean]), 3L), "results/tables/e116/g4/tables, mixed 500, com k > 5 falho")
   top <- vapply(seq_len(nrow(g4)), function(i) {
     one(adsum[["top_fraction"]][adsum[["cell"]] == g4[["cell"]][i] & adsum[["n"]] == g4[["n"]][i]])
   }, 0)
-  add(nm("AdTop"), fx(floor(100 * min(top)), 0L), "e116-g4/tables/summary.csv, menor top_fraction (piso)")
+  add(nm("AdTop"), fx(floor(100 * min(top)), 0L), "results/tables/e116/g4/tables/summary.csv, menor top_fraction (piso)")
 
   ## os remedios de 30 replicas
-  f <- "wafc/cache/e92c/g2.csv"
+  f <- "results/tables/e91c-e92c/g2.csv"
   g2 <- rd(f)
   v <- function(m, cl, n, col) one(g2[g2[["method"]] == m & g2[["cell"]] == cl & g2[["n"]] == n, col])
   add(nm("IntTrendMid"), fx(v("wafc.int.cv1se", "trend", 500, "ratio"), 2L),

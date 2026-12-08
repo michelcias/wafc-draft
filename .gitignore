@@ -26,6 +26,9 @@ texput.log
 *.rds
 !wafc-studies/data/*.rds
 wafc/cache/
+# versioned copies of the application results that the k = 8 generators read (D172)
+!results/tables/e112c/**
+!results/tables/e113b-d89/**
 
 # Editors and OS
 *~

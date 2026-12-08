@@ -2,7 +2,7 @@
 ## Fontes:
 ##   wafc-studies/results/application/tables/{prediction,structure,choices,readings}-<base>.csv
 ##     (o compendio; bases marylebone.periodic e beijing.heat)
-##   wafc/cache/e112c/{wafc,gam.*}-splitNN.rds   as escolhas dos ajustes de nove blocos (E11.2c)
+##   results/tables/e112c/{wafc,gam.*}-splitNN.rds   as escolhas dos ajustes de nove blocos (E11.2c)
 ##   wafc-studies/data/beijing-dongsi.rds        o numero de horas e o periodo
 ##   docs/desenho-E11.2c.md e o diario           a hora do congelamento do desenho (D163)
 ## Escreve tab-supp-app-*.tex e supp-app-numbers.tex nesta pasta. O tempo por ajuste nao
@@ -224,7 +224,7 @@ tuning_caption <- function(what) {
 
 ## as escolhas dos nove blocos, no mesmo formato das do compendio
 nine_choices <- function() {
-  cache <- src("wafc", "cache", "e112c")
+  cache <- src("results", "tables", "e112c")
   one <- function(method, s) {
     x <- readRDS(file.path(cache, sprintf("%s-split%02d.rds", method, s)))
     do.call(rbind, lapply(names(x[["rows"]]), function(lab) {
@@ -240,7 +240,7 @@ nine_choices <- function() {
     do.call(rbind, lapply(0:20, function(s) one(m, s)))))
 }
 
-tuning_table(nine_choices(), "tab-supp-app-nine-tuning.tex", "wafc/cache/e112c/*-splitNN.rds",
+tuning_table(nine_choices(), "tab-supp-app-nine-tuning.tex", "results/tables/e112c/*-splitNN.rds",
              tuning_caption("Marylebone Road, nine blocks"), "tab:supp-app-nine-tuning")
 
 pred_table(P, "tab-supp-app-four-pred.tex", 2L,
